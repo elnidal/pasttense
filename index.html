@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geçmiş Zaman Makinesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful classroom lesson, short Turkish rules, one idea per level
+   IDEA: a time machine that swallows a word or sentence and spits out its past form
+   PICTURE: the machine itself, large, with input slot, dial, lights and output slot
+   COLOUR and TYPE: poster blue field, sunny yellow, navy machine with orange lights; Baloo 2 + Nunito
+   LAYOUT: title, level stepper, rule card, machine, steps; stacks on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#0b8fd8,#06243d);--field:light-dark(#0a7fc2,#0a2f50);
+--card:light-dark(#ffffff,#10314f);--ink:light-dark(#16203a,#eef4fb);--soft:light-dark(#4b5876,#a9bed4);
+--line:light-dark(#d7e3ef,#24507a);--sun:#ffd400;--sunInk:#1b1b1b;
+--mac:light-dark(#1d2a6e,#0b1240);--mac2:light-dark(#2d3d94,#1a2670);
+--reg:light-dark(#1557c0,#7fb2ff);--regBg:light-dark(#e3eeff,#163a66);
+--irr:light-dark(#c2410c,#ffa16b);--irrBg:light-dark(#ffeadd,#4a2615);
+--ok:light-dark(#127a3a,#6fe39a);--okBg:light-dark(#e2f7e9,#13422a);
+--bad:light-dark(#b4232f,#ff8a94);--badBg:light-dark(#fde4e6,#4a1a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,14px) 48px}
+header{color:#fff;margin-bottom:16px}
+h1{font:800 clamp(32px,5.5vw,50px)/1.05 'Baloo 2',sans-serif;margin:0;text-wrap:balance}
+h1 span{color:var(--sun)}
+.sub{margin:6px 0 0;color:#e4f2ff;font-weight:700;max-width:60ch}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:8px;scroll-snap-type:x mandatory}
+.steps a{flex:none;scroll-snap-align:start;text-decoration:none;color:#fff;background:var(--field);border:3px solid transparent;border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.steps a[aria-current=true]{background:var(--sun);color:var(--sunInk);border-color:#fff}
+.lvl{background:var(--card);border-radius:26px;padding:clamp(18px,4vw,34px);box-shadow:0 18px 0 -6px #00000026}
+h2{font:800 clamp(26px,4vw,36px)/1.1 'Baloo 2',sans-serif;margin:0 0 6px;text-wrap:balance}
+.kick{color:var(--soft);font-weight:800;margin:0;font-size:15px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0 6px}
+.rule{background:var(--regBg);border-radius:16px;padding:12px 16px}
+.rule b{display:block;color:var(--reg);font:800 19px/1.25 'Baloo 2',sans-serif}
+.rule.o{background:var(--irrBg)}.rule.o b{color:var(--irr)}
+.rule.y{background:#fff4b8;color:#2a2400}.rule.y b{color:#6b5200}
+.formula{font:800 clamp(20px,3.4vw,28px)/1.2 'Baloo 2',sans-serif;background:var(--sun);color:var(--sunInk);border-radius:16px;padding:12px 18px;text-align:center;margin:12px 0}
+/* machine */
+.machine{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;margin:20px 0 10px}
+.slot{background:var(--regBg);border:3px dashed var(--line);border-radius:18px;min-height:110px;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center}
+.slot.out{background:var(--okBg)}
+.wcard{font:800 clamp(22px,3.6vw,34px)/1.15 'Baloo 2',sans-serif;overflow-wrap:anywhere}
+.slot small{display:block;font:700 13px Nunito,sans-serif;color:var(--soft);margin-bottom:2px}
+.box{position:relative;width:200px;background:var(--mac);border-radius:26px 26px 18px 18px;padding:16px 14px 14px;color:#fff;text-align:center;box-shadow:inset 0 -10px 0 #0003,0 8px 0 -2px #0003}
+.box:before{content:"";position:absolute;left:50%;top:-18px;width:44px;height:20px;margin-left:-22px;background:var(--mac2);border-radius:10px 10px 0 0}
+.lights{display:flex;justify-content:center;gap:10px}
+.lights i{width:14px;height:14px;border-radius:50%;background:#ff8a3d;opacity:.35}
+.screen{margin:10px 0;background:#0a1030;border:3px solid #ffffff33;border-radius:12px;padding:8px 6px;font:800 14px/1.2 'Baloo 2',sans-serif;color:var(--sun);letter-spacing:.5px}
+.gear{width:54px;height:54px;display:block;margin:0 auto}
+.arrow{font:800 28px 'Baloo 2',sans-serif;color:var(--soft);display:none}
+.machine.run .box{animation:shake .12s linear 7}
+.machine.run .lights i{animation:blink .3s step-end infinite}
+.machine.run .lights i:nth-child(2){animation-delay:.1s}.machine.run .lights i:nth-child(3){animation-delay:.2s}
+.machine.run .gear{animation:spin .9s linear}
+.machine.run .in .wcard{animation:suck .5s ease forwards}
+.pop{animation:pop .45s ease}
+@keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(-3px,1px) rotate(-1deg)}75%{transform:translate(3px,-1px) rotate(1deg)}}
+@keyframes blink{50%{opacity:1;box-shadow:0 0 10px #ffb347}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes suck{to{transform:scale(.3);opacity:0}}
+@keyframes pop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font:700 15px Nunito,sans-serif;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px}
+.chip:hover{border-color:var(--reg)}
+.chip[aria-pressed=true]{background:var(--reg);border-color:var(--reg);color:#fff}
+input[type=text]{flex:1 1 260px;font:700 20px Nunito,sans-serif;padding:10px 16px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink);min-height:54px}
+.go{font:800 20px 'Baloo 2',sans-serif;background:var(--sun);color:var(--sunInk);border:0;border-radius:14px;padding:10px 24px;cursor:pointer;min-height:54px;white-space:nowrap}
+.go.ghost{background:transparent;color:var(--ink);border:3px solid var(--line)}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.how{margin-top:14px;display:grid;gap:8px}
+.how div{background:var(--regBg);border-radius:12px;padding:8px 14px;font-weight:700}
+.how div.w{background:var(--badBg);color:var(--bad)}
+.how b{font-family:'Baloo 2',sans-serif;font-size:19px}
+mark{background:var(--sun);color:var(--sunInk);border-radius:6px;padding:0 4px}
+mark.add{background:#ffb26b}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:14px;color:var(--soft)}
+.big{font:800 24px 'Baloo 2',sans-serif}
+.tag{display:inline-block;font:800 13px Nunito,sans-serif;padding:2px 10px;border-radius:99px;vertical-align:middle}
+.tag.reg{background:var(--regBg);color:var(--reg)}.tag.irr{background:var(--irrBg);color:var(--irr)}
+.q{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.q p{margin:0 0 8px;font:800 21px 'Baloo 2',sans-serif}
+.opt{font:800 18px 'Baloo 2',sans-serif;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:6px 18px;cursor:pointer;min-height:46px;margin:0 8px 8px 0}
+.opt.right{background:var(--okBg);color:var(--ok);border-color:var(--ok)}.opt.wrong{background:var(--badBg);color:var(--bad);border-color:var(--bad)}
+.fb{font-weight:700;color:var(--soft)}
+.score{font:800 30px 'Baloo 2',sans-serif;text-align:center;margin-top:12px}
+@media(max-width:680px){.machine{grid-template-columns:1fr}.box{margin:0 auto}.arrow{display:block;text-align:center}}
+@media(prefers-reduced-motion:reduce){.machine.run *,.pop{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Geçmiş Zaman <span>Makinesi</span></h1>
+  <p class="sub">Kelimeyi makineye sok, geçmişe yolculuk etsin! Simple Past Tense'i adım adım öğren. · <a href="oyun.html" style="color:#ffd400;font-weight:800">Fiil Oyunu →</a></p>
+</header>
+<nav class="steps" id="steps" aria-label="Seviyeler"></nav>
+<main class="lvl" id="lvl" aria-live="polite"></main>
+</div>
+
+<script>
+{
+const IRR=[['begin','began'],['bite','bit'],['blow','blew'],['break','broke'],['bring','brought'],['build','built'],['buy','bought'],['catch','caught'],['choose','chose'],['come','came'],['cut','cut'],['dig','dug'],['do','did'],['draw','drew'],['drink','drank'],['drive','drove'],['eat','ate'],['fall','fell'],['feel','felt'],['fight','fought'],['find','found'],['fly','flew'],['forget','forgot'],['forgive','forgave'],['get','got'],['give','gave'],['go','went'],['grow','grew'],['have','had'],['hear','heard'],['hide','hid'],['hit','hit'],['hold','held'],['keep','kept'],['know','knew'],['lose','lost'],['make','made'],['meet','met'],['pay','paid'],['put','put'],['read','read'],['ride','rode'],['run','ran'],['say','said'],['see','saw'],['sell','sold'],['send','sent'],['sing','sang'],['sit','sat'],['sleep','slept'],['speak','spoke'],['spend','spent'],['swim','swam'],['take','took'],['teach','taught'],['tell','told'],['think','thought'],['wake','woke'],['win','won'],['write','wrote']];
+const REGR={e:'play open watch visit help clean cook walk talk listen start finish want look ask call jump climb enjoy stay wash rain answer need paint work travel kick laugh miss turn learn wait',d:'like live love dance use arrive close decide hate smile move invite',y:'study try cry carry hurry tidy',x:'stop plan drop shop'};
+const RULE={e:'Düzenli fiil: sonuna -ed eklendi.',d:'Düzenli fiil: sonu -e ile bittiği için sadece -d eklendi.',y:'Düzenli fiil: sessiz harf + y → y düştü, -ied eklendi.',x:'Düzenli fiil: kısa fiil, son harf ikilendi ve -ed eklendi.'};
+const V={},PRES={},PAST={};
+for(const [b,p] of IRR)V[b]={v2:p,reg:false};
+for(const r in REGR)for(const b of REGR[r].split(' '))V[b]={v2:r==='e'?b+'ed':r==='d'?b+'d':r==='y'?b.slice(0,-1)+'ied':b+b.slice(-1)+'ed',reg:true,rule:r};
+const sForm=b=>b==='have'?'has':b==='do'||b==='go'?b+'es':/(s|sh|ch|x|o)$/.test(b)?b+'es':/[^aeiou]y$/.test(b)?b.slice(0,-1)+'ies':b+'s';
+for(const b in V){PRES[b]=b;PRES[sForm(b)]=b;PAST[V[b].v2]=b}
+PAST.travelled='travel';
+const PRON=['you','he','she','it','we','they'];const DET=['my','your','his','her','our','their','the','a','an','this','that','these','those'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const T=(t,m='')=>({t,m});
+const show=(toks,end)=>{const a=toks.map((x,i)=>{let t=i===0?cap(x.t):x.t;return x.m?`<mark class="${x.m}">${esc(t)}</mark>`:esc(t)});return a.join(' ')+(end||'')};
+const sentence=(toks,end)=>toks.map((x,i)=>i===0?cap(x.t):x.t).join(' ')+(end||'');
+
+function words(s){return s.trim().replace(/[’`]/g,"'").replace(/[.!?]+$/,'').split(/\s+/).filter(Boolean)}
+function find(w){
+  const L=w.map(x=>x.toLowerCase());
+  for(let i=0;i<L.length;i++){if(['am','is','are','was','were'].includes(L[i]))return{kind:'be',i,past:L[i]==='was'||L[i]==='were'}}
+  for(let i=0;i<L.length;i++){if(["don't","doesn't","didn't","do","does","did"].includes(L[i])&&i<L.length-1)return{kind:'aux',i}}
+  for(let i=w.length>1?1:0;i<L.length;i++){if(PRES[L[i]]!==undefined)return{kind:'verb',i,base:PRES[L[i]],past:false,form:L[i]};if(PAST[L[i]]!==undefined)return{kind:'verb',i,base:PAST[L[i]],past:true,form:L[i]}}
+  return null;
+}
+// cümleyi geçmişe çevir: {toks, info, steps, err}
+function toPast(text){
+  const w=words(text);if(!w.length)return{err:'Önce bir cümle yaz.'};
+  const f=find(w);if(!f)return{err:'Bu cümlede listedeki bir fiili bulamadım. Örneklerden birini dene ya da başka bir fiil yaz.'};
+  const toks=w.map((x,k)=>T(k===0&&x.toLowerCase()!=='i'&&[...PRON,...DET].includes(x.toLowerCase())?x.toLowerCase():x));
+  const L=w.map(x=>x.toLowerCase());const steps=[];
+  if(f.kind==='aux')return{err:'Bu cümlede do / does / don\'t var. Önce olumlu bir cümle yaz: I play football gibi.'};
+  if(f.kind==='be'){
+    if(f.past)return{toks,info:f,steps:['Bu cümle zaten geçmiş zamanda (was / were).'],already:true};
+    const nw=L[f.i]==='are'?'were':'was';steps.push(`<b>${L[f.i]} → ${nw}</b> (${L[f.i]==='are'?'are, were olur':'am ve is, was olur'})`);
+    toks[f.i]=T(nw,'chg');return{toks,info:{...f,word:nw},steps};
+  }
+  if(f.past)return{toks,info:f,steps:['Bu cümle zaten geçmiş zamanda.'],already:true};
+  const v=V[f.base];
+  if(f.form!==f.base)steps.push(`<b>${esc(f.form)} → ${f.base}</b>: he / she / it'in -s takısı gitti. Geçmişte herkes için aynı!`);
+  steps.push(`<b>${f.base} → ${v.v2}</b>: ${v.reg?RULE[v.rule]:'Düzensiz fiil, kılık değiştirdi! (ezberlenir)'}`);
+  toks[f.i]=T(v.v2,'chg');
+  return{toks,info:{...f,past:true},steps};
+}
+function subj(toks,i){return toks.slice(0,i)}
+function toNeg(text){
+  const p=toPast(text);if(p.err)return p;
+  const t=p.toks.map(x=>T(x.t)),f=p.info,steps=[];
+  if(f.kind==='be'){const w=t[f.i].t.toLowerCase();t[f.i]=T(w+"n't",'add');steps.push(`<b>${w} → ${w}n't</b>: was / were cümlesinde did kullanılmaz, sadece n't eklenir.`);return{p,toks:t,steps,end:'.'}}
+  const v2=t[f.i].t.toLowerCase(),b=f.base,v=V[b];
+  steps.push(`<b>1. didn't getir</b>: fiilin önüne didn't geldi.`);
+  steps.push(v.reg?`<b>2. -ed'yi at</b>: ${v2} → ${b}`:`<b>2. -ed yok, 1. haline çevir</b>: ${v2} → ${b}`);
+  t.splice(f.i,1,T("didn't",'add'),T(b,'chg'));return{p,toks:t,steps,end:'.'};
+}
+function toQ(text){
+  const p=toPast(text);if(p.err)return p;
+  const t=p.toks.map(x=>T(x.t)),f=p.info,steps=[];
+  if(f.kind==='be'){const w=t[f.i].t.toLowerCase();const out=[T(w,'add'),...subj(t,f.i),...t.slice(f.i+1)];steps.push(`<b>${cap(w)} başa geçti</b>: was / were cümlesinde did kullanılmaz!`);return{p,toks:out,steps,end:'?'}}
+  const v2=t[f.i].t.toLowerCase(),b=f.base,v=V[b];
+  steps.push(`<b>1. Did'i başa getir</b>`);
+  steps.push(v.reg?`<b>2. -ed'yi at</b>: ${v2} → ${b}`:`<b>2. -ed yok, 1. haline çevir</b>: ${v2} → ${b}`);
+  steps.push(`<b>3. Sonuna soru işareti koy</b>`);
+  return{p,toks:[T('did','add'),...subj(t,f.i),T(b,'chg'),...t.slice(f.i+1)],steps,end:'?'};
+}
+
+const GEAR=`<svg class="gear" viewBox="0 0 54 54" aria-hidden="true"><g fill="#ffd400"><circle cx="27" cy="27" r="15"/>${[0,45,90,135,180,225,270,315].map(a=>`<rect x="23" y="2" width="8" height="12" rx="2" transform="rotate(${a} 27 27)"/>`).join('')}</g><circle cx="27" cy="27" r="6" fill="#1d2a6e"/></svg>`;
+const machine=(screen,inLabel,outLabel)=>`<div class="machine" id="mac"><div class="slot in"><div><small>${inLabel}</small><div class="wcard" id="inW">?</div></div></div><div class="arrow" aria-hidden="true">↓</div>
+<div class="box" aria-hidden="true"><div class="lights"><i></i><i></i><i></i></div><div class="screen">${screen}</div>${GEAR}</div><div class="arrow" aria-hidden="true">↓</div>
+<div class="slot out"><div><small>${outLabel}</small><div class="wcard" id="outW">…</div></div></div></div>`;
+const inputRow=(ph,btn)=>`<form class="ctrl" id="frm" autocomplete="off"><label for="inp" style="position:absolute;left:-9999px">Giriş</label><input type="text" id="inp" placeholder="${ph}" spellcheck="false" autocapitalize="off"><button class="go" type="submit">${btn}</button></form>`;
+const chips=(arr)=>`<div class="chips">${arr.map(s=>`<button type="button" class="chip" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
+
+let timer;
+function run(inHTML,done){
+  const m=document.getElementById('mac'),iw=document.getElementById('inW'),ow=document.getElementById('outW');
+  clearTimeout(timer);iw.innerHTML=inHTML;ow.textContent='…';m.classList.remove('run');void m.offsetWidth;m.classList.add('run');
+  const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:950;
+  timer=setTimeout(()=>{m.classList.remove('run');done(ow);ow.classList.remove('pop');void ow.offsetWidth;ow.classList.add('pop')},ms);
+}
+const how=(steps,cls='')=>`<div class="how">${steps.map(s=>`<div class="${cls}">${s}</div>`).join('')}</div>`;
+
+const LEVELS=[
+{id:'fiiller',name:'1. Fiiller',title:'Fiili makineye sok!',kick:'Seviye 1',
+ html:()=>`<div class="rules"><div class="rule"><b>Düzenli fiiller: + ed</b>play → played, watch → watched, like → liked</div><div class="rule o"><b>Düzensiz fiiller: kılık değiştirir</b>sit → sat, go → went, eat → ate. Bunlar ezberlenir!</div></div>
+ ${machine('V1 → V2','Bugün (V1)','Dün (V2)')}${chips(['play','sit','go','watch','eat','study','stop','like','buy','see','dance','write'])}${inputRow('Bir fiil yaz: play, sit…','Makineye sok!')}<div id="res"></div>`,
+ go(s){const b=s.trim().toLowerCase().split(/\s+/)[0]||'';const base=PRES[b]!==undefined?PRES[b]:b;const v=V[base];
+  if(!b)return;if(!v){document.getElementById('res').innerHTML=how(['Bu fiil makinede kayıtlı değil. Listedeki bir fiili dene!'],'w');return}
+  run(esc(base),o=>{o.innerHTML=`${esc(v.v2)} <span class="tag ${v.reg?'reg':'irr'}">${v.reg?'Düzenli':'Düzensiz'}</span>`;
+  document.getElementById('res').innerHTML=how([`<b>${base} → ${v.v2}</b>: ${v.reg?RULE[v.rule]:'Düzensiz fiil, kılık değiştirdi! Kurala uymaz, ezberlenir.'}`])})}},
+{id:'cumleler',name:'2. Cümleler',title:'Cümleyi geçmişe gönder!',kick:'Seviye 2',
+ html:()=>`<div class="rules"><div class="rule"><b>Sadece fiil değişir!</b>Özne ve cümlenin geri kalanı aynı kalır. I play football → I <mark>played</mark> football</div><div class="rule o"><b>He / She / It'in -s'si gider</b>She plays → She <mark>played</mark>. Geçmişte herkes için aynı fiil!</div></div>
+ ${machine('BUGÜN → DÜN','Şimdi','Geçmiş')}${chips(['I play football','She sits on the chair','We go to school','He watches TV','They eat pizza','My mother cooks dinner','Ali studies English'])}${inputRow('Bir cümle yaz: I play football','Makineye sok!')}<div id="res"></div>`,
+ go(s){const r=toPast(s);if(r.err){document.getElementById('res').innerHTML=how([r.err],'w');return}
+  run(esc(sentence(words(s).map(x=>T(x)),'')),o=>{o.innerHTML=show(r.toks,'.');document.getElementById('res').innerHTML=how(r.steps)})}},
+{id:'olumsuz',name:'3. Olumsuz',title:'Olumsuz yap: didn\'t',kick:'Seviye 3',
+ html:()=>`<div class="formula">Özne + didn't + V1</div><div class="rules"><div class="rule y"><b>Sihirli tarif</b>1. didn't getir · 2. -ed'yi at · 3. -ed yoksa 1. haline çevir</div><div class="rule"><b>Örnek</b>I played football → I <mark class="add">didn't</mark> <mark>play</mark> football</div><div class="rule o"><b>Düzensiz örnek</b>She went home → She <mark class="add">didn't</mark> <mark>go</mark> home</div></div>
+ ${machine('OLUMSUZ MOD','Olumlu','Olumsuz')}${chips(['I played football','She went home','We watched a film','He ate a sandwich','They visited Ankara','I saw a cat'])}${inputRow('Olumlu bir cümle yaz','Makineye sok!')}<div id="res"></div>`,
+ go(s){const r=toNeg(s);if(r.err){document.getElementById('res').innerHTML=how([r.err],'w');return}
+  const pre=r.p.already?[]:[`<b>Önce geçmişe gitti</b>: ${show(r.p.toks.map(x=>T(x.t)),'.')}`];
+  run(esc(sentence(r.p.toks,'')),o=>{o.innerHTML=show(r.toks,r.end);document.getElementById('res').innerHTML=how([...pre,...r.steps])})}},
+{id:'soru',name:'4. Soru',title:'Soru yap: Did',kick:'Seviye 4',
+ html:()=>`<div class="formula">Did + özne + V1 … ?</div><div class="rules"><div class="rule y"><b>Sihirli tarif</b>1. Did'i başa getir · 2. -ed'yi at · 3. -ed yoksa 1. haline çevir · 4. Soru işareti</div><div class="rule"><b>Örnek</b>You played football → <mark class="add">Did</mark> you <mark>play</mark> football?</div><div class="rule o"><b>Kısa cevaplar</b>Yes, I did. · No, I didn't.</div></div>
+ ${machine('SORU MODU','Olumlu','Soru')}${chips(['You played football','She went home','They watched a film','He bought a bike','You saw the match','Your sister cooked dinner'])}${inputRow('Olumlu bir cümle yaz','Makineye sok!')}<div id="res"></div>`,
+ go(s){const r=toQ(s);if(r.err){document.getElementById('res').innerHTML=how([r.err],'w');return}
+  const pre=r.p.already?[]:[`<b>Önce geçmişe gitti</b>: ${show(r.p.toks.map(x=>T(x.t)),'.')}`];
+  run(esc(sentence(r.p.toks,'')),o=>{o.innerHTML=show(r.toks,r.end);document.getElementById('res').innerHTML=how([...pre,...r.steps,`<b>Cevap:</b> Yes, ${r.p.info.kind==='be'?'… was / were.':'… did.'} · No, ${r.p.info.kind==='be'?"… wasn't / weren't.":"… didn't."}`])})}},
+{id:'zaman-ifadeleri',name:'5. Zaman ifadeleri',title:'Ne zaman oldu?',kick:'Seviye 5',
+ html:()=>`<div class="rules"><div class="rule"><b>Genelde cümlenin sonuna gelir</b>I played football <mark>yesterday</mark>.</div><div class="rule o"><b>Başa da gelebilir, o zaman virgül koy</b><mark>Yesterday</mark>, I played football.</div><div class="rule y"><b>Dikkat: "ago" sayıdan sonra gelir</b>two days <mark>ago</mark> = iki gün önce · "the" kullanılmaz: <mark>last</mark> week</div></div>
+ <table><thead><tr><th>İngilizce</th><th>Türkçe</th></tr></thead><tbody>${TIMES.map(t=>`<tr><td class="big">${t[0]}</td><td>${t[1]}</td></tr>`).join('')}</tbody></table>
+ <p class="kick" style="margin-top:16px">Dene: bir cümle ve bir zaman ifadesi seç</p>
+ <div class="chips" id="ts">${['I played football','We visited my grandma','She went to Ankara','They watched a film'].map((s,i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-t="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+ <div class="chips" id="tp">${TIMES.map((t,i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-p="${esc(t[0])}">${esc(t[0])}</button>`).join('')}</div>
+ <div class="chips" id="tw"><button type="button" class="chip" aria-pressed="true" data-w="end">Sona koy</button><button type="button" class="chip" aria-pressed="false" data-w="start">Başa koy</button></div>
+ <div class="slot out" style="min-height:90px"><div class="wcard" id="tOut"></div></div>`,
+ init(){const upd=()=>{const s=document.querySelector('#ts [aria-pressed=true]').dataset.t,p=document.querySelector('#tp [aria-pressed=true]').dataset.p,w=document.querySelector('#tw [aria-pressed=true]').dataset.w;
+   document.getElementById('tOut').innerHTML=w==='end'?`${esc(s)} <mark>${esc(p)}</mark>.`:`<mark>${esc(cap(p))}</mark>, ${esc(s.startsWith('I ')?s:s.charAt(0).toLowerCase()+s.slice(1))}.`};
+  for(const g of ['ts','tp','tw'])document.getElementById(g).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('#'+g+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()});upd()}},
+{id:'was-were',name:'( Was / Were )',title:'Parantez: am / is / are geçmişe gidince',kick:'Özel bölüm',
+ html:()=>`<div class="rules"><div class="rule"><b>am / is → was</b>I am happy → I <mark>was</mark> happy · She is at home → She <mark>was</mark> at home</div><div class="rule o"><b>are → were</b>You are tired → You <mark>were</mark> tired · They are friends → They <mark>were</mark> friends</div></div>
+ <table><thead><tr><th>Özne</th><th>Şimdi</th><th>Geçmiş</th></tr></thead><tbody><tr><td class="big">I</td><td>am</td><td class="big">was</td></tr><tr><td class="big">He / She / It</td><td>is</td><td class="big">was</td></tr><tr><td class="big">You / We / They</td><td>are</td><td class="big">were</td></tr></tbody></table>
+ <div class="formula">Was / were varsa DID YOK!</div>
+ <div class="rules"><div class="rule"><b>Olumsuz: n't ekle</b>I wasn't happy · They weren't at school</div><div class="rule o"><b>Soru: Was / Were başa</b>Was she at home? · Were you tired?</div><div class="rule y"><b>Yanlış!</b><s>I didn't was happy</s> · <s>Did you were tired?</s></div></div>
+ ${machine('AM/IS/ARE → WAS/WERE','Şimdi','Geçmiş')}
+ <div class="chips" id="bm"><button type="button" class="chip" aria-pressed="true" data-m="pos">Olumlu</button><button type="button" class="chip" aria-pressed="false" data-m="neg">Olumsuz</button><button type="button" class="chip" aria-pressed="false" data-m="q">Soru</button></div>
+ ${chips(['I am happy','She is at home','They are at school','You are tired','It is cold','We are friends'])}${inputRow('am / is / are ile bir cümle yaz','Makineye sok!')}<div id="res"></div>`,
+ go(s){const w=words(s),f=find(w);if(!f||f.kind!=='be'){document.getElementById('res').innerHTML=how(['Bu bölümde am / is / are içeren bir cümle yaz: I am happy gibi.'],'w');return}
+  const m=document.querySelector('#bm [aria-pressed=true]').dataset.m;const r=m==='neg'?toNeg(s):m==='q'?toQ(s):toPast(s);if(r.err){document.getElementById('res').innerHTML=how([r.err],'w');return}
+  const toks=r.toks,end=m==='q'?'?':'.',st=m==='pos'?r.steps:[...(r.p.already?[]:r.p.steps),...r.steps];
+  run(esc(sentence(w.map(x=>T(x)),'')),o=>{o.innerHTML=show(toks,end);document.getElementById('res').innerHTML=how(st)})},
+ init(){document.getElementById('bm').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('#bm .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=document.getElementById('inp').value;if(v)LEVELS[cur].go(v)})}},
+{id:'son-gorev',name:'Son görev',title:'Son görev: Kendini dene!',kick:'Test',
+ html:()=>`<div id="quiz"><p class="kick">Doğru seçeneğe tıkla. ${QUIZ.length} soru.</p>${QUIZ.map((q,i)=>`<div class="q" data-i="${i}"><p>${esc(q[0])}</p><div>${shuf(q[1]).map(o=>`<button type="button" class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('')}<div class="score" id="sc"></div></div>`,
+ init(){let ok=0,done=0;document.getElementById('quiz').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.q');if(box.dataset.done)return;box.dataset.done=1;done++;
+  const q=QUIZ[+box.dataset.i],right=b.dataset.o===q[1][0];if(right)ok++;
+  box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===q[1][0])x.classList.add('right')});if(!right)b.classList.add('wrong');
+  box.querySelector('.fb').textContent=(right?'Doğru! ':'Doğrusu: '+q[1][0]+'. ')+q[2];
+  if(done===QUIZ.length)document.getElementById('sc').textContent=`${ok} / ${QUIZ.length} ${ok===QUIZ.length?'· Zaman yolcusu oldun!':ok>=15?'· Çok iyi!':ok>=10?'· İyi gidiyorsun!':'· Bir tur daha!'}`})}}
+];
+const TIMES=[['yesterday','dün'],['yesterday morning','dün sabah'],['last night','dün gece'],['last week','geçen hafta'],['last summer','geçen yaz'],['last year','geçen yıl'],['two days ago','iki gün önce'],['an hour ago','bir saat önce'],['in 2020','2020 yılında']];
+const QUIZ=[["I ___ football yesterday.",['played','play','plaied'],'Düzenli fiil: -ed eklenir.'],["She ___ to school last week.",['went','goed','go'],'go düzensiz: went.'],["They didn't ___ TV last night.",['watch','watched','watches'],"didn't'ten sonra fiil 1. halde kalır."],["___ you visit your grandma?",['Did','Do','Were'],'Geçmiş zaman sorusu Did ile başlar.'],["He ___ happy yesterday.",['was','were','did'],'he / she / it → was.'],["We ___ at the park two days ago.",['were','was','did'],'we / you / they → were.'],["Did she ___ a cake?",['make','made','maked'],"Did varsa fiil 1. halde."],["Were you at home? — No, I ___.",['wasn\'t',"didn't","weren't"],'I → was / wasn\'t. Was/were sorusuna did ile cevap verilmez.'],
+["My father ___ a new car last year.",['bought','buyed','buy'],'buy düzensiz: bought.'],
+["We ___ our grandparents last summer.",['visited','visit','visitted'],'Düzenli fiil: -ed eklenir.'],
+["She ___ English last night.",['studied','studyed','studies'],'Sessiz harf + y → y düşer, -ied gelir.'],
+["The bus ___ at the corner.",['stopped','stoped','stop'],'Kısa fiil: son harf ikilenir, stopped.'],
+["___ they at school yesterday?",['Were','Did','Was'],'they → were. Was/were sorusunda did kullanılmaz.'],
+["I didn't ___ my homework.",['do','did','done'],"didn't'ten sonra fiil 1. halde kalır."],
+["Did you ___ the film?",['like','liked','likes'],'Did varsa fiil 1. halde.'],
+["Ali ___ a letter two days ago.",['wrote','writed','write'],'write düzensiz: wrote.'],
+["It ___ very cold last winter.",['was','were','did'],'it → was.'],
+["They were at the cinema. → Olumsuzu: They ___ at the cinema.",["weren't","didn't","wasn't"],"were → weren't. Did kullanılmaz."],
+["Hangisi doğru?",['I went to Izmir last year.','I went to Izmir the last year.','I goed to Izmir last year.'],'last ile the kullanılmaz, go → went.'],
+["Did she go to the party? — Yes, she ___.",['did','went','was'],'Did ile sorulan soruya did ile cevap verilir.']];
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+let cur=0;
+const nav=document.getElementById('steps'),lvl=document.getElementById('lvl');
+nav.innerHTML=LEVELS.map(l=>`<a href="#${l.id}">${esc(l.name)}</a>`).join('');
+function open(){
+  const h=location.hash.slice(1);const k=LEVELS.findIndex(l=>l.id===h);cur=k<0?0:k;const L=LEVELS[cur];
+  nav.querySelectorAll('a').forEach((a,i)=>a.setAttribute('aria-current',i===cur));
+  nav.querySelectorAll('a')[cur].scrollIntoView({block:'nearest',inline:'nearest'});
+  lvl.innerHTML=`<p class="kick">${esc(L.kick)}</p><h2>${esc(L.title)}</h2>${L.html()}<div class="nav">${cur>0?`<a class="go ghost" href="#${LEVELS[cur-1].id}" style="text-decoration:none">← Geri</a>`:'<span></span>'}${cur<LEVELS.length-1?`<a class="go" href="#${LEVELS[cur+1].id}" style="text-decoration:none">Sonraki seviye →</a>`:''}</div>`;
+  if(L.init)L.init();
+  const frm=document.getElementById('frm');
+  if(frm){frm.addEventListener('submit',e=>{e.preventDefault();L.go(document.getElementById('inp').value)});
+    lvl.querySelectorAll('.chip[data-s]').forEach(c=>c.addEventListener('click',()=>{document.getElementById('inp').value=c.dataset.s;L.go(c.dataset.s)}));
+    const first=lvl.querySelector('.chip[data-s]');if(first){document.getElementById('inp').value=first.dataset.s;L.go(first.dataset.s)}}
+}
+addEventListener('hashchange',()=>{open();document.querySelector('.wrap').scrollIntoView({block:'start'})});
+open();
+}
+</script>
+</body>
+</html>

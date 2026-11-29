@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiil Oyunu: V1 → V2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful classroom game, clear and encouraging, Turkish UI
+   IDEA: a flash card dealt on a desk, the verb poster's blue + yellow
+   PICTURE: the big verb card itself is the picture
+   COLOUR and TYPE: poster blue field, sunny yellow accent, blue/orange tags; Baloo 2 + Nunito
+   LAYOUT: modest header, mode picker, then one large centred card with answer buttons under it */
+:root{color-scheme:light dark;
+--bg:light-dark(#0b8fd8,#06243d);--field:light-dark(#0a7fc2,#0a2f50);
+--card:light-dark(#ffffff,#10314f);--ink:light-dark(#16203a,#eef4fb);--soft:light-dark(#4b5876,#a9bed4);
+--line:light-dark(#d7e3ef,#24507a);--sun:#ffd400;--sunInk:#1b1b1b;
+--reg:light-dark(#1557c0,#7fb2ff);--regBg:light-dark(#e3eeff,#163a66);
+--irr:light-dark(#c2410c,#ffa16b);--irrBg:light-dark(#ffeadd,#4a2615);
+--ok:light-dark(#127a3a,#6fe39a);--okBg:light-dark(#e2f7e9,#13422a);
+--bad:light-dark(#b4232f,#ff8a94);--badBg:light-dark(#fde4e6,#4a1a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:880px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,14px) 48px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;color:#fff;margin-bottom:18px}
+h1{font:800 clamp(30px,5vw,44px)/1.05 'Baloo 2',sans-serif;margin:0;text-wrap:balance}
+h1 span{color:var(--sun)}
+.sub{margin:4px 0 0;color:#e4f2ff;font-weight:700}
+.rulesBtn{background:transparent;border:2px solid #ffffffaa;color:#fff;border-radius:999px;padding:10px 18px;font:800 16px Nunito,sans-serif;cursor:pointer;min-height:44px}
+.rulesBtn:hover{background:#ffffff22}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.mode{background:var(--field);color:#fff;border:3px solid transparent;border-radius:18px;padding:14px 16px;text-align:left;cursor:pointer;font:inherit;min-height:44px}
+.mode b{display:block;font:800 20px/1.15 'Baloo 2',sans-serif}
+.mode small{display:block;color:#d6ebff;font-size:14px;margin-top:2px}
+.mode[aria-pressed=true]{background:var(--sun);color:var(--sunInk);border-color:#fff}
+.mode[aria-pressed=true] small{color:#3d3d3d}
+.board{background:var(--card);border-radius:26px;padding:clamp(18px,4vw,34px);box-shadow:0 18px 0 -6px #00000026}
+.hud{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;font-weight:800;color:var(--soft);font-size:15px}
+.bar{flex:1 1 200px;height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .3s}
+.pill{background:var(--regBg);color:var(--reg);padding:4px 12px;border-radius:99px;white-space:nowrap}
+.streak{background:var(--irrBg);color:var(--irr)}
+.q{text-align:center;padding:26px 0 8px}
+.ask{color:var(--soft);font-weight:800;margin:0}
+.verb{font:800 clamp(56px,13vw,104px)/1 'Baloo 2',sans-serif;margin:10px 0 4px;letter-spacing:.5px}
+.mean{color:var(--soft);font-weight:700;font-size:18px;margin:0}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.ans{font:800 24px 'Baloo 2',sans-serif;padding:14px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:64px}
+.ans:hover:not(:disabled){border-color:var(--reg)}
+.ans:focus-visible,.mode:focus-visible,.go:focus-visible,input:focus-visible,.rulesBtn:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.ans.reg{background:var(--regBg);color:var(--reg);border-color:transparent}
+.ans.irr{background:var(--irrBg);color:var(--irr);border-color:transparent}
+.ans.right{background:var(--okBg);color:var(--ok);border-color:var(--ok)}
+.ans.wrong{background:var(--badBg);color:var(--bad);border-color:var(--bad)}
+.ans:disabled{cursor:default}
+form.type{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;justify-content:center}
+form.type input{flex:1 1 240px;max-width:380px;font:800 26px 'Baloo 2',sans-serif;padding:10px 16px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--ink);text-align:center;min-height:60px}
+.go{font:800 20px 'Baloo 2',sans-serif;background:var(--sun);color:var(--sunInk);border:0;border-radius:16px;padding:12px 26px;cursor:pointer;min-height:56px}
+.go.ghost{background:transparent;color:var(--ink);border:3px solid var(--line)}
+.fb{margin-top:20px;border-radius:18px;padding:16px 18px;display:none;gap:6px}
+.fb.show{display:grid}
+.fb.ok{background:var(--okBg)}.fb.no{background:var(--badBg)}
+.fb .t{font:800 22px 'Baloo 2',sans-serif}
+.fb.ok .t{color:var(--ok)}.fb.no .t{color:var(--bad)}
+.pair{font:800 24px 'Baloo 2',sans-serif}
+.tag{display:inline-block;font:800 14px Nunito,sans-serif;padding:3px 10px;border-radius:99px;vertical-align:middle;margin-left:6px}
+.tag.reg{background:var(--regBg);color:var(--reg)}.tag.irr{background:var(--irrBg);color:var(--irr)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:6px}
+.end{text-align:center;padding:12px 0}
+.big{font:800 clamp(60px,14vw,96px)/1 'Baloo 2',sans-serif;margin:6px 0}
+.stars{font-size:40px;color:var(--sun);letter-spacing:6px;-webkit-text-stroke:1px #c9a400}
+table{width:100%;border-collapse:collapse;margin-top:14px;text-align:left}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft)}
+.dlg{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.dlg.show{display:flex}
+.dlg .in{background:var(--card);color:var(--ink);border-radius:22px;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:24px}
+.dlg h2{font:800 28px/1.1 'Baloo 2',sans-serif;margin:0 0 10px}
+.rule{border-left:0;background:var(--regBg);border-radius:14px;padding:10px 14px;margin:8px 0}
+.rule b{color:var(--reg)}
+.rule.i{background:var(--irrBg)}.rule.i b{color:var(--irr)}
+.note{color:#e4f2ff;font-size:14px;text-align:center;margin-top:16px}
+@media(max-width:600px){.modes{grid-template-columns:1fr}.answers{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}.pop{animation:none!important}}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.9);opacity:.3}100%{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Fiil Oyunu: <span>V1 → V2</span></h1>
+      <p class="sub">Düzenli mi, düzensiz mi? Geçmiş zamanı (V2) bul! · <a href="index.html" style="color:#ffd400;font-weight:800">Zaman Makinesi →</a></p>
+    </div>
+    <button class="rulesBtn" id="rulesBtn" type="button">Kurallar</button>
+  </header>
+
+  <div class="modes" role="group" aria-label="Oyun modu">
+    <button class="mode" type="button" data-m="sort" aria-pressed="true"><b>1. Ayır</b><small>Düzenli mi, düzensiz mi?</small></button>
+    <button class="mode" type="button" data-m="pick" aria-pressed="false"><b>2. Seç</b><small>Doğru V2 hangisi?</small></button>
+    <button class="mode" type="button" data-m="type" aria-pressed="false"><b>3. Yaz</b><small>V2'yi kendin yaz</small></button>
+  </div>
+
+  <main class="board" id="board" aria-live="polite"></main>
+  <p class="note">Her turda 20 soru var. Düzensiz fiiller 7. sınıf listesinden, düzenli fiiller sık kullanılanlardan seçilir.</p>
+</div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <div class="in">
+    <h2 id="dlgT">V2 nasıl yapılır?</h2>
+    <div class="rule"><b>Düzenli fiil (Regular): sonuna -ed eklenir.</b><br>play → played, open → opened, watch → watched</div>
+    <div class="rule"><b>Sonu -e ile bitiyorsa sadece -d eklenir.</b><br>like → liked, dance → danced, live → lived</div>
+    <div class="rule"><b>Sessiz harf + y ile bitiyorsa y düşer, -ied gelir.</b><br>study → studied, cry → cried, carry → carried<br><small>Ama sesli + y ise sadece -ed: play → played, enjoy → enjoyed</small></div>
+    <div class="rule"><b>Kısa fiil sessiz + sesli + sessiz ile bitiyorsa son harf ikilenir.</b><br>stop → stopped, plan → planned, shop → shopped</div>
+    <div class="rule i"><b>Düzensiz fiil (Irregular): kurala uymaz, ezberlenir!</b><br>go → went, eat → ate, buy → bought, see → saw<br><small>"goed", "eated" diye bir kelime yoktur.</small></div>
+    <div class="row"><button class="go" type="button" id="dlgClose">Anladım</button></div>
+  </div>
+</div>
+
+<script>
+{
+const IRR=[['begin','began','başlamak'],['bite','bit','ısırmak'],['blow','blew','üflemek, esmek'],['break','broke','kırmak'],['bring','brought','getirmek'],['build','built','inşa etmek'],['buy','bought','satın almak'],['catch','caught','yakalamak'],['choose','chose','seçmek'],['come','came','gelmek'],['cut','cut','kesmek'],['dig','dug','kazmak'],['do','did','yapmak'],['draw','drew','çizmek'],['drink','drank','içmek'],['drive','drove','sürmek'],['eat','ate','yemek'],['fall','fell','düşmek'],['feel','felt','hissetmek'],['fight','fought','kavga etmek'],['find','found','bulmak'],['fly','flew','uçmak'],['forget','forgot','unutmak'],['forgive','forgave','affetmek'],['get','got','almak, elde etmek'],['give','gave','vermek'],['go','went','gitmek'],['grow','grew','büyümek'],['have','had','sahip olmak'],['hear','heard','işitmek'],['hide','hid','gizlemek'],['hit','hit','vurmak'],['hold','held','tutmak'],['keep','kept','tutmak, saklamak'],['know','knew','bilmek'],['lose','lost','kaybetmek'],['make','made','yapmak'],['meet','met','buluşmak'],['pay','paid','ödemek'],['put','put','koymak'],['read','read','okumak'],['ride','rode','binmek, sürmek'],['run','ran','koşmak'],['say','said','söylemek, demek'],['see','saw','görmek'],['sell','sold','satmak'],['send','sent','göndermek'],['sing','sang','şarkı söylemek'],['sit','sat','oturmak'],['sleep','slept','uyumak'],['speak','spoke','konuşmak'],['spend','spent','harcamak'],['swim','swam','yüzmek'],['take','took','almak'],['teach','taught','öğretmek'],['tell','told','anlatmak'],['think','thought','düşünmek'],['wake','woke','uyanmak'],['win','won','kazanmak'],['write','wrote','yazmak']]
+  .map(a=>({v1:a[0],v2:a[1],tr:a[2],reg:false}));
+// rule: e = +ed, d = +d, y = -ied, x = son harf ikilenir
+const REGRAW=[['play','oynamak','e'],['open','açmak','e'],['watch','izlemek','e'],['visit','ziyaret etmek','e'],['help','yardım etmek','e'],['clean','temizlemek','e'],['cook','yemek pişirmek','e'],['walk','yürümek','e'],['talk','konuşmak','e'],['listen','dinlemek','e'],['start','başlamak','e'],['finish','bitirmek','e'],['want','istemek','e'],['look','bakmak','e'],['ask','sormak','e'],['call','aramak, seslenmek','e'],['jump','zıplamak','e'],['climb','tırmanmak','e'],['enjoy','keyif almak','e'],['stay','kalmak','e'],['wash','yıkamak','e'],['rain','yağmur yağmak','e'],['answer','cevaplamak','e'],['need','ihtiyaç duymak','e'],['paint','boyamak','e'],['work','çalışmak','e'],['like','sevmek, hoşlanmak','d'],['live','yaşamak','d'],['love','sevmek','d'],['dance','dans etmek','d'],['use','kullanmak','d'],['arrive','varmak','d'],['close','kapatmak','d'],['decide','karar vermek','d'],['hate','nefret etmek','d'],['smile','gülümsemek','d'],['study','ders çalışmak','y'],['try','denemek','y'],['cry','ağlamak','y'],['carry','taşımak','y'],['hurry','acele etmek','y'],['stop','durmak','x'],['plan','planlamak','x'],['drop','düşürmek','x'],['shop','alışveriş yapmak','x'],['travel','seyahat etmek','e']];
+const REG=REGRAW.map(([v,tr,r])=>({v1:v,tr,reg:true,rule:r,v2:r==='e'?v+'ed':r==='d'?v+'d':r==='y'?v.slice(0,-1)+'ied':v+v.slice(-1)+'ed',alt:v==='travel'?['travelled']:[]}));
+const ALL=[...IRR,...REG];
+const RULE={e:'Düzenli fiil: sonuna -ed eklenir.',d:'Düzenli fiil: sonu -e ile bittiği için sadece -d eklenir.',y:'Düzenli fiil: sessiz harf + y ile bittiği için y düşer, -ied eklenir.',x:'Düzenli fiil: kısa fiil, son harf ikilenir ve -ed eklenir.'};
+const PRAISE=['Harika!','Süper!','Aferin!','Çok iyi!','Bravo!','Tam isabet!'];
+const N=20;
+const $=s=>document.querySelector(s);
+const board=$('#board');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let mode='sort',qs=[],i=0,score=0,streak=0,best=0,miss=[],locked=false;
+function getBest(m){try{return +localStorage.getItem('fiil-best-'+m)||0}catch(e){return 0}}
+function setBest(m,v){try{localStorage.setItem('fiil-best-'+m,v)}catch(e){}}
+
+function deal(){
+  // yarı düzenli, yarı düzensiz
+  qs=shuffle([...shuffle(IRR).slice(0,N/2),...shuffle(REG).slice(0,N/2)]);
+  i=0;score=0;streak=0;best=0;miss=[];show();
+}
+function wrongs(q){
+  const v=q.v1,set=new Set();
+  if(q.reg){
+    if(q.rule==='e'){set.add(v+'d');set.add(v.endsWith('y')?v.slice(0,-1)+'ied':v+v.slice(-1)+'ed')}
+    if(q.rule==='d'){set.add(v+'ed');set.add(v.slice(0,-1)+'ied')}
+    if(q.rule==='y'){set.add(v+'ed');set.add(v+'d')}
+    if(q.rule==='x'){set.add(v+'ed');set.add(v+'d')}
+    set.add(v);
+  }else{
+    set.add(v.endsWith('e')?v+'d':v+'ed');
+    set.add(v);
+    for(const o of shuffle(IRR)){if(set.size>=5)break;if(o.v2!==q.v2)set.add(o.v2)}
+  }
+  set.delete(q.v2);(q.alt||[]).forEach(a=>set.delete(a));
+  return shuffle([...set]).slice(0,3);
+}
+function hud(){
+  return `<div class="hud"><span>Soru ${i+1} / ${qs.length}</span><div class="bar" aria-hidden="true"><i style="width:${i/qs.length*100}%"></i></div><span class="pill">Puan: ${score}</span><span class="pill streak">Seri: ${streak}</span></div>`;
+}
+function show(){
+  locked=false;
+  const q=qs[i];
+  let body='';
+  if(mode==='sort'){
+    body=`<p class="ask">Bu fiil düzenli mi, düzensiz mi?</p><div class="verb pop">${esc(q.v1)}</div><p class="mean">${esc(q.tr)}</p>
+    <div class="answers"><button class="ans reg" type="button" data-a="reg">Düzenli<br><small>Regular</small></button><button class="ans irr" type="button" data-a="irr">Düzensiz<br><small>Irregular</small></button></div>`;
+  }else if(mode==='pick'){
+    const opts=shuffle([q.v2,...wrongs(q)]);
+    body=`<p class="ask">Bu fiilin V2 hali hangisi?</p><div class="verb pop">${esc(q.v1)}</div><p class="mean">${esc(q.tr)}</p>
+    <div class="answers">${opts.map(o=>`<button class="ans" type="button" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  }else{
+    body=`<p class="ask">Bu fiilin V2 halini yaz:</p><div class="verb pop">${esc(q.v1)}</div><p class="mean">${esc(q.tr)}</p>
+    <form class="type" id="tf" autocomplete="off"><label for="ti" class="sr" style="position:absolute;left:-9999px">V2 cevabın</label><input id="ti" autocapitalize="off" spellcheck="false" placeholder="V2 = ?"><button class="go" type="submit">Kontrol et</button></form>`;
+  }
+  board.innerHTML=hud()+`<div class="q">${body}</div><div class="fb" id="fb"></div>`;
+  const ti=$('#ti');if(ti)ti.focus();
+}
+function judge(ok,given){
+  if(locked)return;locked=true;
+  const q=qs[i];
+  if(ok){score++;streak++;best=Math.max(best,streak)}else{streak=0;miss.push({q,given})}
+  const tag=q.reg?'<span class="tag reg">Düzenli</span>':'<span class="tag irr">Düzensiz</span>';
+  const why=q.reg?RULE[q.rule]:'Düzensiz fiil: kurala uymaz, ezberlenir.';
+  const fb=$('#fb');
+  fb.className='fb show pop '+(ok?'ok':'no');
+  fb.innerHTML=`<div class="t">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'Olmadı, doğrusu bu:'}</div>
+  <div class="pair">${esc(q.v1)} → ${esc(q.v2)}${q.alt&&q.alt.length?' <small>(ya da '+esc(q.alt[0])+')</small>':''} ${tag}</div>
+  <div>${why}</div>
+  <div class="row"><button class="go" type="button" id="next">${i+1<qs.length?'Sonraki →':'Sonucu gör'}</button></div>`;
+  board.querySelector('.hud').outerHTML=hud();
+  $('#next').focus();
+}
+function finish(){
+  const T=qs.length,r=score/T;const key=mode;const prev=getBest(key);if(T===N&&score>prev)setBest(key,score);
+  const st=r>=.9?3:r>=.6?2:r>=.3?1:0;
+  const msg=score===T?'Mükemmel! Hepsini bildin!':r>=.7?'Çok iyi gidiyorsun!':r>=.4?'Fena değil, biraz daha pratik!':'Kuralları bir kez daha oku ve tekrar dene!';
+  board.innerHTML=`<div class="end pop">
+  <p class="ask">Tur bitti!</p><div class="big">${score} / ${T}</div>
+  <div class="stars" aria-label="${st} yıldız">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>
+  <p style="font-weight:800;font-size:20px;margin:8px 0">${msg}</p>
+  <p class="mean">En uzun seri: ${best} · Bu moddaki rekorun: ${Math.max(prev,score)}</p>
+  ${miss.length?`<table><thead><tr><th>Fiil</th><th>Senin cevabın</th><th>Doğrusu</th></tr></thead><tbody>${miss.map(m=>`<tr><td>${esc(m.q.v1)} ${m.q.reg?'<span class="tag reg">Düzenli</span>':'<span class="tag irr">Düzensiz</span>'}</td><td>${esc(m.given||'—')}</td><td><b>${esc(m.q.v2)}</b></td></tr>`).join('')}</tbody></table>`:''}
+  <div class="row" style="justify-content:center;margin-top:18px"><button class="go" type="button" id="again">Yeni tur</button>${miss.length?'<button class="go ghost" type="button" id="retry">Yanlışları tekrar et</button>':''}</div></div>`;
+}
+board.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='next'){i++;i<qs.length?show():finish();return}
+  if(b.id==='again'){deal();return}
+  if(b.id==='retry'){qs=shuffle(miss.map(m=>m.q));i=0;score=0;streak=0;best=0;miss=[];show();return}
+  if(b.dataset.a&&!locked){
+    const q=qs[i];let ok;
+    if(mode==='sort'){ok=(b.dataset.a==='reg')===q.reg}
+    else{ok=b.dataset.a===q.v2}
+    board.querySelectorAll('.ans').forEach(x=>{x.disabled=true;
+      if(mode==='pick'&&x.dataset.a===q.v2)x.classList.add('right');
+      if(mode==='sort'&&(x.dataset.a==='reg')===q.reg)x.classList.add('right')});
+    if(!ok)b.classList.add('wrong');
+    judge(ok,mode==='sort'?(b.dataset.a==='reg'?'Düzenli':'Düzensiz'):b.dataset.a);
+  }
+});
+board.addEventListener('submit',e=>{
+  e.preventDefault();if(locked)return;
+  const ti=$('#ti');const g=ti.value.trim().toLowerCase();if(!g){ti.focus();return}
+  const q=qs[i];const ok=g===q.v2||(q.alt||[]).includes(g);
+  ti.disabled=true;ti.style.borderColor=ok?'var(--ok)':'var(--bad)';
+  judge(ok,g);
+});
+document.querySelectorAll('.mode').forEach(m=>m.addEventListener('click',()=>{
+  document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x===m));
+  mode=m.dataset.m;deal();
+}));
+const dlg=$('#dlg');
+$('#rulesBtn').addEventListener('click',()=>{dlg.classList.add('show');$('#dlgClose').focus()});
+$('#dlgClose').addEventListener('click',()=>{dlg.classList.remove('show');$('#rulesBtn').focus()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.classList.remove('show')});
+deal();
+}
+</script>
+</body>
+</html>

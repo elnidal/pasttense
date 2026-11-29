@@ -1,0 +1,8 @@
+# Past Tense – Geçmiş Zaman
+
+7. sınıf İngilizce için geçmiş zaman (Simple Past) çalışma sayfaları.
+
+- `index.html` – Geçmiş Zaman Makinesi: fiiller, cümleler, olumsuz, soru, zaman ifadeleri, was/were ve 20 soruluk test
+- `oyun.html` – Fiil Oyunu: düzenli / düzensiz fiiller, V1 → V2 (her tur 20 soru)
+
+Statik sayfalardır, derleme gerekmez.
