@@ -94,6 +94,15 @@ label{font-weight:800;font-size:15px;color:var(--soft);display:grid;gap:4px}
 .out b{color:var(--ok)}
 .check{display:grid;gap:6px;margin:10px 0;padding:0;list-style:none}
 .check li{background:var(--regBg);border-radius:12px;padding:8px 14px;font-weight:700}
+.slide{background:var(--regBg);border-radius:24px;padding:clamp(18px,4vw,32px);text-align:center;margin-top:10px}
+.sTop{display:flex;justify-content:space-between;gap:10px;font-weight:800;color:var(--soft);font-size:15px}
+.sEn{font:800 clamp(40px,9vw,76px)/1.05 'Baloo 2',sans-serif;color:var(--reg);margin:26px 0 10px;overflow-wrap:anywhere}
+.sTr{font:800 clamp(26px,5vw,40px)/1.15 'Baloo 2',sans-serif;min-height:56px;margin-bottom:22px}
+.sTr:not(:has(button)){display:inline-block;background:var(--sun);color:var(--sunInk);border-radius:14px;padding:4px 18px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+.tog{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:16px;color:var(--ink)}
+.tog input{width:22px;height:22px}
+.go:disabled{opacity:.4;cursor:default}
 @media(max-width:760px){.life{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.life:before{display:none}.read{grid-template-columns:1fr}}
 @media(max-width:600px){table{font-size:15px}}
 </style>
@@ -115,12 +124,13 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 
 /* ---------- kelimeler ---------- */
 const VOCAB=[
-['Hayat aşamaları',[['be born','doğmak'],['grow up','büyümek'],['graduate from university','üniversiteden mezun olmak'],['have a career','kariyer yapmak'],['have experience','deneyim sahibi olmak'],['get engaged','nişanlanmak'],['get married','evlenmek'],['raise children','çocuk yetiştirmek'],['have grandchildren','torun sahibi olmak'],['get retired','emekli olmak'],['live alone','yalnız yaşamak'],['die','ölmek'],['move','taşınmak']]],
+['Yaşam ve dönüm noktaları',[['be born','doğmak'],['grow up','büyümek, yetişmek'],['die','ölmek'],['move','taşınmak'],['get married','evlenmek'],['graduate','mezun olmak'],['raise (children)','(çocuk) yetiştirmek'],['retire / get retired','emekli olmak'],['attend','katılmak'],['get engaged','nişanlanmak'],['have grandchildren','torun sahibi olmak'],['live alone','yalnız yaşamak']]],
+['Başarı, bilim ve icat',[['achievement','başarı'],['award / prize','ödül'],['get a prize','ödül almak'],['invent','icat etmek'],['invention','icat'],['inventor','mucit'],['discover','keşfetmek'],['discoverer','kâşif'],['gravity','yer çekimi'],['scholarship','burs'],['find','bulmak'],['produce','üretmek'],['design','tasarlamak'],['compose','beste yapmak'],['competition','yarışma']]],
+['Meslek ve sıfatlar',[['career','kariyer'],['have a career','kariyer yapmak'],['experience','deneyim, tecrübe'],['author','yazar'],['architect','mimar'],['composer','besteci'],['engineer','mühendis'],['brilliant','parlak, zeki, harika'],['talented','yetenekli'],['talent','yetenek'],['famous / well-known','ünlü, tanınmış'],['alone','yalnız'],['successful','başarılı'],['extraordinary','olağanüstü'],['important','önemli'],['international','uluslararası'],['field','alan']]],
 ['Hayatın bölümleri',[['birth','doğum'],['childhood','çocukluk'],['education','eğitim'],['family','aile'],['profession','meslek'],['success','başarı'],['old age','yaşlılık'],['life','yaşam, hayat'],['journey','yolculuk'],['milestone','dönüm noktası'],['stage','aşama'],['beginning','başlangıç'],['during life','hayatı boyunca']]],
-['Başarı ve keşifler',[['invent','icat etmek'],['invention','icat'],['inventor','mucit'],['discover','keşfetmek'],['find','bulmak'],['produce','üretmek'],['design','tasarlamak'],['compose','beste yapmak'],['get a prize','ödül almak'],['award','ödül, ödüllendirmek'],['scholarship','burs'],['competition','yarışma'],['become','olmak'],['change','değiştirmek']]],
-['Kişileri anlatırken',[['famous / well-known','ünlü'],['successful','başarılı'],['talented','yetenekli'],['talent','yetenek'],['brilliant','parlak, çok zeki'],['extraordinary','olağanüstü'],['important','önemli'],['international','uluslararası'],['influence','etki'],['engineer','mühendis'],['government','hükümet'],['career','kariyer'],['field','alan']]],
-['Okuma parçalarından',[['electricity','elektrik'],['radio waves','radyo dalgaları'],['wireless','kablosuz'],['communication','iletişim'],['device','alet, cihaz'],['remote controller','kumanda'],['wing','kanat'],['flight','uçuş'],['science','bilim, fen'],['history','tarih'],['unfortunately','ne yazık ki'],['of course','tabii ki'],['behind','arkasında']]]
+['Okuma parçalarından',[['electricity','elektrik'],['radio waves','radyo dalgaları'],['wireless','kablosuz'],['communication','iletişim'],['device','alet, cihaz'],['remote controller','kumanda'],['wing','kanat'],['flight','uçuş'],['science','bilim, fen'],['history','tarih'],['government','hükümet'],['influence','etki'],['become','olmak'],['change','değiştirmek'],['unfortunately','ne yazık ki'],['of course','tabii ki'],['behind','arkasında']]]
 ];
+const SEQ=VOCAB.flatMap(([g,l])=>l.map(v=>[v[0],v[1],g]));
 const ALLV=VOCAB.flatMap(g=>g[1]);
 
 /* ---------- okuma parçaları ---------- */
@@ -227,13 +237,23 @@ const SEC=[
  init(){const f=()=>{const v=+document.getElementById('yr').value;document.getElementById('yrOut').textContent=yearWords(v)||'1000 ile 2099 arasında bir yıl yaz.'};document.getElementById('yr').addEventListener('input',f);f()},
  ex:KONU},
 {id:'kelimeler',name:'2. Kelimeler',title:'Kelimeler: Vocabulary',kick:'Ünite 3 kelime listesi',
- html:()=>`<p>Karta dokun, Türkçesini gör. Bir daha dokunursan İngilizcesine döner.</p>
- <div class="ctrl"><label style="flex:1 1 260px">Kelime ara<input type="search" id="vs" placeholder="ör. born, ödül"></label><button class="go ghost" type="button" id="vAll">Hepsini çevir</button></div>
- <div id="vList"></div>`,
- init(){const draw=()=>{const s=document.getElementById('vs').value.trim().toLowerCase();document.getElementById('vList').innerHTML=VOCAB.map(([g,list])=>{const L=list.filter(v=>!s||v[0].includes(s)||v[1].toLowerCase().includes(s));return L.length?`<h3>${esc(g)}</h3><div class="vgrid">${L.map(v=>`<button type="button" class="vc" aria-pressed="false" data-en="${esc(v[0])}" data-tr="${esc(v[1])}">${esc(v[0])}</button>`).join('')}</div>`:''}).join('')||'<p>Bu kelime listede yok.</p>'};
-  document.getElementById('vs').addEventListener('input',draw);
-  document.getElementById('vList').addEventListener('click',e=>{const c=e.target.closest('.vc');if(!c)return;const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);c.innerHTML=on?`${esc(c.dataset.tr)}<small>${esc(c.dataset.en)}</small>`:esc(c.dataset.en)});
-  let all=false;document.getElementById('vAll').addEventListener('click',()=>{all=!all;document.querySelectorAll('.vc').forEach(c=>{c.setAttribute('aria-pressed',all);c.innerHTML=all?`${esc(c.dataset.tr)}<small>${esc(c.dataset.en)}</small>`:esc(c.dataset.en)})});draw()},
+ html:()=>`<div class="chips" id="vm"><button type="button" class="chip" aria-pressed="true" data-m="seq">Sırayla kartlar</button><button type="button" class="chip" aria-pressed="false" data-m="flip">Çevirmeli kartlar</button><button type="button" class="chip" aria-pressed="false" data-m="list">Liste</button></div><div id="vBody"></div>`,
+ init(){let i=0,hide=false;const body=document.getElementById('vBody');
+  const seq=()=>{const v=SEQ[i];body.innerHTML=`<p class="mean">Kelimeyi ve anlamını defterine yaz, sonra "Sonraki"ye bas. Klavyede ← → okları da çalışır.</p>
+   <div class="slide"><div class="sTop"><span>${esc(v[2])}</span><b>${i+1} / ${SEQ.length}</b></div><div class="sEn">${esc(v[0])}</div><div class="sTr">${hide?'<button type="button" class="go ghost" id="reveal">Anlamı göster</button>':esc(v[1])}</div>
+   <div class="bar"><i style="width:${(i+1)/SEQ.length*100}%"></i></div></div>
+   <div class="nav"><button type="button" class="go ghost" id="prev"${i===0?' disabled':''}>← Önceki</button><label class="tog"><input type="checkbox" id="hide"${hide?' checked':''}> Anlamı gizle (kendini dene)</label><button type="button" class="go" id="next"${i===SEQ.length-1?' disabled':''}>Sonraki →</button></div>
+   <label style="max-width:360px">Gruba atla<select id="jump">${VOCAB.map(([g])=>`<option${SEQ[i][2]===g?' selected':''}>${esc(g)}</option>`).join('')}</select></label>`};
+  const flip=()=>{body.innerHTML=`<p>Karta dokun, Türkçesini gör. Bir daha dokunursan İngilizcesine döner.</p>`+VOCAB.map(([g,list])=>`<h3>${esc(g)}</h3><div class="vgrid">${list.map(v=>`<button type="button" class="vc" aria-pressed="false" data-en="${esc(v[0])}" data-tr="${esc(v[1])}">${esc(v[0])}</button>`).join('')}</div>`).join('')};
+  const list=()=>{let n=0;body.innerHTML=VOCAB.map(([g,l])=>`<h3>${esc(g)}</h3><table><thead><tr><th>#</th><th>İngilizce</th><th>Türkçe</th></tr></thead><tbody>${l.map(v=>`<tr><td>${++n}</td><td><b>${esc(v[0])}</b></td><td>${esc(v[1])}</td></tr>`).join('')}</tbody></table>`).join('')};
+  let mode='seq';const draw=()=>({seq,flip,list})[mode]();
+  body.addEventListener('click',e=>{const t=e.target;
+   if(t.closest('#prev')&&i>0){i--;draw()}else if(t.closest('#next')&&i<SEQ.length-1){i++;draw()}else if(t.closest('#reveal')){t.closest('.sTr').textContent=SEQ[i][1]}
+   const c=t.closest('.vc');if(c){const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);c.innerHTML=on?`${esc(c.dataset.tr)}<small>${esc(c.dataset.en)}</small>`:esc(c.dataset.en)}});
+  body.addEventListener('change',e=>{if(e.target.id==='hide'){hide=e.target.checked;draw()}if(e.target.id==='jump'){i=SEQ.findIndex(v=>v[2]===e.target.value);draw()}});
+  document.getElementById('vm').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;mode=c.dataset.m;document.querySelectorAll('#vm .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));draw()});
+  keyH=e=>{if(mode!=='seq'||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight'&&i<SEQ.length-1){i++;draw()}if(e.key==='ArrowLeft'&&i>0){i--;draw()}};
+  addEventListener('keydown',keyH);draw()},
  ex:()=>vocabQ(10)},
 {id:'okuma',name:'3. Okuma',title:'Reading: Ünlü hayatlar',kick:'Oku ve cevapla',
  html:()=>`<p>Bir kişi seç, biyografisini oku, sonra soruları cevapla. Kalın yazılanlar geçmiş zaman fiilleri.</p>
@@ -288,10 +308,11 @@ const SEC=[
  init(){mountQuiz('final',()=>shuf([...KONU,...ASK,...vocabQ(8),...PEOPLE.flatMap(p=>p.q.map(q=>[`(${p.name}) ${q[0]}`,q[1],q[2]]))]).slice(0,20),'Biyografi ustası oldun!')}}
 ];
 
-let cur=0;
+let cur=0,keyH=null;
 const nav=document.getElementById('steps'),lvl=document.getElementById('lvl');
 nav.innerHTML=SEC.map(l=>`<a href="#${l.id}">${esc(l.name)}</a>`).join('');
 function open(){
+  if(keyH){removeEventListener('keydown',keyH);keyH=null}
   const h=location.hash.slice(1);const k=SEC.findIndex(l=>l.id===h);cur=k<0?0:k;const L=SEC[cur];
   nav.querySelectorAll('a').forEach((a,i)=>a.setAttribute('aria-current',i===cur));
   nav.querySelectorAll('a')[cur].scrollIntoView({block:'nearest',inline:'nearest'});
