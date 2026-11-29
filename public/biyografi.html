@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 3: Biographies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful classroom lesson, short Turkish rules, same family as the Time Machine page
+   IDEA: a life told as a timeline of stamped milestones, like a museum wall of famous lives
+   PICTURE: the big life-stage timeline and each person's timeline strip beside their story
+   COLOUR and TYPE: poster blue field, sunny yellow, blue/orange tags; Baloo 2 + Nunito
+   LAYOUT: title, section stepper, one white board per section; stacks on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#0b8fd8,#06243d);--field:light-dark(#0a7fc2,#0a2f50);
+--card:light-dark(#ffffff,#10314f);--ink:light-dark(#16203a,#eef4fb);--soft:light-dark(#4b5876,#a9bed4);
+--line:light-dark(#d7e3ef,#24507a);--sun:#ffd400;--sunInk:#1b1b1b;
+--reg:light-dark(#1557c0,#7fb2ff);--regBg:light-dark(#e3eeff,#163a66);
+--irr:light-dark(#c2410c,#ffa16b);--irrBg:light-dark(#ffeadd,#4a2615);
+--ok:light-dark(#127a3a,#6fe39a);--okBg:light-dark(#e2f7e9,#13422a);
+--bad:light-dark(#b4232f,#ff8a94);--badBg:light-dark(#fde4e6,#4a1a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,14px) 48px}
+header{color:#fff;margin-bottom:16px}
+h1{font:800 clamp(32px,5.5vw,50px)/1.05 'Baloo 2',sans-serif;margin:0;text-wrap:balance}
+h1 span{color:var(--sun)}
+.sub{margin:6px 0 0;color:#e4f2ff;font-weight:700;max-width:64ch}
+.sub a{color:var(--sun);font-weight:800}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:8px;scroll-snap-type:x mandatory}
+.steps a{flex:none;scroll-snap-align:start;text-decoration:none;color:#fff;background:var(--field);border:3px solid transparent;border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.steps a[aria-current=true]{background:var(--sun);color:var(--sunInk);border-color:#fff}
+.lvl{background:var(--card);border-radius:26px;padding:clamp(18px,4vw,34px);box-shadow:0 18px 0 -6px #00000026}
+h2{font:800 clamp(26px,4vw,36px)/1.1 'Baloo 2',sans-serif;margin:0 0 6px;text-wrap:balance}
+h3{font:800 23px/1.2 'Baloo 2',sans-serif;margin:26px 0 6px}
+.kick{color:var(--soft);font-weight:800;margin:0;font-size:15px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+.rule{background:var(--regBg);border-radius:16px;padding:12px 16px}
+.rule b{display:block;color:var(--reg);font:800 19px/1.25 'Baloo 2',sans-serif}
+.rule.o{background:var(--irrBg)}.rule.o b{color:var(--irr)}
+.rule.y{background:#fff4b8;color:#2a2400}.rule.y b{color:#6b5200}
+.formula{font:800 clamp(19px,3.2vw,26px)/1.25 'Baloo 2',sans-serif;background:var(--sun);color:var(--sunInk);border-radius:16px;padding:12px 18px;text-align:center;margin:12px 0}
+mark{background:var(--sun);color:var(--sunInk);border-radius:6px;padding:0 4px}
+s{color:var(--bad)}
+/* life timeline */
+.life{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:18px 0 6px;position:relative}
+.life:before{content:"";position:absolute;left:4%;right:4%;top:27px;height:6px;border-radius:9px;background:var(--line)}
+.st{position:relative;text-align:center;display:grid;justify-items:center;gap:4px}
+.dot{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--sunInk);font:800 24px 'Baloo 2',sans-serif;border:5px solid var(--card)}
+.st:nth-child(even) .dot{background:var(--reg);color:#fff}
+.st b{font:800 17px/1.1 'Baloo 2',sans-serif}
+.st span{font-size:14px;color:var(--soft);line-height:1.3}
+.st i{font-style:normal;font-weight:800;font-size:14px;color:var(--reg);line-height:1.3}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text],input[type=number],input[type=search],select{font:700 18px Nunito,sans-serif;padding:9px 14px;border-radius:12px;border:3px solid var(--line);background:var(--card);color:var(--ink);min-height:50px;width:100%}
+label{font-weight:800;font-size:15px;color:var(--soft);display:grid;gap:4px}
+.go{font:800 19px 'Baloo 2',sans-serif;background:var(--sun);color:var(--sunInk);border:0;border-radius:14px;padding:10px 22px;cursor:pointer;min-height:50px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.go.ghost{background:transparent;color:var(--ink);border:3px solid var(--line)}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.big{font:800 clamp(24px,4vw,34px)/1.2 'Baloo 2',sans-serif;color:var(--reg);margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font:800 16px Nunito,sans-serif;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:46px}
+.chip[aria-pressed=true]{background:var(--reg);border-color:var(--reg);color:#fff}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:12px 0}
+.vc{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;min-height:86px;padding:10px;cursor:pointer;font:800 20px/1.15 'Baloo 2',sans-serif;display:grid;place-items:center;text-align:center}
+.vc small{display:block;font:700 13px Nunito,sans-serif;color:var(--soft)}
+.vc[aria-pressed=true]{background:var(--okBg);border-color:var(--ok);color:var(--ok)}
+/* reading */
+.read{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:10px}
+.text{background:var(--regBg);border-radius:18px;padding:18px 20px;font-size:18px;line-height:1.75}
+.text b{color:var(--reg)}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:5px solid var(--sun)}
+.tl li{position:relative;margin:0 0 12px;padding-left:8px}
+.tl li:before{content:"";position:absolute;left:-30px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--card);border:5px solid var(--reg)}
+.tl b{display:block;font:800 21px/1.1 'Baloo 2',sans-serif;color:var(--irr)}
+.mean{font-size:15px;color:var(--soft)}
+/* quiz */
+.q{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.q p{margin:0 0 8px;font:800 20px/1.25 'Baloo 2',sans-serif}
+.opt{font:800 17px/1.2 'Baloo 2',sans-serif;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:8px 16px;cursor:pointer;min-height:46px;margin:0 8px 8px 0;text-align:left}
+.opt.right{background:var(--okBg);color:var(--ok);border-color:var(--ok)}.opt.wrong{background:var(--badBg);color:var(--bad);border-color:var(--bad)}
+.fb{font-weight:700;color:var(--soft)}
+.score{font:800 30px 'Baloo 2',sans-serif;text-align:center;margin-top:12px}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px}
+/* writing */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.out{background:var(--okBg);border-radius:18px;padding:18px 20px;font-size:19px;line-height:1.75;margin-top:12px}
+.out b{color:var(--ok)}
+.check{display:grid;gap:6px;margin:10px 0;padding:0;list-style:none}
+.check li{background:var(--regBg);border-radius:12px;padding:8px 14px;font-weight:700}
+@media(max-width:760px){.life{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.life:before{display:none}.read{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Unit 3: <span>Biographies</span></h1>
+  <p class="sub">Ünlü insanların hayatlarını oku, sorularını cevapla, kendi biyografini yaz! · <a href="index.html">Zaman Makinesi</a> · <a href="oyun.html">Fiil Oyunu</a></p>
+</header>
+<nav class="steps" id="steps" aria-label="Bölümler"></nav>
+<main class="lvl" id="lvl" aria-live="polite"></main>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- kelimeler ---------- */
+const VOCAB=[
+['Hayat aşamaları',[['be born','doğmak'],['grow up','büyümek'],['graduate from university','üniversiteden mezun olmak'],['have a career','kariyer yapmak'],['have experience','deneyim sahibi olmak'],['get engaged','nişanlanmak'],['get married','evlenmek'],['raise children','çocuk yetiştirmek'],['have grandchildren','torun sahibi olmak'],['get retired','emekli olmak'],['live alone','yalnız yaşamak'],['die','ölmek'],['move','taşınmak']]],
+['Hayatın bölümleri',[['birth','doğum'],['childhood','çocukluk'],['education','eğitim'],['family','aile'],['profession','meslek'],['success','başarı'],['old age','yaşlılık'],['life','yaşam, hayat'],['journey','yolculuk'],['milestone','dönüm noktası'],['stage','aşama'],['beginning','başlangıç'],['during life','hayatı boyunca']]],
+['Başarı ve keşifler',[['invent','icat etmek'],['invention','icat'],['inventor','mucit'],['discover','keşfetmek'],['find','bulmak'],['produce','üretmek'],['design','tasarlamak'],['compose','beste yapmak'],['get a prize','ödül almak'],['award','ödül, ödüllendirmek'],['scholarship','burs'],['competition','yarışma'],['become','olmak'],['change','değiştirmek']]],
+['Kişileri anlatırken',[['famous / well-known','ünlü'],['successful','başarılı'],['talented','yetenekli'],['talent','yetenek'],['brilliant','parlak, çok zeki'],['extraordinary','olağanüstü'],['important','önemli'],['international','uluslararası'],['influence','etki'],['engineer','mühendis'],['government','hükümet'],['career','kariyer'],['field','alan']]],
+['Okuma parçalarından',[['electricity','elektrik'],['radio waves','radyo dalgaları'],['wireless','kablosuz'],['communication','iletişim'],['device','alet, cihaz'],['remote controller','kumanda'],['wing','kanat'],['flight','uçuş'],['science','bilim, fen'],['history','tarih'],['unfortunately','ne yazık ki'],['of course','tabii ki'],['behind','arkasında']]]
+];
+const ALLV=VOCAB.flatMap(g=>g[1]);
+
+/* ---------- okuma parçaları ---------- */
+const PEOPLE=[
+{id:'einstein',name:'Albert Einstein',job:'Fizikçi',
+ text:`Albert Einstein <b>was born</b> in Ulm, Germany, on 14th March 1879. He <b>grew up</b> in Munich. People say he was a bad student, but this isn't true. He was very good at maths and physics, but he didn't like the strict teachers at his school. He <b>graduated from</b> the Federal Polytechnic School in Zurich in 1900. In 1903, he <b>got married</b> to Mileva Marić. They <b>had</b> two sons, Hans Albert and Eduard. Einstein <b>worked</b> in an office in Bern, and in his free time he <b>wrote</b> very important papers about physics. In 1921, he <b>got the Nobel Prize</b> in Physics. In 1933, he <b>moved</b> to the USA. He <b>died</b> in Princeton in April 1955.`,
+ tl:[['1879','Ulm\'da doğdu'],['1900','Zürih\'te mezun oldu'],['1903','Mileva Marić ile evlendi'],['1921','Nobel Fizik Ödülü'],['1933','ABD\'ye taşındı'],['1955','Princeton\'da öldü']],
+ q:[['Where was Einstein born?',['In Ulm, Germany.','In Zurich.','In Princeton.'],'Metin: born in Ulm, Germany.'],['When was he born?',['In 1879.','In 1900.','In 1921.'],'14th March 1879.'],['Which school did he graduate from?',['The Federal Polytechnic School in Zurich.','A school in Munich.','Princeton University.'],'graduated from the Federal Polytechnic School in Zurich.'],['Who did he marry?',['Mileva Marić.','Pauline Koch.','Hans Albert.'],'In 1903, he got married to Mileva Marić.'],['How many children did they have?',['Two.','One.','Three.'],'two sons: Hans Albert and Eduard.'],['Was Einstein good at maths?',['Yes, he was.','No, he wasn\'t.','Yes, he did.'],'Was ile sorulan soruya was ile cevap verilir.'],['What did he get in 1921?',['The Nobel Prize in Physics.','A job in Bern.','A new house.'],'In 1921, he got the Nobel Prize.'],['When did he move to the USA?',['In 1933.','In 1903.','In 1955.'],'In 1933, he moved to the USA.']]},
+{id:'tesla',name:'Nikola Tesla',job:'Mucit',
+ text:`Nikola Tesla <b>was born</b> in Smiljan in 1856. Today, Smiljan is in Croatia. His father was a priest, and his mother <b>invented</b> small tools for the house. Tesla <b>studied</b> engineering in Austria. In 1884, he <b>moved</b> to New York. He <b>worked</b> for Thomas Edison for a short time, but they didn't agree about electricity. Tesla was a brilliant inventor. He <b>invented</b> the AC motor and <b>worked</b> on radio waves and wireless communication. In 1898, he <b>showed</b> people a small boat with a remote controller. Tesla never <b>got married</b>, and he didn't have any children. He <b>lived alone</b> in a hotel in New York. Unfortunately, he <b>died</b> there in 1943.`,
+ tl:[['1856','Smiljan\'da doğdu'],['1884','New York\'a taşındı'],['1898','Uzaktan kumandalı tekne'],['1943','New York\'ta öldü']],
+ q:[['Where was Tesla born?',['In Smiljan.','In New York.','In Austria.'],'born in Smiljan.'],['What did he study?',['Engineering.','Medicine.','Music.'],'He studied engineering in Austria.'],['When did he move to New York?',['In 1884.','In 1856.','In 1943.'],'In 1884, he moved to New York.'],['Who did he work for?',['Thomas Edison.','Albert Einstein.','His father.'],'He worked for Thomas Edison.'],['What did he invent?',['The AC motor.','The telephone.','The airplane.'],'He invented the AC motor.'],['What did he show people in 1898?',['A boat with a remote controller.','A radio.','A car.'],'a small boat with a remote controller.'],['Did Tesla get married?',['No, he didn\'t.','Yes, he did.','No, he wasn\'t.'],'Did ile sorulan soruya did / didn\'t ile cevap verilir.'],['How did he live in New York?',['Alone, in a hotel.','With his children.','With Edison.'],'He lived alone in a hotel.']]},
+{id:'sancar',name:'Aziz Sancar',job:'Bilim insanı',
+ text:`Aziz Sancar <b>was born</b> in Savur, Mardin, in 1946. He was the seventh of eight children. His parents didn't go to school, but they wanted a good education for their children. Aziz was a hardworking student. He <b>graduated from</b> Istanbul University, Faculty of Medicine in 1969. Then he <b>worked</b> as a doctor in Savur for two years. Later, he <b>went</b> to the USA and <b>studied</b> biochemistry. He <b>got</b> his PhD in 1977. He <b>got married</b> to Gwen Boles, an American scientist. In 2015, he <b>won the Nobel Prize</b> in Chemistry for his studies on DNA. He <b>became</b> the first Turkish scientist with a Nobel Prize in science.`,
+ tl:[['1946','Savur, Mardin\'de doğdu'],['1969','Tıp fakültesinden mezun oldu'],['1977','ABD\'de doktora'],['2015','Nobel Kimya Ödülü']],
+ q:[['Where was Aziz Sancar born?',['In Savur, Mardin.','In Istanbul.','In the USA.'],'born in Savur, Mardin.'],['How many children did his parents have?',['Eight.','Seven.','Two.'],'the seventh of eight children.'],['Did his parents go to school?',['No, they didn\'t.','Yes, they did.','No, they weren\'t.'],'His parents didn\'t go to school.'],['Which university did he graduate from?',['Istanbul University.','Ankara University.','Harvard University.'],'Istanbul University, Faculty of Medicine.'],['What was his first job?',['He was a doctor.','He was a teacher.','He was an engineer.'],'he worked as a doctor in Savur.'],['When did he get his PhD?',['In 1977.','In 1969.','In 2015.'],'He got his PhD in 1977.'],['Who did he marry?',['Gwen Boles.','Mileva Marić.','A Turkish doctor.'],'He got married to Gwen Boles.'],['What did he win in 2015?',['The Nobel Prize in Chemistry.','The Nobel Prize in Physics.','A competition in Mardin.'],'In 2015, he won the Nobel Prize in Chemistry.']]},
+{id:'biret',name:'İdil Biret',job:'Piyanist',
+ text:`İdil Biret <b>was born</b> in Ankara on 21st November 1941. She <b>started</b> to play the piano when she was only three years old. She was an extraordinary and talented child. In 1948, the Turkish government <b>made</b> a special law for talented children like her. With this law, she <b>got a scholarship</b> and <b>went</b> to Paris. She was only seven years old. She <b>studied</b> at the Paris Conservatoire and <b>graduated</b> when she was fifteen. She <b>became</b> a famous pianist and <b>gave</b> concerts all over the world. She also <b>recorded</b> many albums.`,
+ tl:[['1941','Ankara\'da doğdu'],['1944','3 yaşında piyanoya başladı'],['1948','Burs aldı, Paris\'e gitti'],['1957','15 yaşında mezun oldu']],
+ q:[['Where was İdil Biret born?',['In Ankara.','In Paris.','In Istanbul.'],'born in Ankara.'],['When did she start to play the piano?',['When she was three.','When she was seven.','When she was fifteen.'],'when she was only three years old.'],['What did the government make in 1948?',['A special law.','A piano.','A concert hall.'],'the Turkish government made a special law.'],['Where did she go?',['To Paris.','To Ankara.','To the USA.'],'she got a scholarship and went to Paris.'],['How old was she then?',['Seven.','Three.','Fifteen.'],'She was only seven years old.'],['When did she graduate?',['When she was fifteen.','When she was seven.','In 1941.'],'graduated when she was fifteen.'],['What did she become?',['A famous pianist.','A doctor.','A teacher.'],'She became a famous pianist.'],['Was she a talented child?',['Yes, she was.','Yes, she did.','No, she wasn\'t.'],'She was an extraordinary and talented child.']]},
+{id:'hurkus',name:'Vecihi Hürkuş',job:'Pilot',
+ text:`Vecihi Hürkuş <b>was born</b> in Istanbul in 1896. When he was a child, he loved planes and dreamed about flight. He <b>became</b> a pilot in the army and he <b>fought</b> in the Turkish War of Independence. He wanted a Turkish plane with Turkish wings. In 1925, he <b>designed</b> and <b>built</b> the first Turkish airplane, Vecihi K-VI. He <b>flew</b> it in İzmir. Later, he <b>opened</b> a flight school for young pilots in Istanbul. He was a brave and successful man. He <b>died</b> in Ankara in 1969.`,
+ tl:[['1896','İstanbul\'da doğdu'],['1925','İlk Türk uçağını yaptı'],['1932','Uçuş okulu açtı'],['1969','Ankara\'da öldü']],
+ q:[['Where was Vecihi Hürkuş born?',['In Istanbul.','In İzmir.','In Ankara.'],'born in Istanbul.'],['What was his job?',['He was a pilot.','He was a doctor.','He was a pianist.'],'He became a pilot in the army.'],['What did he design in 1925?',['The first Turkish airplane.','A car.','A flight school.'],'he designed and built the first Turkish airplane.'],['Where did he fly the Vecihi K-VI?',['In İzmir.','In Paris.','In Ankara.'],'He flew it in İzmir.'],['What did he open later?',['A flight school.','A hospital.','A museum.'],'he opened a flight school.'],['When did he die?',['In 1969.','In 1925.','In 1896.'],'He died in Ankara in 1969.']]}
+];
+
+/* ---------- soru sorma ---------- */
+const ASK=[['"He was born in 1879." → Soru?',['When was he born?','When did he born?','When he was born?'],'be born → was / were born. Did kullanılmaz!'],
+['"She was born in Ankara." → Soru?',['Where was she born?','Where did she born?','Where she was born?'],'Yer soruyoruz: Where was she born?'],
+['"He graduated from Istanbul University." → Soru?',['Which university did he graduate from?','Which university did he graduated from?','Which university was he graduate from?'],'Did + V1: graduate. "from" sona gelir.'],
+['"They had two children." → Soru?',['How many children did they have?','How many children did they had?','How much children did they have?'],'Sayılabilen için How many, did + have.'],
+['"He got married in 1903." → Soru?',['When did he get married?','When did he got married?','When was he got married?'],'Did + V1: get married.'],
+['"He invented the AC motor." → Soru?',['What did he invent?','What did he invented?','What was he invent?'],'Did + V1: invent.'],
+['"She became a pianist." → Soru?',['What did she become?','What did she became?','What was she become?'],'become → became, soruda did + become.'],
+['"He died in 1943." → Soru?',['When did he die?','When did he died?','When was he die?'],'Did + V1: die.'],
+['"She went to Paris when she was seven." → Soru?',['How old was she when she went to Paris?','How old did she when she went to Paris?','How many old was she?'],'Yaş sorarken How old.'],
+['"He married Mileva Marić." → Soru?',['Who did he marry?','Who did he married?','Who was he marry?'],'Kişi sorarken Who.'],
+['"Where" ne demek?',['Nerede / nereye','Ne zaman','Kim'],'Where → yer.'],
+['"When" ne demek?',['Ne zaman','Nerede','Hangi'],'When → zaman.'],
+['"Which" ne demek?',['Hangi','Kim','Neden'],'Which university? → Hangi üniversite?'],
+['"How many" ne demek?',['Kaç tane','Ne kadar (para)','Kaç yaşında'],'How many children? → Kaç çocuk?'],
+['"Was she born in Ankara?" → Cevap?',['Yes, she was.','Yes, she did.','Yes, she born.'],'Was ile sorulursa was ile cevap.'],
+['"Did he get the Nobel Prize?" → Cevap?',['Yes, he did.','Yes, he was.','Yes, he got.'],'Did ile sorulursa did ile cevap.']];
+
+/* ---------- konu alıştırması ---------- */
+const KONU=[['Einstein ___ in Germany.',['was born','born','did born'],'Doğmak her zaman was / were born.'],
+['They ___ born in 1990.',['were','was','did'],'they → were.'],
+['She ___ from university in 2005.',['graduated','graduate','graduates'],'Geçmiş zaman: graduated.'],
+['He ___ up in a small village.',['grew','grow','growed'],'grow → grew (düzensiz).'],
+['They ___ married in 2010.',['got','get','getted'],'get → got.'],
+['Hangisi doğru?',['He was born in 1879.','He was born on 1879.','He was born at 1879.'],'Yıllardan önce in.'],
+['Hangisi doğru?',['She was born on 5th April.','She was born in 5th April.','She was born at 5th April.'],'Gün ve ay ile on.'],
+['1879 nasıl okunur?',['eighteen seventy-nine','one thousand eight seventy-nine','eighteen hundred seventy'],'Yıllar ikişer ikişer okunur: 18 / 79.'],
+['2005 nasıl okunur?',['two thousand (and) five','twenty oh five','twenty five'],'2000-2009: two thousand and ...'],
+['1905 nasıl okunur?',['nineteen oh five','nineteen five','one nine zero five'],'0 → "oh" diye okunur.']];
+
+/* ---------- yıl okuma ---------- */
+const ONES=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const two=n=>n<20?ONES[n]:TENS[Math.floor(n/10)]+(n%10?'-'+ONES[n%10]:'');
+function yearWords(y){
+  if(!Number.isInteger(y)||y<1000||y>2099)return'';
+  if(y===2000)return'two thousand';
+  if(y>2000&&y<2010)return'two thousand (and) '+ONES[y-2000];
+  const a=Math.floor(y/100),b=y%100;
+  if(b===0)return two(a)+' hundred';
+  return two(a)+' '+(b<10?'oh '+ONES[b]:two(b));
+}
+
+/* ---------- quiz ---------- */
+function mountQuiz(id,gen,msg){
+  const el=document.getElementById(id);if(!el)return;let items,ok,done;
+  const render=()=>{items=typeof gen==='function'?gen():gen;ok=0;done=0;
+    el.innerHTML=items.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${esc(q[0])}</p><div>${shuf(q[1]).map(o=>`<button type="button" class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('')+`<div class="score"></div><div class="nav" style="justify-content:center"><button type="button" class="go ghost" data-again>${typeof gen==='function'?'Yeni sorular':'Baştan çöz'}</button></div>`};
+  el.addEventListener('click',e=>{if(e.target.closest('[data-again]')){render();el.scrollIntoView({block:'start'});return}
+    const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.q');if(box.dataset.done)return;box.dataset.done=1;done++;
+    const q=items[+box.dataset.i],right=b.dataset.o===q[1][0];if(right)ok++;
+    box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===q[1][0])x.classList.add('right')});if(!right)b.classList.add('wrong');
+    box.querySelector('.fb').textContent=(right?'Doğru! ':'Doğrusu: '+q[1][0]+'. ')+q[2];
+    if(done===items.length){const r=ok/items.length;el.querySelector('.score').textContent=`${ok} / ${items.length} · ${r===1?(msg||'Hepsi doğru!'):r>=.75?'Çok iyi!':r>=.5?'İyi gidiyorsun!':'Bir tur daha!'}`}});
+  render();
+}
+const vocabQ=n=>shuf(ALLV).slice(0,n).map(([en,tr])=>[`"${en}" ne demek?`,[tr,...shuf(ALLV.filter(v=>v[1]!==tr)).slice(0,2).map(v=>v[1])],`${en} = ${tr}`]);
+
+/* ---------- bölümler ---------- */
+const STAGES=[['Birth','Doğum','be born'],['Childhood','Çocukluk','grow up'],['Education','Eğitim','graduate from'],['Career','Kariyer','work as / become'],['Family','Aile','get married / have children'],['Success','Başarı','invent / win a prize'],['Old age','Yaşlılık','get retired'],['Death','Ölüm','die']];
+const SEC=[
+{id:'konu',name:'1. Konu',title:'Biyografi nedir?',kick:'Konu anlatımı',
+ html:()=>`<p>Biyografi, bir insanın hayat hikâyesidir. Hayat bittiği ya da geçmişte kaldığı için biyografiler <b>Simple Past</b> (geçmiş zaman) ile yazılır ve olaylar <b>sırayla</b> anlatılır.</p>
+ <div class="life">${STAGES.map((s,i)=>`<div class="st"><div class="dot">${i+1}</div><b>${s[0]}</b><span>${s[1]}</span><i>${s[2]}</i></div>`).join('')}</div>
+ <h3>Doğmak: be born</h3>
+ <div class="formula">I / He / She was born · You / We / They were born</div>
+ <div class="rules"><div class="rule"><b>Olumlu</b>Einstein was born in Germany.<br>They were born in 2012.</div><div class="rule o"><b>Soru</b>Where <mark>was</mark> he born?<br>When <mark>were</mark> you born?</div><div class="rule y"><b>Yanlış!</b><s>He born in 1879.</s><br><s>Where did he born?</s></div></div>
+ <h3>Biyografide en çok kullanılan fiiller</h3>
+ <table><thead><tr><th>V1</th><th>V2</th><th>Örnek</th></tr></thead><tbody>
+ ${[['grow up','grew up','He grew up in Munich.'],['go to school','went to school','She went to school in Ankara.'],['graduate from','graduated from','He graduated from Istanbul University.'],['become','became','She became a pianist.'],['work as','worked as','He worked as a doctor.'],['get married','got married','They got married in 1903.'],['have children','had children','They had two children.'],['move to','moved to','He moved to the USA.'],['invent','invented','Tesla invented the AC motor.'],['win a prize','won a prize','He won the Nobel Prize.'],['get retired','got retired','She got retired in 2010.'],['die','died','He died in 1955.']].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
+ <h3>in / on / at ile zaman</h3>
+ <div class="rules"><div class="rule"><b>in + yıl, ay, şehir, ülke</b>in 1879 · in March · in Ankara · in Germany</div><div class="rule o"><b>on + tarih (gün)</b>on 14th March · on 21st November 1941</div><div class="rule y"><b>at the age of + yaş</b>at the age of seven = yedi yaşında</div></div>
+ <h3>Yıllar nasıl okunur?</h3>
+ <div class="rules"><div class="rule"><b>2000'den önce: ikişer ikişer</b>1879 → eighteen seventy-nine<br>1905 → nineteen oh five</div><div class="rule o"><b>2000-2009</b>2005 → two thousand (and) five</div><div class="rule y"><b>2010 ve sonrası</b>2015 → twenty fifteen<br>(two thousand fifteen da olur)</div></div>
+ <div class="ctrl"><label style="flex:1 1 220px">Bir yıl yaz, okunuşunu gör<input type="number" id="yr" min="1000" max="2099" value="1879"></label></div>
+ <p class="big" id="yrOut"></p>
+ <p class="mean">Tarihler: 5th April → <b>the fifth of April</b> · 1st → first, 2nd → second, 3rd → third, 21st → twenty-first</p>`,
+ init(){const f=()=>{const v=+document.getElementById('yr').value;document.getElementById('yrOut').textContent=yearWords(v)||'1000 ile 2099 arasında bir yıl yaz.'};document.getElementById('yr').addEventListener('input',f);f()},
+ ex:KONU},
+{id:'kelimeler',name:'2. Kelimeler',title:'Kelimeler: Vocabulary',kick:'Ünite 3 kelime listesi',
+ html:()=>`<p>Karta dokun, Türkçesini gör. Bir daha dokunursan İngilizcesine döner.</p>
+ <div class="ctrl"><label style="flex:1 1 260px">Kelime ara<input type="search" id="vs" placeholder="ör. born, ödül"></label><button class="go ghost" type="button" id="vAll">Hepsini çevir</button></div>
+ <div id="vList"></div>`,
+ init(){const draw=()=>{const s=document.getElementById('vs').value.trim().toLowerCase();document.getElementById('vList').innerHTML=VOCAB.map(([g,list])=>{const L=list.filter(v=>!s||v[0].includes(s)||v[1].toLowerCase().includes(s));return L.length?`<h3>${esc(g)}</h3><div class="vgrid">${L.map(v=>`<button type="button" class="vc" aria-pressed="false" data-en="${esc(v[0])}" data-tr="${esc(v[1])}">${esc(v[0])}</button>`).join('')}</div>`:''}).join('')||'<p>Bu kelime listede yok.</p>'};
+  document.getElementById('vs').addEventListener('input',draw);
+  document.getElementById('vList').addEventListener('click',e=>{const c=e.target.closest('.vc');if(!c)return;const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);c.innerHTML=on?`${esc(c.dataset.tr)}<small>${esc(c.dataset.en)}</small>`:esc(c.dataset.en)});
+  let all=false;document.getElementById('vAll').addEventListener('click',()=>{all=!all;document.querySelectorAll('.vc').forEach(c=>{c.setAttribute('aria-pressed',all);c.innerHTML=all?`${esc(c.dataset.tr)}<small>${esc(c.dataset.en)}</small>`:esc(c.dataset.en)})});draw()},
+ ex:()=>vocabQ(10)},
+{id:'okuma',name:'3. Okuma',title:'Reading: Ünlü hayatlar',kick:'Oku ve cevapla',
+ html:()=>`<p>Bir kişi seç, biyografisini oku, sonra soruları cevapla. Kalın yazılanlar geçmiş zaman fiilleri.</p>
+ <div class="chips" id="pp">${PEOPLE.map((p,i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-p="${p.id}">${esc(p.name)}</button>`).join('')}</div><div id="pv"></div>`,
+ init(){const show=id=>{const p=PEOPLE.find(x=>x.id===id);document.querySelectorAll('#pp .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.p===id));
+   document.getElementById('pv').innerHTML=`<div class="read"><div><p class="kick">${esc(p.job)}</p><h3 style="margin-top:0">${esc(p.name)}</h3><div class="text">${p.text}</div></div><div><h3 style="margin-top:0">Hayat çizgisi</h3><ul class="tl">${p.tl.map(t=>`<li><b>${esc(t[0])}</b>${esc(t[1])}</li>`).join('')}</ul></div></div><h3>Sorular</h3><div id="pq"></div>`;
+   mountQuiz('pq',p.q)};
+  document.getElementById('pp').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)show(c.dataset.p)});show(PEOPLE[0].id)}},
+{id:'soru-sor',name:'4. Soru sor',title:'Biyografi soruları',kick:'Where, When, Which, Who, How many',
+ html:()=>`<table><thead><tr><th>Soru kelimesi</th><th>Anlamı</th><th>Biyografi sorusu</th></tr></thead><tbody>
+ ${[['Where','Nerede / nereye','Where was he born?'],['When','Ne zaman','When did she graduate?'],['Which','Hangi','Which university did he graduate from?'],['Who','Kim','Who did she marry?'],['What','Ne','What did he invent?'],['How many','Kaç tane','How many children did they have?'],['How old','Kaç yaşında','How old was she when she went to Paris?'],['Why','Neden','Why did he move to the USA?']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
+ <div class="rules"><div class="rule"><b>Doğum sorusu: was / were</b>Where <mark>was</mark> he born? · When <mark>were</mark> they born?</div><div class="rule o"><b>Diğer fiiller: did + V1</b>Which university <mark>did</mark> he <mark>graduate</mark> from?<br><s>did he graduated</s></div></div>`,
+ ex:ASK},
+{id:'yaz',name:'5. Yaz',title:'Kendi biyografini yaz!',kick:'Writing',
+ html:()=>`<p>Kutuları doldur, kısa biyografin hazır olsun. Ünlü birini, bir aile büyüğünü ya da kendini yazabilirsin. Boş bıraktığın kutular yazıya girmez.</p>
+ <div class="chips" id="who"><button type="button" class="chip" aria-pressed="true" data-w="he">Bir erkek (He)</button><button type="button" class="chip" aria-pressed="false" data-w="she">Bir kadın (She)</button><button type="button" class="chip" aria-pressed="false" data-w="i">Kendim (I)</button></div>
+ <div class="form">
+ <label>Adı<input type="text" id="f_name" value="Cahit Arf"></label>
+ <label>Doğum yeri<input type="text" id="f_place" value="Thessaloniki"></label>
+ <label>Doğum yılı<input type="number" id="f_year" value="1910"></label>
+ <label>Büyüdüğü yer<input type="text" id="f_grew" value=""></label>
+ <label>Mezun olduğu okul<input type="text" id="f_school" value="a university in Paris"></label>
+ <label>Mezuniyet yılı<input type="number" id="f_gyear" value="1932"></label>
+ <label>Mesleği (a / an ile)<input type="text" id="f_job" value="a mathematician"></label>
+ <label>Evlilik yılı<input type="number" id="f_myear" value=""></label>
+ <label>Çocuk sayısı<input type="number" id="f_kids" min="0" value=""></label>
+ <label>Başarısı (geçmiş zamanla)<input type="text" id="f_succ" value="discovered the Arf invariant"></label>
+ <label>Öldüğü yıl (yaşıyorsa boş)<input type="number" id="f_die" value="1997"></label>
+ </div>
+ <div class="out" id="bio"></div>
+ <div class="nav"><button class="go" type="button" id="cp">Metni kopyala</button><span class="mean" id="cpMsg"></span></div>
+ <h3>Kontrol listesi</h3>
+ <ul class="check"><li>Fiilleri geçmiş zamanda (V2) yazdım.</li><li>Doğum için was / were born kullandım.</li><li>Yıllardan önce in, tarihlerden önce on yazdım.</li><li>Olayları sırayla anlattım: doğum → okul → iş → aile → başarı.</li><li>Cümlelerimi büyük harfle başlattım, nokta ile bitirdim.</li></ul>`,
+ init(){let w='he';const v=id=>document.getElementById(id).value.trim();
+  const build=()=>{const name=v('f_name')||'Ali',P=w==='i'?'I':w==='he'?'He':'She',pos=w==='i'?'My':w==='he'?'His':'Her';const S=[];
+   const first=w==='i'?`My name is ${esc(name)}. I`:esc(name);
+   if(v('f_place')||v('f_year'))S.push(`${first} <b>was born</b>${v('f_place')?' in '+esc(v('f_place')):''}${v('f_year')?' in '+esc(v('f_year')):''}.`);else S.push(w==='i'?`My name is ${esc(name)}.`:`This is ${esc(name)}.`);
+   if(v('f_grew'))S.push(`${P} <b>grew up</b> in ${esc(v('f_grew'))}.`);
+   if(v('f_school'))S.push(`${P} <b>graduated from</b> ${esc(v('f_school'))}${v('f_gyear')?' in '+esc(v('f_gyear')):''}.`);
+   if(v('f_job'))S.push(`${P} <b>became</b> ${esc(v('f_job'))}.`);
+   if(v('f_myear'))S.push(`${P} <b>got married</b> in ${esc(v('f_myear'))}.`);
+   const k=v('f_kids');if(k!=='')S.push(+k===0?`${P} <b>didn't have</b> any children.`:`${P} <b>had</b> ${+k===1?'one child':esc(k)+' children'}.`);
+   if(v('f_succ'))S.push(`${P} ${esc(v('f_succ'))}.`);
+   if(v('f_die')&&w!=='i')S.push(`${P} <b>died</b> in ${esc(v('f_die'))}.`);
+   document.getElementById('bio').innerHTML=S.join(' ')};
+  document.querySelector('.form').addEventListener('input',build);
+  document.getElementById('who').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;w=c.dataset.w;document.querySelectorAll('#who .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));build()});
+  document.getElementById('cp').addEventListener('click',async()=>{const t=document.getElementById('bio').textContent;try{await navigator.clipboard.writeText(t);document.getElementById('cpMsg').textContent='Kopyalandı!'}catch(e){document.getElementById('cpMsg').textContent='Kopyalanamadı. Metni seçip kopyalayabilirsin.'}});
+  build()}},
+{id:'genel-test',name:'Genel test',title:'Genel test: Biographies',kick:'Final',
+ html:()=>`<p class="kick">Bütün bölümlerden karışık 20 soru. Her "Yeni sorular" dediğinde sorular değişir.</p><div id="final"></div>`,
+ init(){mountQuiz('final',()=>shuf([...KONU,...ASK,...vocabQ(8),...PEOPLE.flatMap(p=>p.q.map(q=>[`(${p.name}) ${q[0]}`,q[1],q[2]]))]).slice(0,20),'Biyografi ustası oldun!')}}
+];
+
+let cur=0;
+const nav=document.getElementById('steps'),lvl=document.getElementById('lvl');
+nav.innerHTML=SEC.map(l=>`<a href="#${l.id}">${esc(l.name)}</a>`).join('');
+function open(){
+  const h=location.hash.slice(1);const k=SEC.findIndex(l=>l.id===h);cur=k<0?0:k;const L=SEC[cur];
+  nav.querySelectorAll('a').forEach((a,i)=>a.setAttribute('aria-current',i===cur));
+  nav.querySelectorAll('a')[cur].scrollIntoView({block:'nearest',inline:'nearest'});
+  lvl.innerHTML=`<p class="kick">${esc(L.kick)}</p><h2>${esc(L.title)}</h2>${L.html()}${L.ex?`<section><h2 style="margin-top:28px">Alıştırma</h2><p class="kick">Bu bölümü anladın mı? Hadi görelim!</p><div id="qz"></div></section>`:''}<div class="nav">${cur>0?`<a class="go ghost" href="#${SEC[cur-1].id}">← Geri</a>`:'<span></span>'}${cur<SEC.length-1?`<a class="go" href="#${SEC[cur+1].id}">Sonraki bölüm →</a>`:''}</div>`;
+  if(L.init)L.init();
+  if(L.ex)mountQuiz('qz',L.ex);
+}
+addEventListener('hashchange',()=>{open();document.querySelector('.wrap').scrollIntoView({block:'start'})});
+open();
+}
+</script>
+</body>
+</html>
