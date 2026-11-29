@@ -238,13 +238,9 @@ const LEVELS=[
   const toks=r.toks,end=m==='q'?'?':'.',st=m==='pos'?r.steps:[...(r.p.already?[]:r.p.steps),...r.steps];
   run(esc(sentence(w.map(x=>T(x)),'')),o=>{o.innerHTML=show(toks,end);document.getElementById('res').innerHTML=how(st)})},
  init(){document.getElementById('bm').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('#bm .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=document.getElementById('inp').value;if(v)LEVELS[cur].go(v)})}},
-{id:'son-gorev',name:'Son görev',title:'Son görev: Kendini dene!',kick:'Test',
- html:()=>`<div id="quiz"><p class="kick">Doğru seçeneğe tıkla. ${QUIZ.length} soru.</p>${QUIZ.map((q,i)=>`<div class="q" data-i="${i}"><p>${esc(q[0])}</p><div>${shuf(q[1]).map(o=>`<button type="button" class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('')}<div class="score" id="sc"></div></div>`,
- init(){let ok=0,done=0;document.getElementById('quiz').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.q');if(box.dataset.done)return;box.dataset.done=1;done++;
-  const q=QUIZ[+box.dataset.i],right=b.dataset.o===q[1][0];if(right)ok++;
-  box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===q[1][0])x.classList.add('right')});if(!right)b.classList.add('wrong');
-  box.querySelector('.fb').textContent=(right?'Doğru! ':'Doğrusu: '+q[1][0]+'. ')+q[2];
-  if(done===QUIZ.length)document.getElementById('sc').textContent=`${ok} / ${QUIZ.length} ${ok===QUIZ.length?'· Zaman yolcusu oldun!':ok>=15?'· Çok iyi!':ok>=10?'· İyi gidiyorsun!':'· Bir tur daha!'}`})}}
+{id:'genel-test',name:'Genel test',title:'Genel test: Hepsi bir arada!',kick:'Final',
+ html:()=>`<p class="kick">Bütün bölümlerden karışık 20 soru. Her "Yeni sorular" dediğinde sorular değişir.</p><div id="final"></div>`,
+ init(){mountQuiz('final',()=>shuf([...EX.fiiller(),...['cumleler','olumsuz','soru','zaman-ifadeleri','was-were'].flatMap(k=>EX[k]),...QUIZ]).slice(0,20),true)}}
 ];
 const TIMES=[['yesterday','dün'],['yesterday morning','dün sabah'],['last night','dün gece'],['last week','geçen hafta'],['last summer','geçen yaz'],['last year','geçen yıl'],['two days ago','iki gün önce'],['an hour ago','bir saat önce'],['in 2020','2020 yılında']];
 const QUIZ=[["I ___ football yesterday.",['played','play','plaied'],'Düzenli fiil: -ed eklenir.'],["She ___ to school last week.",['went','goed','go'],'go düzensiz: went.'],["They didn't ___ TV last night.",['watch','watched','watches'],"didn't'ten sonra fiil 1. halde kalır."],["___ you visit your grandma?",['Did','Do','Were'],'Geçmiş zaman sorusu Did ile başlar.'],["He ___ happy yesterday.",['was','were','did'],'he / she / it → was.'],["We ___ at the park two days ago.",['were','was','did'],'we / you / they → were.'],["Did she ___ a cake?",['make','made','maked'],"Did varsa fiil 1. halde."],["Were you at home? — No, I ___.",['wasn\'t',"didn't","weren't"],'I → was / wasn\'t. Was/were sorusuna did ile cevap verilmez.'],
@@ -262,6 +258,29 @@ const QUIZ=[["I ___ football yesterday.",['played','play','plaied'],'Düzenli fi
 ["Did she go to the party? — Yes, she ___.",['did','went','was'],'Did ile sorulan soruya did ile cevap verilir.']];
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
+const EX={
+fiiller:()=>{const irr=shuf(IRR).slice(0,4).map(([b,p])=>({b,p,reg:false})),reg=shuf(Object.keys(V).filter(k=>V[k].reg)).slice(0,4).map(b=>({b,p:V[b].v2,reg:true,r:V[b].rule}));
+  return shuf([...irr,...reg]).map(o=>{const w=new Set([o.b.endsWith('e')?o.b+'d':o.b+'ed',o.b+'d',o.b.endsWith('y')?o.b.slice(0,-1)+'ied':o.b+o.b.slice(-1)+'ed',o.b]);w.delete(o.p);if(o.b==='travel')w.delete('travelled');
+   return[`${o.b} → ?`,[o.p,...shuf([...w]).slice(0,2)],o.reg?RULE[o.r]:'Düzensiz fiil, ezberlenir: '+o.b+' → '+o.p+'.']})},
+cumleler:[["She ___ tennis yesterday. (play)",['played','plays','play'],'Düzenli fiil: -ed.'],["I ___ to the cinema last night. (go)",['went','goed','go'],'go → went.'],["He watches TV. → He ___ TV.",['watched','watchesed','watch'],"-s gider, -ed gelir."],["We ___ pizza last weekend. (eat)",['ate','eated','eat'],'eat → ate.'],["My mother cooks dinner. → My mother ___ dinner.",['cooked','cooks','cookd'],'-s gider, -ed gelir.'],["Ali studies English. → Ali ___ English.",['studied','studyed','studies'],'study → studied.'],["They ___ on the bench. (sit)",['sat','sitted','sit'],'sit → sat.'],["Hangisi doğru?",['She played tennis.','She playsed tennis.','She did played tennis.'],'Olumlu cümlede sadece fiil değişir.']],
+olumsuz:[["I played football. → I ___ football.",["didn't play","didn't played","don't play"],"didn't + V1."],["She went home. → She ___ home.",["didn't go","didn't went","not went"],'went → go (1. hal).'],["We watched TV. → We ___ TV.",["didn't watch","didn't watched","wasn't watch"],"-ed atılır."],["He ate a cake. → He ___ a cake.",["didn't eat","didn't ate","didn't eated"],'ate → eat.'],["Hangisi doğru?",["They didn't visit Ankara.","They didn't visited Ankara.","They not visited Ankara."],"didn't'ten sonra -ed olmaz."],["I saw a cat. → I ___ a cat.",["didn't see","didn't saw","didn't seen"],'saw → see.'],["didn't'ten sonra fiil hangi halde olur?",['1. hal (V1)','2. hal (V2)','-ed almış hal'],'Her zaman V1.'],["She bought a bag. → She ___ a bag.",["didn't buy","didn't bought","didn't buyed"],'bought → buy.']],
+soru:[["You played football. → ___ you play football?",['Did','Do','Were'],'Geçmişte soru Did ile.'],["She went home. → ?",['Did she go home?','Did she went home?','Went she home?'],'Did + özne + V1.'],["They watched a film. → ?",['Did they watch a film?','Did they watched a film?','Do they watched a film?'],'-ed atılır.'],["Did you see the match? — Yes, I ___.",['did','saw','do'],'Kısa cevap: Yes, I did.'],["Did he buy a bike? — No, he ___.",["didn't","doesn't","wasn't"],"Kısa cevap: No, he didn't."],["Hangisi doğru?",['Did your sister cook dinner?','Did your sister cooked dinner?','Your sister did cook dinner?'],'Did başa, fiil V1.'],["___ they visit Ankara last year?",['Did','Were','Do'],'Fiil var (visit), o yüzden Did.'],["Did she ___ a letter?",['write','wrote','writed'],'Did varsa V1.']],
+'zaman-ifadeleri':[["iki gün önce",['two days ago','ago two days','before two days'],'ago sayıdan sonra gelir.'],["geçen hafta",['last week','the last week','past week'],'last ile the kullanılmaz.'],["dün gece",['last night','yesterday night','the last night'],'dün gece = last night.'],["Hangisi doğru?",['I played football yesterday.','I yesterday played football.','I played yesterday football.'],'Zaman ifadesi genelde sona gelir.'],["Hangisi doğru?",['Yesterday, I played football.','Yesterday I, played football.','Yesterday played I football.'],'Başa gelirse virgül konur.'],["Hangisi geçmiş zaman ifadesi?",['last summer','tomorrow','next week'],'tomorrow ve next week geleceği anlatır.'],["2020 yılında",['in 2020','at 2020','on 2020'],'Yıllarla in kullanılır.'],["We ___ to Izmir last summer.",['went','go','will go'],'last summer → geçmiş zaman.']],
+'was-were':[["I ___ happy yesterday.",['was','were','am'],'I → was.'],["They ___ at school yesterday.",['were','was','did'],'they → were.'],["She is tired. → She ___ tired.",['was','were','did'],'is → was.'],["We were at home. → Olumsuz: We ___ at home.",["weren't","didn't","wasn't"],"were → weren't."],["He was sad. → Soru?",['Was he sad?','Did he was sad?','Did he be sad?'],'Was başa, did yok.'],["Were you at the park? — Yes, I ___.",['was','were','did'],'I → was.'],["It ___ cold last winter.",['was','were','did'],'it → was.'],["Hangisi doğru?",["I wasn't hungry.","I didn't was hungry.","I wasn't be hungry."],'was / were varsa did yok.']]
+};
+function mountQuiz(id,gen,big){
+  const el=document.getElementById(id);if(!el)return;let items,ok,done;
+  const render=()=>{items=typeof gen==='function'?gen():gen;ok=0;done=0;
+    el.innerHTML=items.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${esc(q[0])}</p><div>${shuf(q[1]).map(o=>`<button type="button" class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('')+`<div class="score"></div><div class="nav" style="justify-content:center"><button type="button" class="go ghost" data-again>${typeof gen==='function'?'Yeni sorular':'Baştan çöz'}</button></div>`};
+  el.addEventListener('click',e=>{if(e.target.closest('[data-again]')){render();el.scrollIntoView({block:'start'});return}
+    const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.q');if(box.dataset.done)return;box.dataset.done=1;done++;
+    const q=items[+box.dataset.i],right=b.dataset.o===q[1][0];if(right)ok++;
+    box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===q[1][0])x.classList.add('right')});if(!right)b.classList.add('wrong');
+    box.querySelector('.fb').textContent=(right?'Doğru! ':'Doğrusu: '+q[1][0]+'. ')+q[2];
+    if(done===items.length){const r=ok/items.length;el.querySelector('.score').textContent=`${ok} / ${items.length} · ${r===1?(big?'Zaman yolcusu oldun!':'Hepsi doğru!'):r>=.75?'Çok iyi!':r>=.5?'İyi gidiyorsun!':'Bir tur daha!'}`}});
+  render();
+}
+
 let cur=0;
 const nav=document.getElementById('steps'),lvl=document.getElementById('lvl');
 nav.innerHTML=LEVELS.map(l=>`<a href="#${l.id}">${esc(l.name)}</a>`).join('');
@@ -269,8 +288,9 @@ function open(){
   const h=location.hash.slice(1);const k=LEVELS.findIndex(l=>l.id===h);cur=k<0?0:k;const L=LEVELS[cur];
   nav.querySelectorAll('a').forEach((a,i)=>a.setAttribute('aria-current',i===cur));
   nav.querySelectorAll('a')[cur].scrollIntoView({block:'nearest',inline:'nearest'});
-  lvl.innerHTML=`<p class="kick">${esc(L.kick)}</p><h2>${esc(L.title)}</h2>${L.html()}<div class="nav">${cur>0?`<a class="go ghost" href="#${LEVELS[cur-1].id}" style="text-decoration:none">← Geri</a>`:'<span></span>'}${cur<LEVELS.length-1?`<a class="go" href="#${LEVELS[cur+1].id}" style="text-decoration:none">Sonraki seviye →</a>`:''}</div>`;
+  lvl.innerHTML=`<p class="kick">${esc(L.kick)}</p><h2>${esc(L.title)}</h2>${L.html()}${EX[L.id]?`<section class="ex"><h2 style="margin-top:28px">Alıştırma</h2><p class="kick">Bu bölümü anladın mı? Hadi görelim!</p><div id="qz"></div></section>`:''}<div class="nav">${cur>0?`<a class="go ghost" href="#${LEVELS[cur-1].id}" style="text-decoration:none">← Geri</a>`:'<span></span>'}${cur<LEVELS.length-1?`<a class="go" href="#${LEVELS[cur+1].id}" style="text-decoration:none">Sonraki seviye →</a>`:''}</div>`;
   if(L.init)L.init();
+  if(EX[L.id])mountQuiz('qz',EX[L.id]);
   const frm=document.getElementById('frm');
   if(frm){frm.addEventListener('submit',e=>{e.preventDefault();L.go(document.getElementById('inp').value)});
     lvl.querySelectorAll('.chip[data-s]').forEach(c=>c.addEventListener('click',()=>{document.getElementById('inp').value=c.dataset.s;L.go(c.dataset.s)}));
