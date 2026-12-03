@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murat Hoca | Kelime Kartları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical classroom printables, cheerful but ink-friendly
+   IDEA: a sheet of cut-out flashcards, English on the front, Turkish on the back
+   PICTURE: the A4 sheets themselves, previewed on screen exactly as they print
+   COLOUR and TYPE: poster blue page, white sheets, one colour band per word group; Baloo 2 + Nunito
+   LAYOUT: controls on top, then the sheets one under another */
+:root{color-scheme:light;--bg:#0b8fd8;--sun:#ffd400;--ink:#16203a;--soft:#4b5876}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,14px) 48px}
+.brand{display:inline-block;margin:0 0 10px;background:var(--sun);color:#1b1b1b;font:800 18px/1 'Baloo 2',sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 4px 0 #0002}
+h1{font:800 clamp(30px,5vw,46px)/1.05 'Baloo 2',sans-serif;margin:0;color:#fff}
+h1 span{color:var(--sun)}
+.sub{color:#e4f2ff;font-weight:700;margin:6px 0 16px}
+.sub a{color:var(--sun);font-weight:800}
+.panel{background:#fff;border-radius:22px;padding:18px 20px;display:grid;gap:12px;margin-bottom:22px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row b{font:800 16px Nunito,sans-serif;color:var(--soft);margin-right:4px}
+.chip{font:800 15px Nunito,sans-serif;background:#fff;color:var(--ink);border:3px solid #d7e3ef;border-radius:999px;padding:7px 14px;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:#1557c0;border-color:#1557c0;color:#fff}
+.go{font:800 20px 'Baloo 2',sans-serif;background:var(--sun);color:#1b1b1b;border:0;border-radius:14px;padding:10px 24px;cursor:pointer;min-height:52px}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.tip{background:#fff4b8;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;color:#3b3300}
+.sheet{width:210mm;height:297mm;padding:10mm;background:#fff;margin:0 auto 18px;box-shadow:0 10px 0 -4px #0003;display:grid;gap:0;position:relative}
+.sheet.s12{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+.sheet.s15{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))}
+.pg{position:absolute;bottom:3.5mm;right:10mm;font-size:9pt;color:#767676;font-weight:700}
+.card{border:1px dashed #9aa6b2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4mm;position:relative;overflow:hidden}
+.card .band{position:absolute;left:0;right:0;top:0;height:5mm;display:flex;align-items:center;justify-content:space-between;padding:0 3mm;font:800 7.5pt Nunito,sans-serif;color:#fff}
+.card .en{font:800 22pt/1.05 'Baloo 2',sans-serif;color:#16203a;overflow-wrap:anywhere}
+.card .tr{font:800 17pt/1.1 'Baloo 2',sans-serif;color:#16203a;overflow-wrap:anywhere}
+.card.both .en{font-size:18pt}.card.both .tr{font-size:13pt;color:#4b5876;margin-top:2mm}
+.card .ex{font-size:8.5pt;color:#4b5876;margin-top:2mm;font-weight:700}
+.card.blank{border-color:transparent}
+.scale{transform-origin:top center}
+@media(max-width:860px){.sheetbox{overflow-x:auto}}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  .noprint{display:none!important}
+  .sheet{margin:0;box-shadow:none;break-after:page;page-break-after:always}
+  .card .band{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="noprint">
+  <p class="brand">Murat Hoca</p>
+  <h1>Unit 3 <span>Kelime Kartları</span></h1>
+  <p class="sub">Yazdır, kes, sınıfta kullan! · <a href="biyografi.html#kelimeler">Ekranda kartlar</a> · <a href="biyografi.html">Biographies</a> · <a href="index.html">Zaman Makinesi</a></p>
+  <div class="panel">
+    <div class="row" id="modes"><b>Kart tipi:</b>
+      <button type="button" class="chip" aria-pressed="true" data-m="duplex">Ön İngilizce, arka Türkçe</button>
+      <button type="button" class="chip" aria-pressed="false" data-m="both">İkisi aynı kartta</button>
+      <button type="button" class="chip" aria-pressed="false" data-m="en">Sadece İngilizce</button>
+    </div>
+    <div class="row" id="groups"><b>Grup:</b></div>
+    <div class="tip" id="tip"></div>
+    <div class="row"><button type="button" class="go" id="print">Yazdır</button><span id="info" style="font-weight:800;color:var(--soft)"></span></div>
+  </div>
+</div>
+<div id="sheets"></div>
+</div>
+<script>
+{
+const VOCAB=[
+['Yaşam ve dönüm noktaları',[['be born','doğmak'],['grow up','büyümek, yetişmek'],['die','ölmek'],['move','taşınmak'],['get married','evlenmek'],['graduate','mezun olmak'],['raise (children)','(çocuk) yetiştirmek'],['retire / get retired','emekli olmak'],['attend','katılmak'],['get engaged','nişanlanmak'],['have grandchildren','torun sahibi olmak'],['live alone','yalnız yaşamak']]],
+['Başarı, bilim ve icat',[['achievement','başarı'],['award / prize','ödül'],['get a prize','ödül almak'],['invent','icat etmek'],['invention','icat'],['inventor','mucit'],['discover','keşfetmek'],['discoverer','kâşif'],['gravity','yer çekimi'],['scholarship','burs'],['find','bulmak'],['produce','üretmek'],['design','tasarlamak'],['compose','beste yapmak'],['competition','yarışma']]],
+['Meslek ve sıfatlar',[['career','kariyer'],['have a career','kariyer yapmak'],['experience','deneyim, tecrübe'],['author','yazar'],['architect','mimar'],['composer','besteci'],['engineer','mühendis'],['brilliant','parlak, zeki, harika'],['talented','yetenekli'],['talent','yetenek'],['famous / well-known','ünlü, tanınmış'],['alone','yalnız'],['successful','başarılı'],['extraordinary','olağanüstü'],['important','önemli'],['international','uluslararası'],['field','alan']]],
+['Hayatın bölümleri',[['birth','doğum'],['childhood','çocukluk'],['education','eğitim'],['family','aile'],['profession','meslek'],['success','başarı'],['old age','yaşlılık'],['life','yaşam, hayat'],['journey','yolculuk'],['milestone','dönüm noktası'],['stage','aşama'],['beginning','başlangıç'],['during life','hayatı boyunca']]],
+['Okuma parçalarından',[['electricity','elektrik'],['radio waves','radyo dalgaları'],['wireless','kablosuz'],['communication','iletişim'],['device','alet, cihaz'],['remote controller','kumanda'],['wing','kanat'],['flight','uçuş'],['science','bilim, fen'],['history','tarih'],['government','hükümet'],['influence','etki'],['become','olmak'],['change','değiştirmek'],['unfortunately','ne yazık ki'],['of course','tabii ki'],['behind','arkasında']]]
+];
+const COLORS=['#1557c0','#c2410c','#127a3a','#6d28d9','#0e7490'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let mode='duplex',grp=-1;
+const gEl=document.getElementById('groups');
+gEl.insertAdjacentHTML('beforeend',`<button type="button" class="chip" aria-pressed="true" data-g="-1">Hepsi</button>`+VOCAB.map((g,i)=>`<button type="button" class="chip" aria-pressed="false" data-g="${i}">${esc(g[0])}</button>`).join(''));
+function words(){const out=[];VOCAB.forEach(([g,l],gi)=>{if(grp===-1||grp===gi)l.forEach(v=>out.push({en:v[0],tr:v[1],g,c:COLORS[gi%COLORS.length]}))});return out}
+const band=w=>`<div class="band" style="background:${w.c}"><span>${esc(w.g)}</span><span>${w.n}</span></div>`;
+function render(){
+  const W=words().map((w,i)=>({...w,n:i+1}));const per=mode==='duplex'?12:15,cols=3,cls=mode==='duplex'?'s12':'s15';
+  let html='',page=0;
+  for(let i=0;i<W.length;i+=per){
+    const chunk=W.slice(i,i+per);while(chunk.length<per)chunk.push(null);page++;
+    if(mode==='duplex'){
+      html+=`<div class="sheet ${cls}">${chunk.map(w=>w?`<div class="card">${band(w)}<div class="en">${esc(w.en)}</div></div>`:'<div class="card blank"></div>').join('')}<div class="pg">Sayfa ${page} · Ön yüz</div></div>`;
+      // arka yüz: her satırda sütunlar ters (uzun kenardan çevirme)
+      const back=[];for(let r=0;r<per/cols;r++){back.push(...chunk.slice(r*cols,r*cols+cols).reverse())}
+      html+=`<div class="sheet ${cls}">${back.map(w=>w?`<div class="card"><div class="tr">${esc(w.tr)}</div><div class="ex">${esc(w.en)}</div></div>`:'<div class="card blank"></div>').join('')}<div class="pg">Sayfa ${page} · Arka yüz</div></div>`;
+    }else{
+      html+=`<div class="sheet ${cls}">${chunk.map(w=>w?`<div class="card ${mode==='both'?'both':''}">${band(w)}<div class="en">${esc(w.en)}</div>${mode==='both'?`<div class="tr">${esc(w.tr)}</div>`:''}</div>`:'<div class="card blank"></div>').join('')}<div class="pg">Sayfa ${page}</div></div>`;
+    }
+  }
+  document.getElementById('sheets').innerHTML=html;
+  const sheets=document.querySelectorAll('.sheet').length;
+  document.getElementById('info').textContent=`${W.length} kelime · ${sheets} sayfa`;
+  document.getElementById('tip').textContent=mode==='duplex'?'Yazıcıda "Çift taraflı / uzun kenardan çevir" seç. Ön ve arka yüz sırayla basılır, kesince her kartın arkasında Türkçesi olur.':mode==='both'?'Tek taraflı bas. Her kartta İngilizcesi ve Türkçesi birlikte yazar; duvara asmak ya da defter için ideal.':'Tek taraflı bas. Sadece İngilizce: tahtaya yapıştır, öğrenciler anlamını söylesin.';
+  fit();
+}
+function fit(){const box=document.getElementById('sheets');const w=box.clientWidth,mm=210*96/25.4;const k=Math.min(1,w/mm);document.querySelectorAll('.sheet').forEach(s=>{s.style.zoom=k===1?'':k})}
+document.getElementById('modes').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;mode=c.dataset.m;document.querySelectorAll('#modes .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));render()});
+gEl.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;grp=+c.dataset.g;document.querySelectorAll('#groups .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));render()});
+document.getElementById('print').addEventListener('click',()=>{document.querySelectorAll('.sheet').forEach(s=>s.style.zoom='');try{window.print()}catch(e){}fit()});
+addEventListener('resize',fit);
+render();
+}
+</script>
+</body>
+</html>
