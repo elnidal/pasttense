@@ -84,6 +84,7 @@ label{font-weight:800;font-size:15px;color:var(--soft);display:grid;gap:4px}
 .q{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
 .q p{margin:0 0 8px;font:800 20px/1.25 'Baloo 2',sans-serif}
 .opt{font:800 17px/1.2 'Baloo 2',sans-serif;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:8px 16px;cursor:pointer;min-height:46px;margin:0 8px 8px 0;text-align:left}
+.opt{-webkit-tap-highlight-color:transparent}.opt:focus:not(:focus-visible){outline:none}
 .opt.right{background:var(--okBg);color:var(--ok);border-color:var(--ok)}.opt.wrong{background:var(--badBg);color:var(--bad);border-color:var(--bad)}
 .fb{font-weight:700;color:var(--soft)}
 .score{font:800 30px 'Baloo 2',sans-serif;text-align:center;margin-top:12px}
@@ -207,7 +208,7 @@ function mountQuiz(id,gen,msg){
   const render=()=>{items=typeof gen==='function'?gen():gen;ok=0;done=0;
     el.innerHTML=items.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${esc(q[0])}</p><div>${shuf(q[1]).map(o=>`<button type="button" class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('')+`<div class="score"></div><div class="nav" style="justify-content:center"><button type="button" class="go ghost" data-again>${typeof gen==='function'?'Yeni sorular':'Baştan çöz'}</button></div>`};
   el.addEventListener('click',e=>{if(e.target.closest('[data-again]')){render();el.scrollIntoView({block:'start'});return}
-    const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.q');if(box.dataset.done)return;box.dataset.done=1;done++;
+    const b=e.target.closest('.opt');if(!b)return;b.blur();const box=b.closest('.q');if(box.dataset.done)return;box.dataset.done=1;done++;
     const q=items[+box.dataset.i],right=b.dataset.o===q[1][0];if(right)ok++;
     box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===q[1][0])x.classList.add('right')});if(!right)b.classList.add('wrong');
     box.querySelector('.fb').textContent=(right?'Doğru! ':'Doğrusu: '+q[1][0]+'. ')+q[2];
