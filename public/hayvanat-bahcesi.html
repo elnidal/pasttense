@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murat Hoca'nın Hayvanat Bahçesi | Unit 4: Wild Animals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful classroom safari lesson, short Turkish rules, same family as Murat Hoca's site
+   IDEA: Murat Hoca's Wildlife Park — explore 5 habitats, meet animals, save nature with should/shouldn't
+   COLOUR and TYPE: lush park green field, sunny yellow, savannah orange & sky blue tags; Baloo 2 + Nunito
+   LAYOUT: title, section stepper, one white board per section; stacks cleanly on phones & smartboards */
+:root{color-scheme:light dark;
+--bg:light-dark(#137a4b,#072c1c);--field:light-dark(#0f623c,#0c3c27);
+--card:light-dark(#ffffff,#102f22);--ink:light-dark(#162820,#edf7f2);--soft:light-dark(#476055,#a4c4b5);
+--line:light-dark(#d4e5dc,#21523c);--sun:#ffd400;--sunInk:#1b1b1b;
+--reg:light-dark(#1557c0,#7fb2ff);--regBg:light-dark(#e3eeff,#163a66);
+--irr:light-dark(#c2410c,#ffa16b);--irrBg:light-dark(#ffeadd,#4a2615);
+--ok:light-dark(#127a3a,#6fe39a);--okBg:light-dark(#e2f7e9,#13422a);
+--bad:light-dark(#b4232f,#ff8a94);--badBg:light-dark(#fde4e6,#4a1a20);
+--purp:light-dark(#6d28d9,#c4b5fd);--purpBg:light-dark(#f3e8ff,#2e1d54)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(18px,4vw,38px) max(4vw,14px) 52px}
+header{color:#fff;margin-bottom:16px}
+.brand{display:inline-block;margin:0 0 10px;background:var(--sun);color:var(--sunInk);font:800 18px/1 'Baloo 2',sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 4px 0 #0002}
+h1{font:800 clamp(30px,5.2vw,48px)/1.05 'Baloo 2',sans-serif;margin:0;text-wrap:balance}
+h1 span{color:var(--sun)}
+.sub{margin:6px 0 0;color:#dff7ea;font-weight:700;max-width:70ch}
+.sub a{color:var(--sun);font-weight:800}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:8px;scroll-snap-type:x mandatory}
+.steps a{flex:none;scroll-snap-align:start;text-decoration:none;color:#fff;background:var(--field);border:3px solid transparent;border-radius:999px;padding:8px 15px;font-weight:800;font-size:15px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.steps a[aria-current=true]{background:var(--sun);color:var(--sunInk);border-color:#fff}
+.lvl{background:var(--card);border-radius:26px;padding:clamp(18px,4vw,34px);box-shadow:0 18px 0 -6px #00000026}
+h2{font:800 clamp(25px,4vw,35px)/1.1 'Baloo 2',sans-serif;margin:0 0 6px;text-wrap:balance}
+h3{font:800 22px/1.2 'Baloo 2',sans-serif;margin:24px 0 8px}
+.kick{color:var(--soft);font-weight:800;margin:0;font-size:15px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.rule{background:var(--okBg);border-radius:16px;padding:13px 16px}
+.rule b{display:block;color:var(--ok);font:800 19px/1.25 'Baloo 2',sans-serif}
+.rule.b{background:var(--regBg)}.rule.b b{color:var(--reg)}
+.rule.o{background:var(--irrBg)}.rule.o b{color:var(--irr)}
+.rule.p{background:var(--purpBg)}.rule.p b{color:var(--purp)}
+.rule.y{background:#fff4b8;color:#2a2400}.rule.y b{color:#6b5200}
+.formula{font:800 clamp(18px,3vw,25px)/1.25 'Baloo 2',sans-serif;background:var(--sun);color:var(--sunInk);border-radius:16px;padding:12px 18px;text-align:center;margin:12px 0}
+mark{background:var(--sun);color:var(--sunInk);border-radius:6px;padding:0 5px}
+s{color:var(--bad)}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text],input[type=number],select{font:700 17px Nunito,sans-serif;padding:9px 14px;border-radius:12px;border:3px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;width:100%}
+label{font-weight:800;font-size:15px;color:var(--soft);display:grid;gap:4px}
+.go{font:800 18px 'Baloo 2',sans-serif;background:var(--sun);color:var(--sunInk);border:0;border-radius:14px;padding:10px 22px;cursor:pointer;min-height:48px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.go.ghost{background:transparent;color:var(--ink);border:3px solid var(--line)}
+.go.ok{background:var(--ok);color:#fff}
+.go.bad{background:var(--bad);color:#fff}
+.go:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font:800 15px Nunito,sans-serif;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.mean{font-size:15px;color:var(--soft)}
+/* Zoo Park Map */
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
+.zbtn{border:3px solid var(--line);border-radius:18px;padding:12px;background:var(--card);color:var(--ink);cursor:pointer;text-align:left;transition:transform .12s}
+.zbtn:hover{transform:translateY(-2px)}
+.zbtn .ze{font-size:28px;display:block;line-height:1.1;margin-bottom:4px}
+.zbtn b{display:block;font:800 18px/1.15 'Baloo 2',sans-serif}
+.zbtn small{color:var(--soft);font-weight:700;font-size:13px}
+.zbtn[aria-pressed=true]{border-color:var(--ok);background:var(--okBg)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.acard{border:3px solid var(--line);border-radius:18px;padding:12px 10px;background:var(--card);color:var(--ink);cursor:pointer;text-align:center;display:grid;gap:3px;place-items:center}
+.acard .ae{font-size:40px;line-height:1.1}
+.acard b{font:800 19px/1.15 'Baloo 2',sans-serif}
+.acard small{color:var(--soft);font-weight:700;font-size:13px}
+.acard[aria-pressed=true]{border-color:var(--sun);background:#fff9d6;color:#1b1b1b}
+.acard[aria-pressed=true] small{color:#5c4d00}
+.badge{display:inline-block;font:800 12px Nunito,sans-serif;padding:2px 9px;border-radius:999px}
+.badge.safe{background:var(--okBg);color:var(--ok)}
+.badge.end{background:var(--badBg);color:var(--bad)}
+.badge.ext{background:var(--purpBg);color:var(--purp)}
+.passport{margin-top:14px;border:3px solid var(--ok);border-radius:22px;padding:18px 20px;background:var(--okBg)}
+.pass-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.pass-title{display:flex;align-items:center;gap:12px}
+.pass-emoji{font-size:52px;line-height:1;background:var(--card);width:76px;height:76px;border-radius:20px;display:grid;place-items:center;border:3px solid var(--line)}
+.pass-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:10px 0}
+.pstat{background:var(--card);border-radius:12px;padding:8px 12px;border:2px solid var(--line)}
+.pstat small{display:block;font-size:12px;font-weight:800;color:var(--soft);text-transform:uppercase}
+.pstat b{font:800 16px/1.25 'Baloo 2',sans-serif}
+.pass-bio{background:var(--card);border-radius:14px;padding:12px 16px;font-size:17px;line-height:1.65;margin-top:10px}
+.pass-bio b{color:var(--ok)}
+/* Vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin:12px 0}
+.vc{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;min-height:84px;padding:10px;cursor:pointer;font:800 19px/1.15 'Baloo 2',sans-serif;display:grid;place-items:center;text-align:center}
+.vc small{display:block;font:700 13px Nunito,sans-serif;color:var(--soft)}
+.vc[aria-pressed=true]{background:var(--okBg);border-color:var(--ok);color:var(--ok)}
+.slide{background:var(--okBg);border-radius:24px;padding:clamp(18px,4vw,32px);text-align:center;margin-top:10px}
+.sTop{display:flex;justify-content:space-between;gap:10px;font-weight:800;color:var(--soft);font-size:15px}
+.sEn{font:800 clamp(36px,8vw,68px)/1.05 'Baloo 2',sans-serif;color:var(--ok);margin:22px 0 10px;overflow-wrap:anywhere}
+.sTr{font:800 clamp(24px,4.5vw,36px)/1.15 'Baloo 2',sans-serif;min-height:52px;margin-bottom:20px}
+.sTr:not(:has(button)){display:inline-block;background:var(--sun);color:var(--sunInk);border-radius:14px;padding:4px 18px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+.tog{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:16px;color:var(--ink)}
+.tog input{width:22px;height:22px}
+/* Extinct Reading */
+.read{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:10px}
+.text{background:var(--purpBg);border-radius:18px;padding:16px 20px;font-size:18px;line-height:1.75}
+.text b{color:var(--purp)}
+.fact-box{background:var(--irrBg);border-radius:18px;padding:16px 18px}
+.fact-box h4{margin:0 0 8px;font:800 19px 'Baloo 2',sans-serif;color:var(--irr)}
+.fact-box ul{margin:0;padding-left:18px}
+.fact-box li{margin-bottom:6px;font-weight:700;font-size:15px}
+/* Should / Shouldn't Game & Guess Game */
+.game-stage{background:var(--okBg);border-radius:22px;padding:clamp(18px,4vw,30px);text-align:center;margin-top:12px}
+.game-hud{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-weight:800;color:var(--soft);margin-bottom:14px}
+.game-card{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:22px 18px;margin:10px auto;max-width:640px}
+.game-card .big-prompt{font:800 clamp(22px,4vw,32px)/1.2 'Baloo 2',sans-serif;margin:6px 0}
+.game-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px}
+.clues{list-style:none;padding:0;margin:12px auto;max-width:560px;display:grid;gap:8px;text-align:left}
+.clues li{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700}
+/* Quiz */
+.q{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.q p{margin:0 0 8px;font:800 19px/1.25 'Baloo 2',sans-serif}
+.opt{font:800 16px/1.2 'Baloo 2',sans-serif;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:8px 16px;cursor:pointer;min-height:44px;margin:0 8px 8px 0;text-align:left}
+.opt.right{background:var(--okBg);color:var(--ok);border-color:var(--ok)}.opt.wrong{background:var(--badBg);color:var(--bad);border-color:var(--bad)}
+.fb{font-weight:700;color:var(--soft);margin-top:4px}
+.score{font:800 28px 'Baloo 2',sans-serif;text-align:center;margin-top:12px}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px}
+/* Writing */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.out{background:var(--okBg);border:3px dashed var(--ok);border-radius:18px;padding:18px 20px;font-size:18px;line-height:1.75;margin-top:12px}
+.out b{color:var(--ok)}
+.check{display:grid;gap:6px;margin:10px 0;padding:0;list-style:none}
+.check li{background:var(--regBg);border-radius:12px;padding:8px 14px;font-weight:700}
+@media(max-width:760px){.read{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="brand">Murat Hoca 🦁</p>
+  <h1>Unit 4: <span>Murat'ın Hayvanat Bahçesi</span></h1>
+  <p class="sub">Vahşi hayvanları keşfet, yaşam alanlarını gez, doğayı koru! · <a href="index.html">← Ana Sayfa</a> · <a href="zaman-makinesi.html">Zaman Makinesi</a> · <a href="oyun.html">Fiil Oyunu</a> · <a href="biyografi.html">Unit 3: Biographies</a></p>
+</header>
+<nav class="steps" id="steps" aria-label="Bölümler"></nav>
+<main class="lvl" id="lvl" aria-live="polite"></main>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- 1. PARK HARİTASI: HABİTATLAR & HAYVANLAR ---------- */
+const ZONES=[
+  {id:'all',name:'Tüm Park',en:'All Habitats',emoji:'🗺️',desc:'16 hayvanın hepsini gör'},
+  {id:'savannah',name:'Savan & Otlak',en:'Savannah / Grassland',emoji:'🌾',desc:'Aslan, Zürafa, Fil, Çita, Zebra'},
+  {id:'jungle',name:'Orman & Dağ',en:'Jungle / Forest',emoji:'🌴',desc:'Kaplan, Panda, Goril, Yılan, Kartal'},
+  {id:'ocean',name:'Okyanus & Deniz',en:'Ocean / Sea',emoji:'🌊',desc:'Köpek balığı, Mavi Balina, Yunus'},
+  {id:'desert',name:'Çöl',en:'Desert',emoji:'🏜️',desc:'Deve'},
+  {id:'arctic',name:'Kutup Bölgesi',en:'Arctic / Pole',emoji:'❄️',desc:'Kutup Ayısı, Penguen'}
+];
+
+const ANIMALS=[
+  {id:'lion',zone:'savannah',emoji:'🦁',en:'Lion',tr:'Aslan',cls:'Mammal (Memeli)',diet:'Carnivore (Etçil)',habitat:'Savannah / Grassland',life:'10–14 years',size:'190 kg · 1.2 m',parts:'mane, sharp teeth, claws, tail',status:'end',
+   bio:`Lions are large <b>mammals</b>. They live in the <b>savannah</b> in Africa. They are <b>carnivores</b> and they hunt zebras and deer. They have strong <b>claws</b> and <b>sharp teeth</b>.`,
+   bioTr:`Aslanlar büyük memelilerdir. Afrika'da savanlarda yaşarlar. Etçildirler; zebra ve geyik avlarlar. Güçlü pençeleri ve keskin dişleri vardır.`},
+  {id:'giraffe',zone:'savannah',emoji:'🦒',en:'Giraffe',tr:'Zürafa',cls:'Mammal (Memeli)',diet:'Herbivore (Otçul)',habitat:'Savannah / Grassland',life:'20–25 years',size:'1.200 kg · 5.5 m',parts:'long neck, spots, long legs',status:'end',
+   bio:`The giraffe is <b>the tallest</b> land animal in the world! It is a <b>herbivore</b> and eats <b>leaves</b> from tall trees. It lives in African <b>grasslands</b>.`,
+   bioTr:`Zürafa dünyadaki en uzun kara hayvanıdır! Otçuldur ve yüksek ağaçların yapraklarını yer. Afrika otlaklarında yaşar.`},
+  {id:'elephant',zone:'savannah',emoji:'🐘',en:'Elephant',tr:'Fil',cls:'Mammal (Memeli)',diet:'Herbivore (Otçul)',habitat:'Savannah / Forest',life:'60–70 years',size:'6.000 kg · 3.3 m',parts:'trunk, tusks, big ears',status:'end',
+   bio:`Elephants are <b>enormous</b> mammals. They have a long <b>trunk</b> and two white <b>tusks</b>. They are <b>endangered</b> because people hunt them for their tusks.`,
+   bioTr:`Filler devasa memelilerdir. Uzun bir hortumları ve iki beyaz fil dişleri vardır. İnsanlar dişleri için onları avladığından nesilleri tehlikededir.`},
+  {id:'cheetah',zone:'savannah',emoji:'🐆',en:'Cheetah',tr:'Çita',cls:'Mammal (Memeli)',diet:'Carnivore (Etçil)',habitat:'Savannah',life:'10–12 years',size:'50 kg · 110 km/h',parts:'spotted fur, long tail, claws',status:'end',
+   bio:`The cheetah is <b>the fastest</b> land animal! It is <b>faster than</b> a lion. It lives in the <b>savannah</b> and hunts small animals during the day.`,
+   bioTr:`Çita en hızlı kara hayvanıdır! Aslandan daha hızlıdır. Savanda yaşar ve gündüzleri küçük hayvanları avlar.`},
+  {id:'zebra',zone:'savannah',emoji:'🦓',en:'Zebra',tr:'Zebra',cls:'Mammal (Memeli)',diet:'Herbivore (Otçul)',habitat:'Grassland / Savannah',life:'20–25 years',size:'350 kg · 1.4 m',parts:'black and white stripes, tail',status:'safe',
+   bio:`Zebras are <b>herbivores</b>. They eat grass and live in big groups in African <b>grasslands</b>. Every zebra has different black and white <b>stripes</b>.`,
+   bioTr:`Zebralar otçuldur. Ot yerler ve Afrika otlaklarında büyük gruplar halinde yaşarlar. Her zebranın siyah-beyaz çizgileri farklıdır.`},
+  {id:'tiger',zone:'jungle',emoji:'🐯',en:'Tiger',tr:'Kaplan',cls:'Mammal (Memeli)',diet:'Carnivore (Etçil)',habitat:'Jungle / Forest',life:'15–20 years',size:'250 kg · 3 m',parts:'striped fur, sharp claws, whiskers',status:'end',
+   bio:`Tigers are strong <b>carnivores</b>. They live in Asian <b>jungles</b> and forests. They are <b>endangered</b> because of <b>deforestation</b> and illegal hunting.`,
+   bioTr:`Kaplanlar güçlü etçillerdir. Asya ormanlarında yaşarlar. Ormanların yok edilmesi ve yasa dışı avlanma yüzünden nesilleri tehlikededir.`},
+  {id:'panda',zone:'jungle',emoji:'🐼',en:'Giant Panda',tr:'Dev Panda',cls:'Mammal (Memeli)',diet:'Herbivore (Otçul)',habitat:'Bamboo Forest (China)',life:'20 years',size:'100 kg · 1.5 m',parts:'black and white fur, paws',status:'end',
+   bio:`Giant pandas live in bamboo <b>forests</b> in China. They are <b>herbivores</b> and eat <b>bamboo</b> all day. We <b>should protect</b> their habitats.`,
+   bioTr:`Dev pandalar Çin'deki bambu ormanlarında yaşar. Otçuldurlar ve bütün gün bambu yerler. Yaşam alanlarını korumalıyız.`},
+  {id:'gorilla',zone:'jungle',emoji:'🦍',en:'Gorilla',tr:'Goril',cls:'Mammal (Memeli)',diet:'Herbivore (Otçul)',habitat:'Rainforest / Jungle',life:'35–40 years',size:'180 kg · 1.7 m',parts:'strong arms, dark fur',status:'end',
+   bio:`Gorillas are smart <b>mammals</b>. They live in African <b>rainforests</b>. They eat fruit, leaves and plants. We <b>shouldn't destroy</b> rainforests.`,
+   bioTr:`Goriller zeki memelilerdir. Afrika yağmur ormanlarında yaşarlar. Meyve, yaprak ve bitki yerler. Yağmur ormanlarını yok etmemeliyiz.`},
+  {id:'snake',zone:'jungle',emoji:'🐍',en:'Snake',tr:'Yılan',cls:'Reptile (Sürüngen)',diet:'Carnivore (Etçil)',habitat:'Jungle / Desert / Forest',life:'10–25 years',size:'1–6 m',parts:'scales, fangs, long body',status:'safe',
+   bio:`Snakes are cold-blooded <b>reptiles</b>. They have <b>scales</b> instead of fur, and no legs. Some snakes are very <b>poisonous</b>!`,
+   bioTr:`Yılanlar soğukkanlı sürüngenlerdir. Kürk yerine pulları vardır ve bacakları yoktur. Bazı yılanlar çok zehirlidir!`},
+  {id:'eagle',zone:'jungle',emoji:'🦅',en:'Eagle',tr:'Kartal',cls:'Bird (Kuş)',diet:'Carnivore (Etçil)',habitat:'Mountains / Forests',life:'20–30 years',size:'5 kg · 2 m wingspan',parts:'wings, feathers, sharp beak, claws',status:'safe',
+   bio:`Eagles are powerful <b>birds</b> with huge <b>wings</b> and <b>feathers</b>. They can see their <b>prey</b> from kilometers away in the sky.`,
+   bioTr:`Kartallar kocaman kanatları ve tüyleri olan güçlü kuşlardır. Gökyüzünden kilometrelerce uzaktaki avlarını görebilirler.`},
+  {id:'shark',zone:'ocean',emoji:'🦈',en:'Shark',tr:'Köpek Balığı',cls:'Fish (Balık)',diet:'Carnivore (Etçil)',habitat:'Ocean / Sea',life:'20–30 years',size:'1.000 kg · 5 m',parts:'fins, sharp teeth, tail',status:'end',
+   bio:`Sharks live in <b>oceans</b> and seas. They are fast <b>carnivores</b> with hundreds of <b>sharp teeth</b>. We <b>shouldn't pollute</b> the oceans.`,
+   bioTr:`Köpek balıkları okyanuslarda ve denizlerde yaşar. Yüzlerce keskin dişi olan hızlı etçillerdir. Okyanusları kirletmemeliyiz.`},
+  {id:'whale',zone:'ocean',emoji:'🐋',en:'Blue Whale',tr:'Mavi Balina',cls:'Mammal (Memeli)',diet:'Carnivore (Etçil)',habitat:'Ocean',life:'80–90 years',size:'150.000 kg · 30 m',parts:'huge tail, fins',status:'end',
+   bio:`The blue whale is <b>the biggest</b> animal on Earth! It lives in the <b>ocean</b>, but it is a <b>mammal</b>, not a fish. Its <b>lifespan</b> is up to 90 years.`,
+   bioTr:`Mavi balina Dünya'daki en büyük hayvandır! Okyanusta yaşar ama balık değil, memelidir. Yaşam süresi 90 yıla kadar çıkabilir.`},
+  {id:'dolphin',zone:'ocean',emoji:'🐬',en:'Dolphin',tr:'Yunus',cls:'Mammal (Memeli)',diet:'Carnivore (Etçil)',habitat:'Ocean / Sea',life:'30–40 years',size:'200 kg · 2.5 m',parts:'fins, tail',status:'safe',
+   bio:`Dolphins are friendly and intelligent <b>mammals</b>. They live in the <b>sea</b>, swim in groups and eat fish. They communicate with sounds.`,
+   bioTr:`Yunuslar dost canlısı ve zeki memelilerdir. Denizde yaşar, gruplar halinde yüzer ve balık yerler. Seslerle iletişim kurarlar.`},
+  {id:'camel',zone:'desert',emoji:'🐪',en:'Camel',tr:'Deve',cls:'Mammal (Memeli)',diet:'Herbivore (Otçul)',habitat:'Desert',life:'40–50 years',size:'500 kg · 2 m',parts:'hump, long eyelashes',status:'safe',
+   bio:`Camels live in hot, dry <b>deserts</b>. They have a <b>hump</b> on their back and can <b>survive</b> for days without water. They are <b>herbivores</b>.`,
+   bioTr:`Develer sıcak ve kurak çöllerde yaşar. Sırtlarında hörgüç vardır ve günlerce susuz hayatta kalabilirler. Otçuldurlar.`},
+  {id:'polarbear',zone:'arctic',emoji:'🐻‍❄️',en:'Polar Bear',tr:'Kutup Ayısı',cls:'Mammal (Memeli)',diet:'Carnivore (Etçil)',habitat:'Arctic / North Pole',life:'25–30 years',size:'450 kg · 2.5 m',parts:'thick white fur, big paws',status:'end',
+   bio:`Polar bears live in the <b>Arctic</b>. They have thick white <b>fur</b> to stay warm. They are <b>endangered</b> because of <b>global warming</b>.`,
+   bioTr:`Kutup ayıları Kuzey Kutbu'nda yaşar. Sıcak kalmak için kalın beyaz kürkleri vardır. Küresel ısınma nedeniyle nesilleri tehlikededir.`},
+  {id:'penguin',zone:'arctic',emoji:'🐧',en:'Penguin',tr:'Penguen',cls:'Bird (Kuş)',diet:'Carnivore (Etçil)',habitat:'Antarctica / South Pole',life:'15–20 years',size:'30 kg · 1.1 m',parts:'wings (flippers), feathers, beak',status:'safe',
+   bio:`Penguins are <b>birds</b>, so they have <b>wings</b> and <b>feathers</b>, but they <b>cannot fly</b>! They are great swimmers and eat fish.`,
+   bioTr:`Penguenler kuştur; yani kanatları ve tüyleri vardır ama uçamazlar! Harika yüzücüdürler ve balık yerler.`}
+];
+
+/* ---------- 2. KELİMELER (75 KELİME, 5 GRUP) ---------- */
+const VOCAB=[
+  ['🐾 Vahşi Hayvanlar',[['lion','aslan'],['tiger','kaplan'],['elephant','fil'],['giraffe','zürafa'],['zebra','zebra'],['cheetah','çita'],['panda','panda'],['polar bear','kutup ayısı'],['wolf','kurt'],['kangaroo','kanguru'],['gorilla','goril'],['camel','deve'],['crocodile','timsah'],['snake','yılan'],['lizard','kertenkele'],['eagle','kartal'],['owl','baykuş'],['penguin','penguen'],['shark','köpek balığı'],['whale','balina'],['dolphin','yunus']]],
+  ['🧬 Türler ve Beslenme',[['wild animal','vahşi hayvan'],['mammal','memeli'],['reptile','sürüngen'],['bird','kuş'],['insect','böcek'],['carnivore','etçil'],['herbivore','otçul'],['omnivore','hepçil'],['prey','av'],['species','tür']]],
+  ['🌍 Yaşam Alanları (Habitats)',[['habitat','doğal yaşam alanı'],['jungle','tropik orman'],['forest','orman'],['rainforest','yağmur ormanı'],['savannah','savan'],['grassland','otlak, çayır'],['desert','çöl'],['ocean','okyanus'],['sea','deniz'],['river','nehir'],['Arctic / pole','Kuzey Kutbu / kutup']]],
+  ['🦴 Vücut Bölümleri & Özellikler',[['fur','kürk'],['feather','kuş tüyü'],['wing','kanat'],['tail','kuyruk'],['claw','pençe'],['paw','pati'],['trunk','fil hortumu'],['tusk','fil dişi'],['hump','hörgüç'],['scale','pul (sürüngen/balık)'],['sharp teeth','keskin dişler'],['poisonous','zehirli'],['enormous / huge','devasa, kocaman']]],
+  ['🛡️ Doğa, Koruma & Ölçüler',[['protect','korumak'],['save','kurtarmak'],['hunt','avlamak'],['hunter','avcı'],['destroy','yok etmek'],['damage / harm','zarar vermek'],['pollute','kirletmek'],['feed','beslemek'],['survive','hayatta kalmak'],['endangered','nesli tehlikede'],['extinct','nesli tükenmiş'],['deforestation','ormanların yok edilmesi'],['global warming','küresel ısınma'],['cage','kafes'],['lifespan','yaşam süresi, ömür'],['weight','ağırlık'],['height','boy, yükseklik'],['respect','saygı duymak'],['keep balance','dengeyi korumak'],['stop overhunting','aşırı avlanmayı durdurmak']]]
+];
+const SEQ=VOCAB.flatMap(([g,l])=>l.map(v=>[v[0],v[1],g]));
+const ALLV=VOCAB.flatMap(g=>g[1]);
+
+/* ---------- 3. KAYIP TÜRLER MÜZESİ (EXTINCT HALL) ---------- */
+const EXTINCT=[
+  {id:'dodo',emoji:'🦤',name:'Dodo Bird',tr:'Dodo Kuşu',when:'1681 civarında tükendi',
+   text:`The Dodo <b>was</b> a large <b>bird</b>. It <b>lived</b> on Mauritius Island in the Indian Ocean. It <b>had</b> small wings, so it <b>couldn't fly</b>. Sailors <b>came</b> to the island in the 1600s. People <b>hunted</b> dodos for food, and dogs and rats <b>ate</b> their eggs. Sadly, the Dodo <b>became extinct</b> around 1681.`,
+   facts:['Yaşadığı yer: Mauritius Adası','Tür: Uçamayan kuş (Bird)','Yok olma nedeni: Aşırı avlanma ve yumurtalarına zarar verilmesi'],
+   q:[['Where did the Dodo bird live?',['On Mauritius Island.','In the Arctic.','In the Sahara Desert.'],'Metin: It lived on Mauritius Island.'],
+      ['Could the Dodo bird fly?',['No, it couldn\'t.','Yes, it could.','Only at night.'],'Small wings → couldn\'t fly (uçamıyordu).'],
+      ['Why did the Dodo become extinct?',['Because people hunted it and animals ate its eggs.','Because of snow.','Because it lived in the ocean.'],'Avlanma ve yumurtalarının yenmesi yüzünden.']]},
+  {id:'tasmanian',emoji:'🐅',name:'Tasmanian Tiger',tr:'Tazmanya Kaplanı',when:'1936 yılında tükendi',
+   text:`The Tasmanian tiger <b>was</b> a <b>carnivore</b> mammal from Australia and Tasmania. It <b>had</b> dark stripes on its back like a tiger. Farmers <b>thought</b> it attacked their sheep, so people <b>hunted</b> it too much and <b>destroyed</b> its habitat. The last Tasmanian tiger <b>died</b> in a zoo in 1936.`,
+   facts:['Yaşadığı yer: Avustralya ve Tazmanya','Tür: Etçil memeli (Carnivore mammal)','Yok olma nedeni: Aşırı avlanma (overhunting) ve habitat kaybı'],
+   q:[['What kind of animal was the Tasmanian tiger?',['A carnivore mammal.','A reptile.','A herbivore bird.'],'Metin: a carnivore mammal.'],
+      ['When did the last Tasmanian tiger die?',['In 1936.','In 1681.','In 2020.'],'The last one died in 1936.'],
+      ['Why did people hunt it?',['Because farmers thought it attacked their sheep.','For its wings.','Because it was poisonous.'],'Çiftçiler koyunlarına saldırdığını düşündü.']]},
+  {id:'mammoth',emoji:'🦣',name:'Woolly Mammoth',tr:'Yünlü Mamut',when:'~4.000 yıl önce tükendi',
+   text:`Woolly mammoths <b>were</b> enormous <b>herbivores</b>. They <b>looked</b> like giant elephants with long brown <b>fur</b> and huge curved <b>tusks</b>. They <b>lived</b> in cold places during the Ice Age. The Earth <b>got</b> warmer and early humans <b>hunted</b> them, so mammoths <b>disappeared</b> about 4,000 years ago.`,
+   facts:['Yaşadığı yer: Buzul Çağı\'nda soğuk bölgeler','Özellik: Uzun kahverengi kürk ve dev dişler','Yok olma nedeni: İklimin ısınması ve avlanma'],
+   q:[['What did woolly mammoths eat?',['Plants (they were herbivores).','Only fish.','Other mammoths.'],'Metin: enormous herbivores (otçul).'],
+      ['Why did mammoths have long fur?',['Because they lived in cold places.','Because they lived in deserts.','Because they lived in oceans.'],'Soğuk Buzul Çağı ikliminde yaşadılar.']]},
+  {id:'dino',emoji:'🦖',name:'Dinosaurs',tr:'Dinozorlar',when:'65 milyon yıl önce tükendi',
+   text:`Dinosaurs <b>lived</b> on Earth millions of years ago. They <b>were</b> <b>reptiles</b>. Some dinosaurs like T-Rex <b>were</b> huge <b>carnivores</b> with sharp teeth, while others <b>ate</b> only plants. About 65 million years ago, a giant asteroid <b>hit</b> the Earth and dinosaurs <b>became extinct</b>.`,
+   facts:['Yaşadığı dönem: Milyonlarca yıl önce','Tür: Sürüngen (Reptile)','Yok olma nedeni: Dev göktaşı (asteroid) çarpması'],
+   q:[['What class of animals were dinosaurs?',['Reptiles.','Mammals.','Insects.'],'Metin: They were reptiles.'],
+      ['When did dinosaurs live?',['Millions of years ago.','100 years ago.','Yesterday.'],'Millions of years ago (milyonlarca yıl önce).']]}
+];
+
+/* ---------- 4. SHOULD / SHOULDN'T KORUYUCU OYUNU ---------- */
+const ECO=[
+  ['protect endangered animals','nesli tehlikedeki hayvanları korumak',true],
+  ['hunt wild animals for fun','eğlence için vahşi hayvan avlamak',false],
+  ['plant more trees','daha fazla ağaç dikmek',true],
+  ['destroy rainforests','yağmur ormanlarını yok etmek',false],
+  ['wear fur coats','kürk mont giymek',false],
+  ['keep the oceans clean','okyanusları temiz tutmak',true],
+  ['pollute rivers and lakes','nehirleri ve gölleri kirletmek',false],
+  ['respect animal habitats','hayvanların yaşam alanlarına saygı duymak',true],
+  ['put wild animals in small cages','vahşi hayvanları küçük kafeslere koymak',false],
+  ['stop global warming','küresel ısınmayı durdurmak',true],
+  ['cut down trees in forests','ormanlardaki ağaçları kesmek',false],
+  ['save energy and water','enerji ve su tasarrufu yapmak',true],
+  ['buy ivory (elephant tusks)','fil dişi satın almak',false],
+  ['educate people about wildlife','insanları yaban hayatı konusunda bilinçlendirmek',true],
+  ['damage natural habitats','doğal yaşam alanlarına zarar vermek',false],
+  ['adopt or support wildlife parks','yaban hayatı parklarını desteklemek',true]
+];
+
+/* ---------- 5. KİM BU HAYVAN? (RIDDLES) ---------- */
+const RIDDLES=[
+  {ans:'Giraffe 🦒',opts:['Giraffe 🦒','Elephant 🐘','Zebra 🦓','Camel 🐪'],
+   clues:['🌍 I live in African grasslands and savannahs.','🌿 I am a herbivore. I eat leaves from tall trees.','🦴 I have a very long neck and brown spots.','🏆 I am the tallest animal in the world!']},
+  {ans:'Polar Bear 🐻‍❄️',opts:['Polar Bear 🐻‍❄️','Penguin 🐧','Panda 🐼','Wolf 🐺'],
+   clues:['❄️ I live in the freezing Arctic (North Pole).','🥩 I am a carnivore mammal.','🦴 I have thick white fur and huge paws.','⚠️ Global warming puts me in danger.']},
+  {ans:'Blue Whale 🐋',opts:['Blue Whale 🐋','Shark 🦈','Dolphin 🐬','Crocodile 🐊'],
+   clues:['🌊 I live in the deep ocean.','🧬 I am NOT a fish — I am a mammal!','⏳ My lifespan is up to 90 years.','🏆 I am the biggest animal on Earth!']},
+  {ans:'Cheetah 🐆',opts:['Cheetah 🐆','Lion 🦁','Tiger 🐯','Eagle 🦅'],
+   clues:['🌾 I live in the savannah.','🥩 I am a carnivore mammal.','🦴 I have yellow fur with black spots.','⚡ I am the fastest land animal in the world!']},
+  {ans:'Penguin 🐧',opts:['Penguin 🐧','Eagle 🦅','Owl 🦉','Dolphin 🐬'],
+   clues:['❄️ I live in Antarctica (South Pole).','🧬 I am a bird with wings and feathers.','🐟 I eat fish and swim very fast.','🚫 I have wings, but I cannot fly!']},
+  {ans:'Elephant 🐘',opts:['Elephant 🐘','Gorilla 🦍','Camel 🐪','Rhino 🦏'],
+   clues:['🌾 I live in savannahs and forests.','🌿 I am an enormous herbivore mammal.','🦴 I have big ears, a long trunk and two tusks.','⏳ I can live 60–70 years!']},
+  {ans:'Snake 🐍',opts:['Snake 🐍','Crocodile 🐊','Lizard 🦎','Shark 🦈'],
+   clues:['🌴 I live in jungles, forests and deserts.','🧬 I am a cold-blooded reptile.','🦴 I have scales, and I have NO legs!','☠️ Some of my species are very poisonous.']},
+  {ans:'Giant Panda 🐼',opts:['Giant Panda 🐼','Polar Bear 🐻‍❄️','Gorilla 🦍','Zebra 🦓'],
+   clues:['🎋 I live in forests in China.','🌿 I am a herbivore mammal.','🦴 I have black and white fur.','🍽️ My favourite food is bamboo!']},
+  {ans:'Camel 🐪',opts:['Camel 🐪','Giraffe 🦒','Lion 🦁','Kangaroo 🦘'],
+   clues:['🏜️ I live in hot, dry deserts.','🌿 I am a herbivore mammal.','🦴 I have a hump on my back.','💧 I can survive for days without water!']},
+  {ans:'Dodo Bird 🦤',opts:['Dodo Bird 🦤','Eagle 🦅','Penguin 🐧','Mammoth 🦣'],
+   clues:['🏝️ I lived on Mauritius Island in the past.','🧬 I was a bird, but I couldn\'t fly.','🏹 Sailors hunted me in the 1600s.','🏛️ I am extinct now!']}
+];
+
+/* ---------- 6. KONU & HABİTAT SORULARI ---------- */
+const KONU_Q=[
+  ['We ___ protect endangered animals.',['should','shouldn\'t','didn\'t'],'Koruma önerisi (olumlu): should + V1.'],
+  ['People ___ wear fur coats.',['shouldn\'t','should','are'],'Yapılmaması gereken: shouldn\'t + V1.'],
+  ['Hangisi doğru yazılmıştır?',['We shouldn\'t hunt tigers.','We shouldn\'t to hunt tigers.','We shouldn\'t hunting tigers.'],'should / shouldn\'t sonrasında fiil yalın (V1) olur.'],
+  ['___ do lions live? — In the savannah.',['Where','What','How long'],'Yer sorarken: Where.'],
+  ['___ does a panda eat? — Bamboo.',['What','Where','Who'],'Ne yediğini sorarken: What.'],
+  ['___ do elephants live? — About 60 years.',['How long','How tall','Where'],'Ömür / süre sorarken: How long.'],
+  ['Snakes and crocodiles are ___.',['reptiles','mammals','birds'],'Pullu ve soğukkanlı canlılar: reptiles (sürüngenler).'],
+  ['Animals that eat ONLY meat are ___.',['carnivores','herbivores','omnivores'],'Sadece et yiyenler: carnivores (etçiller).'],
+  ['Animals that eat ONLY plants are ___.',['herbivores','carnivores','reptiles'],'Sadece bitki yiyenler: herbivores (otçullar).'],
+  ['The giraffe is ___ animal in the world.',['the tallest','taller than','tall'],'En uzun (superlative): the tallest.'],
+  ['A cheetah is ___ a lion.',['faster than','the fastest','fast'],'İki hayvanı kıyaslarken (comparative): faster than.'],
+  ['Dinosaurs ___ millions of years ago.',['lived','live','should live'],'Geçmişte bittiği için Past Simple: lived.']
+];
+
+const PARK_Q=[
+  ['Which animal is a MAMMAL that lives in the OCEAN?',['Blue Whale','Shark','Crocodile'],'Balina balık değil, memelidir (mammal)!'],
+  ['Which bird CANNOT fly?',['Penguin','Eagle','Owl'],'Penguenlerin kanadı vardır ama uçamazlar.'],
+  ['Where do camels live?',['In the desert','In the Arctic','In the ocean'],'Develer çölde (desert) yaşar.'],
+  ['Why are polar bears endangered?',['Because of global warming','Because of deserts','Because they can\'t swim'],'Küresel ısınma (global warming) buzulları eritiyor.'],
+  ['Elephants have a long ___ and two white ___.',['trunk / tusks','wings / feathers','hump / scales'],'Fil hortumu = trunk, fil dişi = tusk.'],
+  ['What does "extinct" mean?',['Artık dünyada hiç kalmamış (nesli tükenmiş)','Çok hızlı koşan','Sadece ot yiyen'],'Extinct = nesli tamamen tükenmiş (örn. Dodo, Dinozor).']
+];
+
+/* ---------- QUIZ MOTORU ---------- */
+function mountQuiz(id,gen,msg){
+  const el=document.getElementById(id);if(!el)return;let items,ok,done;
+  const render=()=>{items=typeof gen==='function'?gen():gen;ok=0;done=0;
+    el.innerHTML=items.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${esc(q[0])}</p><div>${shuf(q[1]).map(o=>`<button type="button" class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('')+`<div class="score"></div><div class="nav" style="justify-content:center"><button type="button" class="go ghost" data-again>${typeof gen==='function'?'Yeni sorular':'Baştan çöz'}</button></div>`};
+  el.addEventListener('click',e=>{if(e.target.closest('[data-again]')){render();el.scrollIntoView({block:'start'});return}
+    const b=e.target.closest('.opt');if(!b)return;b.blur();const box=b.closest('.q');if(box.dataset.done)return;box.dataset.done=1;done++;
+    const q=items[+box.dataset.i],right=b.dataset.o===q[1][0];if(right)ok++;
+    box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===q[1][0])x.classList.add('right')});if(!right)b.classList.add('wrong');
+    box.querySelector('.fb').textContent=(right?'✅ Doğru! ':'❌ Doğrusu: '+q[1][0]+'. ')+q[2];
+    if(done===items.length){const r=ok/items.length;el.querySelector('.score').textContent=`${ok} / ${items.length} · ${r===1?(msg||'Harikasın, hepsi doğru! 🏆'):r>=.75?'Çok iyi! 🌟':r>=.5?'İyi gidiyorsun! 💪':'Bir tur daha deneyelim!'}`}});
+  render();
+}
+const vocabQ=n=>shuf(ALLV).slice(0,n).map(([en,tr])=>[`"${en}" ne demek?`,[tr,...shuf(ALLV.filter(v=>v[1]!==tr)).slice(0,2).map(v=>v[1])],`${en} = ${tr}`]);
+
+/* ---------- BÖLÜMLER ---------- */
+const SEC=[
+/* 1. PARK HARİTASI */
+{id:'park',name:'1. 🗺️ Park Haritası',title:'Murat Hoca\'nın Hayvanat Bahçesi',kick:'Yaşam Alanları (Habitats) ve Hayvan Kimlik Kartları',
+ html:()=>`<p>Hoş geldin! Önce parktan bir <b>yaşam alanı (habitat)</b> seç, sonra istediğin hayvana tıkla ve <b>Kimlik Kartını</b> incele.</p>
+ <div class="zones" id="zones">${ZONES.map((z,i)=>`<button type="button" class="zbtn" aria-pressed="${i===0}" data-z="${z.id}"><span class="ze">${z.emoji}</span><b>${esc(z.name)}</b><small>${esc(z.en)}</small></button>`).join('')}</div>
+ <div class="agrid" id="agrid"></div>
+ <div id="passport"></div>`,
+ init(){
+   let curZone='all', curAnimal=ANIMALS[0].id, showTr=false;
+   const drawGrid=()=>{
+     const list=curZone==='all'?ANIMALS:ANIMALS.filter(a=>a.zone===curZone);
+     if(!list.some(a=>a.id===curAnimal))curAnimal=list[0].id;
+     document.getElementById('agrid').innerHTML=list.map(a=>`<button type="button" class="acard" aria-pressed="${a.id===curAnimal}" data-a="${a.id}"><span class="ae">${a.emoji}</span><b>${esc(a.en)}</b><small>${esc(a.tr)}</small><span class="badge ${a.status==='end'?'end':'safe'}">${a.status==='end'?'⚠️ Endangered':'✅ Safe'}</span></button>`).join('');
+     drawPass();
+   };
+   const drawPass=()=>{
+     const a=ANIMALS.find(x=>x.id===curAnimal);
+     document.getElementById('passport').innerHTML=`<div class="passport">
+       <div class="pass-head">
+         <div class="pass-title"><div class="pass-emoji">${a.emoji}</div><div><h3 style="margin:0">${esc(a.en)} <span style="color:var(--soft);font-size:18px">(${esc(a.tr)})</span></h3><span class="badge ${a.status==='end'?'end':'safe'}">${a.status==='end'?'⚠️ Endangered (Nesli Tehlikede)':'✅ Safe (Güvende)'}</span></div></div>
+         <button type="button" class="go ghost" id="trBtn">${showTr?'Türkçeyi gizle':'🇹🇷 Türkçesini göster'}</button>
+       </div>
+       <div class="pass-stats">
+         <div class="pstat"><small>Tür (Class)</small><b>${esc(a.cls)}</b></div>
+         <div class="pstat"><small>Beslenme (Diet)</small><b>${esc(a.diet)}</b></div>
+         <div class="pstat"><small>Yaşam Alanı (Habitat)</small><b>${esc(a.habitat)}</b></div>
+         <div class="pstat"><small>Ömür &amp; Boyut</small><b>${esc(a.life)} · ${esc(a.size)}</b></div>
+       </div>
+       <div class="pass-bio">${a.bio}<div style="margin-top:6px;font-size:14px;color:var(--soft)"><b>Vücut özellikleri:</b> ${esc(a.parts)}</div>${showTr?`<hr style="border:0;border-top:2px dashed var(--line);margin:10px 0"><div style="color:var(--soft);font-weight:700">${esc(a.bioTr)}</div>`:''}</div>
+     </div>`;
+   };
+   document.getElementById('zones').addEventListener('click',e=>{const b=e.target.closest('.zbtn');if(!b)return;curZone=b.dataset.z;document.querySelectorAll('.zbtn').forEach(x=>x.setAttribute('aria-pressed',x===b));drawGrid()});
+   document.getElementById('agrid').addEventListener('click',e=>{const b=e.target.closest('.acard');if(!b)return;curAnimal=b.dataset.a;showTr=false;document.querySelectorAll('.acard').forEach(x=>x.setAttribute('aria-pressed',x===b));drawPass();document.getElementById('passport').scrollIntoView({behavior:'smooth',block:'nearest'})});
+   document.getElementById('passport').addEventListener('click',e=>{if(e.target.closest('#trBtn')){showTr=!showTr;drawPass()}});
+   drawGrid();
+ },
+ ex:PARK_Q},
+
+/* 2. KONU ANLATIMI */
+{id:'konu',name:'2. 📖 Konu Anlatımı',title:'Wild Animals: Dilbilgisi ve Kalıplar',kick:'Konu anlatımı',
+ html:()=>`<h3>1) Hayvanları Nasıl Sınıflandırırız?</h3>
+ <div class="rules">
+   <div class="rule"><b>Mammals (Memeliler)</b>Doğururlar, yavrularını sütle beslerler.<br><em>lion, elephant, whale, dolphin, panda</em></div>
+   <div class="rule o"><b>Reptiles (Sürüngenler)</b>Pullu, soğukkanlı, yumurtlarlar.<br><em>snake, crocodile, lizard, turtle</em></div>
+   <div class="rule b"><b>Birds (Kuşlar)</b>Kanatları ve tüyleri vardır.<br><em>eagle, owl, penguin (uçamaz!)</em></div>
+   <div class="rule p"><b>Beslenme (Diet)</b><b>Carnivore:</b> Etçil 🥩<br><b>Herbivore:</b> Otçul 🌿<br><b>Omnivore:</b> Hepçil 🍎🥩</div>
+ </div>
+ <h3>2) Hayvanlar Hakkında Soru Sorma (Simple Present)</h3>
+ <table><thead><tr><th>Soru Kalıbı</th><th>Anlamı</th><th>Örnek Cevap</th></tr></thead><tbody>
+ <tr><td><b>Where</b> do lions live?</td><td>Aslanlar nerede yaşar?</td><td>They live in the savannah.</td></tr>
+ <tr><td><b>What</b> does a panda eat?</td><td>Panda ne yer?</td><td>It eats bamboo leaves.</td></tr>
+ <tr><td><b>How long</b> do elephants live?</td><td>Filler ne kadar yaşar?</td><td>They live about 60–70 years.</td></tr>
+ <tr><td><b>How tall</b> is a giraffe?</td><td>Zürafanın boyu ne kadar?</td><td>It is about 5.5 meters tall.</td></tr>
+ <tr><td><b>How much</b> does it weigh?</td><td>Ağırlığı ne kadar?</td><td>It weighs about 1,200 kg.</td></tr>
+ <tr><td><b>Are</b> tigers endangered?</td><td>Kaplanların nesli tehlikede mi?</td><td>Yes, they are.</td></tr>
+ </tbody></table>
+ <h3>3) Doğayı Koruma: should / shouldn't</h3>
+ <div class="formula">Özne + should / shouldn't + Fiilin 1. Hali (V1)</div>
+ <div class="rules">
+   <div class="rule"><b>✅ should (yapmalıyız)</b>We <mark>should protect</mark> wildlife.<br>We <mark>should plant</mark> trees.<br>We <mark>should save</mark> endangered animals.</div>
+   <div class="rule o"><b>❌ shouldn't (yapmamalıyız)</b>We <mark>shouldn't hunt</mark> wild animals.<br>We <mark>shouldn't wear</mark> fur.<br>We <mark>shouldn't destroy</mark> forests.</div>
+   <div class="rule y"><b>⚠️ Dikkat!</b>should / shouldn't sonrası fiil <b>yalın (V1)</b> olur.<br><s>should to protect</s> · <s>shouldn't hunting</s></div>
+ </div>
+ <h3>4) Karşılaştırma ve Rekorlar</h3>
+ <div class="rules">
+   <div class="rule b"><b>Comparative (Daha...)</b>A cheetah is <b>faster than</b> a lion.<br>An elephant is <b>bigger than</b> a zebra.</div>
+   <div class="rule p"><b>Superlative (En...)</b>The giraffe is <b>the tallest</b> animal.<br>The blue whale is <b>the biggest</b> animal.</div>
+ </div>`,
+ ex:KONU_Q},
+
+/* 3. KELİMELER */
+{id:'kelimeler',name:'3. 🃏 Kelimeler',title:'Ünite 4 Kelime Kartları',kick:'75 temel ünite kelimesi',
+ html:()=>`<div class="chips" id="vm"><button type="button" class="chip" aria-pressed="true" data-m="seq">📽️ Slayt Modu (Tahta)</button><button type="button" class="chip" aria-pressed="false" data-m="flip">🃏 Çevirmeli Kartlar</button><button type="button" class="chip" aria-pressed="false" data-m="list">📋 Tam Liste</button></div><div id="vBody"></div>`,
+ init(){let i=0,hide=false;const body=document.getElementById('vBody');
+  const seq=()=>{const v=SEQ[i];body.innerHTML=`<p class="mean">Klavyede ← → oklarıyla ilerleyebilirsin. Sınıf tahtasında "Anlamı gizle" açıp sorabilirsin!</p>
+   <div class="slide"><div class="sTop"><span>${esc(v[2])}</span><b>${i+1} / ${SEQ.length}</b></div><div class="sEn">${esc(v[0])}</div><div class="sTr">${hide?'<button type="button" class="go ghost" id="reveal">Anlamı göster</button>':esc(v[1])}</div>
+   <div class="bar"><i style="width:${(i+1)/SEQ.length*100}%"></i></div></div>
+   <div class="nav"><button type="button" class="go ghost" id="prev"${i===0?' disabled':''}>← Önceki</button><label class="tog"><input type="checkbox" id="hide"${hide?' checked':''}> Anlamı gizle</label><button type="button" class="go" id="next"${i===SEQ.length-1?' disabled':''}>Sonraki →</button></div>
+   <label style="max-width:360px;margin-top:12px">Gruba atla<select id="jump">${VOCAB.map(([g])=>`<option${SEQ[i][2]===g?' selected':''}>${esc(g)}</option>`).join('')}</select></label>`};
+  const flip=()=>{body.innerHTML=`<p>Karta dokun, Türkçesini gör. Tekrar dokunursan İngilizcesine döner.</p>`+VOCAB.map(([g,list])=>`<h3>${esc(g)}</h3><div class="vgrid">${list.map(v=>`<button type="button" class="vc" aria-pressed="false" data-en="${esc(v[0])}" data-tr="${esc(v[1])}">${esc(v[0])}</button>`).join('')}</div>`).join('')};
+  const list=()=>{let n=0;body.innerHTML=VOCAB.map(([g,l])=>`<h3>${esc(g)}</h3><table><thead><tr><th>#</th><th>İngilizce</th><th>Türkçe</th></tr></thead><tbody>${l.map(v=>`<tr><td>${++n}</td><td><b>${esc(v[0])}</b></td><td>${esc(v[1])}</td></tr>`).join('')}</tbody></table>`).join('')};
+  let mode='seq';const draw=()=>({seq,flip,list})[mode]();
+  body.addEventListener('click',e=>{const t=e.target;
+   if(t.closest('#prev')&&i>0){i--;draw()}else if(t.closest('#next')&&i<SEQ.length-1){i++;draw()}else if(t.closest('#reveal')){t.closest('.sTr').textContent=SEQ[i][1]}
+   const c=t.closest('.vc');if(c){const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);c.innerHTML=on?`${esc(c.dataset.tr)}<small>${esc(c.dataset.en)}</small>`:esc(c.dataset.en)}});
+  body.addEventListener('change',e=>{if(e.target.id==='hide'){hide=e.target.checked;draw()}if(e.target.id==='jump'){i=SEQ.findIndex(v=>v[2]===e.target.value);draw()}});
+  document.getElementById('vm').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;mode=c.dataset.m;document.querySelectorAll('#vm .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));draw()});
+  keyH=e=>{if(mode!=='seq'||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight'&&i<SEQ.length-1){i++;draw()}if(e.key==='ArrowLeft'&&i>0){i--;draw()}};
+  addEventListener('keydown',keyH);draw()},
+ ex:()=>vocabQ(10)},
+
+/* 4. KAYIP TÜRLER MÜZESİ (EXTINCT HALL) */
+{id:'kayip',name:'4. 🏛️ Kayıp Türler',title:'Kayıp Türler Müzesi (Extinct Animals)',kick:'Okuma & Past Simple Tekrarı',
+ html:()=>`<p>Bu hayvanlar artık dünyada yaşamıyor (<b>extinct</b>). Geçmişte yaşadıkları için hikâyeleri <b>Simple Past Tense</b> ile anlatılır! Bir sergi seç, oku ve sorularını çöz.</p>
+ <div class="chips" id="exTabs">${EXTINCT.map((x,i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-x="${x.id}">${x.emoji} ${esc(x.name)}</button>`).join('')}</div>
+ <div id="exView"></div>`,
+ init(){
+   const show=id=>{
+     const x=EXTINCT.find(e=>e.id===id);
+     document.querySelectorAll('#exTabs .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.x===id));
+     document.getElementById('exView').innerHTML=`<div class="read">
+       <div><p class="kick">${esc(x.tr)} · <span class="badge ext">${esc(x.when)}</span></p><h3 style="margin-top:4px">${x.emoji} ${esc(x.name)}</h3><div class="text">${x.text}</div></div>
+       <div class="fact-box"><h4>🏛️ Müze Kartı</h4><ul>${x.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>
+     </div><h3>Sorular</h3><div id="exQ"></div>`;
+     mountQuiz('exQ',x.q,'Harika müze gezgini! 🏛️');
+   };
+   document.getElementById('exTabs').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)show(c.dataset.x)});
+   show(EXTINCT[0].id);
+ }},
+
+/* 5. PARK KORUYUCUSU OYUNU (SHOULD / SHOULDN'T) */
+{id:'koruyucu',name:'5. 🛡️ Koruyucu Oyunu',title:'Murat Hoca\'nın Park Koruyucusu',kick:'should / shouldn\'t hız oyunu',
+ html:()=>`<p>Parkın koruyucusu sensin! Ekrana gelen davranış için <b>✅ We SHOULD</b> (Yapmalıyız) ya da <b>❌ We SHOULDN'T</b> (Yapmamalıyız) seç.</p><div id="ecoGame"></div>`,
+ init(){
+   let deck,idx,score,streak,locked;
+   const box=document.getElementById('ecoGame');
+   const start=()=>{deck=shuf(ECO).slice(0,12);idx=0;score=0;streak=0;locked=false;render()};
+   const render=()=>{
+     if(idx>=deck.length){
+       const badge=score===deck.length?'🏆 Altın Doğa Koruyucusu!':score>=9?'🌟 Gümüş Park Koruyucusu!':'🌱 Çırak Koruyucu — Bir tur daha!';
+       box.innerHTML=`<div class="game-stage"><div style="font-size:54px">🛡️</div><h3 style="margin:6px 0">${badge}</h3><p class="score" style="margin:6px 0">${score} / ${deck.length} doğru!</p><button type="button" class="go" id="ecoRestart">Tekrar oyna ↻</button></div>`;
+       return;
+     }
+     const [en,tr]=deck[idx];
+     box.innerHTML=`<div class="game-stage">
+       <div class="game-hud"><span>Soru ${idx+1} / ${deck.length}</span><span>🔥 Seri: ${streak}</span><span>⭐ Puan: ${score}</span></div>
+       <div class="bar"><i style="width:${(idx/deck.length)*100}%"></i></div>
+       <div class="game-card"><div class="kick">We ...</div><div class="big-prompt">${esc(en)}</div><div class="mean">(${esc(tr)})</div>
+         <div class="game-btns"><button type="button" class="go ok" data-ans="1">✅ We SHOULD</button><button type="button" class="go bad" data-ans="0">❌ We SHOULDN'T</button></div>
+         <div class="fb" id="ecoFb" style="margin-top:12px;min-height:26px"></div>
+       </div>
+     </div>`;
+   };
+   box.addEventListener('click',e=>{
+     if(e.target.closest('#ecoRestart')){start();return}
+     const b=e.target.closest('[data-ans]');if(!b||locked)return;
+     locked=true;
+     const pick=b.dataset.ans==='1', [en,,good]=deck[idx], ok=pick===good;
+     if(ok){score++;streak++}else{streak=0}
+     document.getElementById('ecoFb').textContent=ok?`🎉 Süper! We ${good?'should':'shouldn\'t'} ${en}.`:`❌ Dikkat! Doğrusu: We ${good?'should':'shouldn\'t'} ${en}.`;
+     setTimeout(()=>{idx++;locked=false;render()},1150);
+   });
+   start();
+ }},
+
+/* 6. KİM BU HAYVAN? (RIDDLES) */
+{id:'tahmin',name:'6. 🔍 Kim Bu Hayvan?',title:'Kim Bu Hayvan? (Guess the Animal)',kick:'İpuçlarını oku, hayvanı bul!',
+ html:()=>`<p>4 İngilizce ipucunu oku ve hangi hayvan olduğunu tahmin et!</p><div id="ridGame"></div>`,
+ init(){
+   let deck,idx,score,locked;
+   const box=document.getElementById('ridGame');
+   const start=()=>{deck=shuf(RIDDLES);idx=0;score=0;locked=false;render()};
+   const render=()=>{
+     if(idx>=deck.length){
+       box.innerHTML=`<div class="game-stage"><div style="font-size:54px">🔍</div><h3 style="margin:6px 0">Tebrikler Hayvan Dedektifi!</h3><p class="score" style="margin:6px 0">${score} / ${deck.length} doğru!</p><button type="button" class="go" id="ridAgain">Yeni tur ↻</button></div>`;
+       return;
+     }
+     const r=deck[idx];
+     box.innerHTML=`<div class="game-stage">
+       <div class="game-hud"><span>Bilmece ${idx+1} / ${deck.length}</span><span>⭐ Puan: ${score}</span></div>
+       <ul class="clues">${r.clues.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
+       <div class="game-btns">${shuf(r.opts).map(o=>`<button type="button" class="opt" style="font-size:18px;padding:10px 18px" data-pick="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+       <div class="fb" id="ridFb" style="margin-top:10px;min-height:26px"></div>
+     </div>`;
+   };
+   box.addEventListener('click',e=>{
+     if(e.target.closest('#ridAgain')){start();return}
+     const b=e.target.closest('[data-pick]');if(!b||locked)return;
+     locked=true;const r=deck[idx],ok=b.dataset.pick===r.ans;
+     if(ok){score++;b.classList.add('right')}else{b.classList.add('wrong');box.querySelectorAll('[data-pick]').forEach(x=>{if(x.dataset.pick===r.ans)x.classList.add('right')})}
+     document.getElementById('ridFb').textContent=ok?'🎉 Tam isabet! '+r.ans:'Doğrusu: '+r.ans;
+     setTimeout(()=>{idx++;locked=false;render()},1200);
+   });
+   start();
+ }},
+
+/* 7. KENDİ HAYVANINI TASARLA (WRITING) */
+{id:'tasarla',name:'7. ✏️ Hayvan Tasarla',title:'Parka Kendi Hayvanını Ekle!',kick:'Writing — Animal Fact Card',
+ html:()=>`<p>Gerçek bir vahşi hayvanı anlat ya da <b>kendi hayali hayvanını</b> tasarla! Kutuları doldur, Murat Hoca'nın Hayvanat Bahçesi tabelası hazır olsun.</p>
+ <div class="form">
+   <label>Hayvanın adı (Animal)<input type="text" id="w_name" value="Snow Leopard"></label>
+   <label>Tür (Class)<select id="w_cls"><option value="a mammal">Mammal (Memeli)</option><option value="a reptile">Reptile (Sürüngen)</option><option value="a bird">Bird (Kuş)</option><option value="a fish">Fish (Balık)</option></select></label>
+   <label>Yaşam alanı (Habitat)<select id="w_hab"><option value="in the mountains">Mountains (Dağlar)</option><option value="in the savannah">Savannah (Savan)</option><option value="in the jungle">Jungle (Orman)</option><option value="in the ocean">Ocean (Okyanus)</option><option value="in the desert">Desert (Çöl)</option><option value="in the Arctic">Arctic (Kutup)</option></select></label>
+   <label>Beslenme (Diet)<select id="w_diet"><option value="a carnivore">Carnivore (Etçil)</option><option value="a herbivore">Herbivore (Otçul)</option><option value="an omnivore">Omnivore (Hepçil)</option></select></label>
+   <label>Ne yer? (What does it eat?)<input type="text" id="w_food" value="meat and wild goats"></label>
+   <label>Vücut özelliği (It has...)<input type="text" id="w_body" value="thick spotted fur and a long tail"></label>
+   <label>Ömür (Lifespan)<input type="text" id="w_life" value="15–18 years"></label>
+   <label>Durumu<select id="w_st"><option value="end">Endangered (Nesli tehlikede)</option><option value="safe">Safe (Güvende)</option></select></label>
+   <label>Koruma önerisi (We should...)<input type="text" id="w_should" value="protect its habitat and stop hunting"></label>
+ </div>
+ <div class="out" id="w_out"></div>
+ <div class="nav"><button type="button" class="go" id="w_cp">📋 Kartı kopyala</button><span class="mean" id="w_msg"></span></div>
+ <h3>Kontrol listesi</h3>
+ <ul class="check">
+   <li>Hayvanın türünü (mammal / reptile / bird) ve yaşam alanını (habitat) yazdım.</li>
+   <li>Geniş zaman (Simple Present) kullandım: <i>It lives..., It eats..., It has...</i></li>
+   <li>Doğayı korumak için <i>should / shouldn't</i> cümlesi ekledim.</li>
+ </ul>`,
+ init(){
+   const g=id=>document.getElementById(id).value.trim();
+   const build=()=>{
+     const name=g('w_name')||'Wild Animal';
+     const st=g('w_st')==='end'?'It is an <b>endangered</b> animal.':'It is a <b>safe</b> species.';
+     const html=`🦁 <b>${esc(name)}</b> is <b>${esc(g('w_cls'))}</b>. It <b>lives</b> <b>${esc(g('w_hab'))}</b>. It is <b>${esc(g('w_diet'))}</b>${g('w_food')?` and it <b>eats</b> ${esc(g('w_food'))}`:''}.${g('w_body')?` It <b>has</b> ${esc(g('w_body'))}.`:''}${g('w_life')?` Its <b>lifespan</b> is about ${esc(g('w_life'))}.`:''} ${st}${g('w_should')?` We <b>should</b> ${esc(g('w_should'))}!`:''}`;
+     document.getElementById('w_out').innerHTML=html;
+   };
+   document.querySelector('.form').addEventListener('input',build);
+   document.querySelector('.form').addEventListener('change',build);
+   document.getElementById('w_cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('w_out').textContent);document.getElementById('w_msg').textContent='Kopyalandı!'}catch(e){document.getElementById('w_msg').textContent='Metni seçip kopyalayabilirsin.'}});
+   build();
+ }},
+
+/* 8. GENEL TEST */
+{id:'genel-test',name:'8. 🏆 Genel Test',title:'Genel Test: Wild Animals',kick:'Final — 20 karışık soru',
+ html:()=>`<p class="kick">Parktan, konu anlatımından, kelimelerden ve kayıp türlerden karışık 20 soru!</p><div id="final"></div>`,
+ init(){mountQuiz('final',()=>shuf([...KONU_Q,...PARK_Q,...vocabQ(8),...EXTINCT.flatMap(e=>e.q.map(q=>[`(${e.name}) ${q[0]}`,q[1],q[2]]))]).slice(0,20),'Vahşi Yaşam Uzmanı oldun! 🦁🏆')}}
+];
+
+let cur=0,keyH=null;
+const nav=document.getElementById('steps'),lvl=document.getElementById('lvl');
+nav.innerHTML=SEC.map(l=>`<a href="#${l.id}">${esc(l.name)}</a>`).join('');
+function open(){
+  if(keyH){removeEventListener('keydown',keyH);keyH=null}
+  const h=location.hash.slice(1);const k=SEC.findIndex(l=>l.id===h);cur=k<0?0:k;const L=SEC[cur];
+  nav.querySelectorAll('a').forEach((a,i)=>a.setAttribute('aria-current',i===cur));
+  nav.querySelectorAll('a')[cur].scrollIntoView({block:'nearest',inline:'nearest'});
+  lvl.innerHTML=`<p class="kick">${esc(L.kick)}</p><h2>${esc(L.title)}</h2>${L.html()}${L.ex?`<section><h2 style="margin-top:28px">Alıştırma</h2><p class="kick">Bu bölümü anladın mı? Hadi görelim!</p><div id="qz"></div></section>`:''}<div class="nav">${cur>0?`<a class="go ghost" href="#${SEC[cur-1].id}">← Geri</a>`:'<span></span>'}${cur<SEC.length-1?`<a class="go" href="#${SEC[cur+1].id}">Sonraki bölüm →</a>`:''}</div>`;
+  if(L.init)L.init();
+  if(L.ex)mountQuiz('qz',L.ex);
+}
+addEventListener('hashchange',()=>{open();document.querySelector('.wrap').scrollIntoView({block:'start'})});
+open();
+}
+</script>
+</body>
+</html>
