@@ -3,96 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murat Hoca | 7. Sınıf İngilizce</title>
+<title>Murat Hoca | 7. Sınıf İngilizce Çalışma Modülleri</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#0b8fd8,#06243d);--field:light-dark(#0a7fc2,#0a2f50);
---card:light-dark(#ffffff,#10314f);--ink:light-dark(#16203a,#eef4fb);--soft:light-dark(#4b5876,#a9bed4);
---line:light-dark(#d7e3ef,#24507a);--sun:#ffd400;--sunInk:#1b1b1b;
---blue:light-dark(#1557c0,#7fb2ff);--blueBg:light-dark(#e3eeff,#163a66);
---green:light-dark(#127a3a,#6fe39a);--greenBg:light-dark(#e2f7e9,#13422a);
---orange:light-dark(#c2410c,#ffa16b);--orangeBg:light-dark(#ffeadd,#4a2615);
---purp:light-dark(#6d28d9,#c4b5fd);--purpBg:light-dark(#f3e8ff,#2e1d54)}
+--bg:light-dark(#f1f5f9,#0b1320);
+--card:light-dark(#ffffff,#131f33);
+--ink:light-dark(#0f172a,#f1f5f9);
+--soft:light-dark(#475569,#94a3b8);
+--line:light-dark(#e2e8f0,#24344d);
+--sun:#ffd400;--sunInk:#1b1b1b;
+--u3:light-dark(#0b74c8,#60a5fa);--u3Bg:light-dark(#eff6ff,#102542);--u3Border:light-dark(#93c5fd,#1e40af);
+--u4:light-dark(#0e7a48,#4ade80);--u4Bg:light-dark(#ecfdf5,#0c2c1e);--u4Border:light-dark(#6ee7b7,#166534)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
-.wrap{max-width:980px;margin:0 auto;padding:clamp(22px,5vw,48px) max(4vw,16px) 56px}
-header{color:#fff;text-align:center;margin-bottom:28px}
-.brand{display:inline-block;margin:0 0 12px;background:var(--sun);color:var(--sunInk);font:800 19px/1 'Baloo 2',sans-serif;padding:9px 20px;border-radius:999px;box-shadow:0 4px 0 #0002}
-h1{font:800 clamp(34px,6vw,56px)/1.05 'Baloo 2',sans-serif;margin:0;text-wrap:balance}
-h1 span{color:var(--sun)}
-.sub{margin:10px auto 0;color:#e4f2ff;font-weight:700;font-size:18px;max-width:56ch}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}}
-.portal{position:relative;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);background:var(--card);border:4px solid transparent;border-radius:26px;padding:24px;box-shadow:0 16px 0 -6px #00000026;transition:transform .15s,border-color .15s}
-.portal:hover{transform:translateY(-4px);border-color:var(--sun)}
-.portal:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
-.icon{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;font-size:38px;line-height:1}
-.p-zoo .icon{background:var(--greenBg)}
-.p-time .icon{background:var(--blueBg)}
-.p-bio .icon{background:var(--purpBg)}
-.p-game .icon{background:var(--orangeBg)}
-.tag{display:inline-block;align-self:flex-start;font:800 13px Nunito,sans-serif;padding:3px 11px;border-radius:999px}
-.p-zoo .tag{background:var(--greenBg);color:var(--green)}
-.p-time .tag{background:var(--blueBg);color:var(--blue)}
-.p-bio .tag{background:var(--purpBg);color:var(--purp)}
-.p-game .tag{background:var(--orangeBg);color:var(--orange)}
-.new-pill{position:absolute;top:16px;right:16px;background:var(--sun);color:var(--sunInk);font:800 13px 'Baloo 2',sans-serif;padding:4px 12px;border-radius:999px;box-shadow:0 3px 0 #0002}
-.portal h2{font:800 28px/1.1 'Baloo 2',sans-serif;margin:2px 0 0}
-.portal p{margin:0;color:var(--soft);font-weight:700;font-size:15.5px;flex:1}
-.cta{margin-top:8px;display:inline-flex;align-items:center;gap:6px;font:800 18px 'Baloo 2',sans-serif;color:var(--blue)}
-.p-zoo .cta{color:var(--green)}
-.p-bio .cta{color:var(--purp)}
-.p-game .cta{color:var(--orange)}
-.extra{margin-top:24px;text-align:center;color:#dff2ff;font-weight:700;font-size:15px}
-.extra a{color:var(--sun);font-weight:800;text-decoration:none;border-bottom:2px solid var(--sun)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+.wrap{max-width:1020px;margin:0 auto;padding:clamp(24px,5vw,48px) max(4vw,16px) 56px}
+
+header{text-align:center;margin-bottom:32px}
+.brand{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;background:var(--sun);color:var(--sunInk);font:800 17px/1 'Baloo 2',sans-serif;padding:8px 18px;border-radius:999px;box-shadow:0 4px 0 #00000018}
+h1{font:800 clamp(32px,5.5vw,50px)/1.08 'Baloo 2',sans-serif;margin:0;letter-spacing:-0.4px}
+.sub{margin:8px auto 0;color:var(--soft);font-weight:700;font-size:17px;max-width:58ch}
+
+/* Unit Modules Grid */
+.units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+@media(max-width:780px){.units{grid-template-columns:1fr}}
+
+.unit{background:var(--card);border:3px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 30px -12px #0000001f}
+.unit-u3{border-color:var(--u3Border)}
+.unit-u4{border-color:var(--u4Border)}
+
+.u-head{padding:22px 24px 18px;color:#fff;position:relative}
+.unit-u3 .u-head{background:linear-gradient(135deg,#0b74c8 0%,#2563eb 100%)}
+.unit-u4 .u-head{background:linear-gradient(135deg,#0f7a49 0%,#15803d 100%)}
+
+.u-num{display:inline-block;background:#ffffff26;border:1.5px solid #ffffff44;border-radius:999px;padding:3px 12px;font:800 13px Nunito,sans-serif;letter-spacing:0.3px;margin-bottom:8px}
+.new-pill{position:absolute;top:18px;right:18px;background:var(--sun);color:var(--sunInk);font:800 13px 'Baloo 2',sans-serif;padding:4px 12px;border-radius:999px;box-shadow:0 3px 0 #0003}
+.u-head h2{font:800 clamp(24px,3.2vw,31px)/1.1 'Baloo 2',sans-serif;margin:0}
+.u-head p{margin:6px 0 0;color:#ffffffe6;font-weight:600;font-size:15px}
+
+.u-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+
+/* Sub-module links inside Unit 3 */
+.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+@media(max-width:480px){.subgrid{grid-template-columns:1fr}}
+.sublink{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);background:var(--u3Bg);border:2px solid var(--u3Border);border-radius:16px;padding:12px 14px;transition:transform .12s,box-shadow .12s}
+.sublink:hover{transform:translateY(-2px);box-shadow:0 6px 14px -6px #0b74c844}
+.sublink:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.sublink .si{font-size:24px;line-height:1.1}
+.sublink b{font:800 17px/1.15 'Baloo 2',sans-serif;color:var(--u3)}
+.sublink small{font-size:13px;color:var(--soft);font-weight:700;line-height:1.3}
+
+/* Highlights inside Unit 4 */
+.u4-features{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
+@media(max-width:480px){.u4-features{grid-template-columns:1fr}}
+.feat{background:var(--u4Bg);border:1.5px solid var(--u4Border);border-radius:13px;padding:9px 12px;font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
+.feat span{font-size:19px}
+
+.u-cta{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:16px;padding:13px 18px;font:800 19px 'Baloo 2',sans-serif;transition:transform .12s,filter .12s}
+.u-cta:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.u-cta:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.cta-u4{background:#12804d;color:#fff}
+
+/* Upcoming modules */
+.soon{margin-top:26px;background:var(--card);border:2px dashed var(--line);border-radius:20px;padding:16px 20px}
+.soon-title{font:800 15px 'Baloo 2',sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:0.6px;margin:0 0 10px}
+.soon-list{display:flex;flex-wrap:wrap;gap:10px}
+.soon-pill{display:inline-flex;align-items:center;gap:7px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--soft)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <p class="brand">Murat Hoca ✨</p>
-  <h1>7. Sınıf İngilizce <span>Çalışma Parkı</span></h1>
-  <p class="sub">Hangi maceraya başlamak istersin? İstediğin üniteyi veya oyunu seç ve hemen başla!</p>
+  <p class="brand">🎓 Murat Hoca · 7. Sınıf İngilizce</p>
+  <h1>Ders Çalışma Modülleri</h1>
+  <p class="sub">Çalışmak istediğin üniteyi seç; her ünitenin kendi dünyası, kelimeleri ve oyunları ayrı ayrı seni bekliyor!</p>
 </header>
 
-<main class="grid">
-  <a class="portal p-zoo" href="hayvanat-bahcesi.html">
-    <span class="new-pill">YENİ! 🌟</span>
-    <div class="icon">🦁</div>
-    <span class="tag">Unit 4 · Wild Animals</span>
-    <h2>Murat'ın Hayvanat Bahçesi</h2>
-    <p>5 yaşam alanını gez, 16 hayvanın kimlik kartını incele, <b>should / shouldn't</b> koruyucu oyununu oyna ve kendi hayvanını tasarla!</p>
-    <span class="cta">Hayvanat Bahçesine Gir →</span>
-  </a>
+<main class="units">
+  <!-- UNIT 3 MODULE -->
+  <section class="unit unit-u3" aria-label="Unit 3: Biographies ve Past Simple">
+    <div class="u-head">
+      <span class="u-num">UNIT 3 · PAST SIMPLE</span>
+      <h2>🏛️ Biographies &amp; Zaman Makinesi</h2>
+      <p>Geçmiş zaman kuralları, düzenli/düzensiz fiiller ve ünlü insanların hayatları.</p>
+    </div>
+    <div class="u-body">
+      <div class="subgrid">
+        <a class="sublink" href="zaman-makinesi.html">
+          <span class="si">⏰</span>
+          <b>Zaman Makinesi</b>
+          <small>Past Simple konu anlatımı, cümle kurma ve test</small>
+        </a>
+        <a class="sublink" href="oyun.html">
+          <span class="si">🎮</span>
+          <b>Fiil Oyunu</b>
+          <small>Düzenli / düzensiz fiiller (V1 → V2) yarışması</small>
+        </a>
+        <a class="sublink" href="biyografi.html">
+          <span class="si">📖</span>
+          <b>Biographies</b>
+          <small>Ünlü hayatlar, kelime kartları, yazma ve final testi</small>
+        </a>
+        <a class="sublink" href="kartlar.html">
+          <span class="si">🖨️</span>
+          <b>Kelime Kartları</b>
+          <small>Unit 3 yazdırılabilir sınıf kartları</small>
+        </a>
+      </div>
+    </div>
+  </section>
 
-  <a class="portal p-time" href="zaman-makinesi.html">
-    <div class="icon">⏰</div>
-    <span class="tag">Simple Past Tense</span>
-    <h2>Zaman Makinesi</h2>
-    <p>Kelimeyi makineye sok, geçmişe yolculuk etsin! Düzenli/düzensiz fiiller, olumsuz, soru, was/were ve 20 soruluk test.</p>
-    <span class="cta">Zaman Makinesine Git →</span>
-  </a>
-
-  <a class="portal p-bio" href="biyografi.html">
-    <div class="icon">🏛️</div>
-    <span class="tag">Unit 3 · Biographies</span>
-    <h2>Ünlü Hayatlar (Biographies)</h2>
-    <p>Einstein, Tesla, Aziz Sancar ve daha fazlasının hayatını oku, kelime kartlarıyla çalış, kendi biyografini yaz!</p>
-    <span class="cta">Biyografilere Git →</span>
-  </a>
-
-  <a class="portal p-game" href="oyun.html">
-    <div class="icon">🎮</div>
-    <span class="tag">Oyun · V1 → V2</span>
-    <h2>Fiil Oyunu</h2>
-    <p>Düzenli mi, düzensiz mi? Fiillerin 2. hallerini (V2) hızla bul, rekorunu kır!</p>
-    <span class="cta">Oyunu Başlat →</span>
-  </a>
+  <!-- UNIT 4 MODULE -->
+  <section class="unit unit-u4" aria-label="Unit 4: Wild Animals">
+    <div class="u-head">
+      <span class="new-pill">YENİ! 🌟</span>
+      <span class="u-num">UNIT 4 · WILD ANIMALS</span>
+      <h2>🦁 Murat'ın Hayvanat Bahçesi</h2>
+      <p>Vahşi hayvanlar, yaşam alanları, should/shouldn't ile doğayı koruma ve kayıp türler.</p>
+    </div>
+    <div class="u-body">
+      <div class="u4-features">
+        <div class="feat"><span>🗺️</span> 5 Yaşam Alanı &amp; 16 Hayvan</div>
+        <div class="feat"><span>📖</span> Konu Anlatımı &amp; Kalıplar</div>
+        <div class="feat"><span>🃏</span> 75 Kelime + Tahta Slaytı</div>
+        <div class="feat"><span>🛡️</span> Should / Shouldn't Oyunu</div>
+        <div class="feat"><span>🏛️</span> Kayıp Türler Müzesi</div>
+        <div class="feat"><span>🔍</span> Kim Bu Hayvan? &amp; Tasarla</div>
+      </div>
+      <a class="u-cta cta-u4" href="hayvanat-bahcesi.html">🦁 Hayvanat Bahçesine Gir →</a>
+    </div>
+  </section>
 </main>
 
-<p class="extra">🖨️ Öğretmen &amp; Sınıf İçin: <a href="kartlar.html">Unit 3 Yazdırılabilir Kelime Kartları</a></p>
+<section class="soon" aria-label="Yakında eklenecek üniteler">
+  <p class="soon-title">Yakında Eklenecek Modüller</p>
+  <div class="soon-list">
+    <span class="soon-pill">📺 Unit 5: Television</span>
+    <span class="soon-pill">🎉 Unit 6: Celebrations</span>
+    <span class="soon-pill">🔮 Unit 7: Dreams</span>
+    <span class="soon-pill">🏢 Unit 8: Public Buildings</span>
+    <span class="soon-pill">🌍 Unit 9: Environment</span>
+    <span class="soon-pill">🪐 Unit 10: Planets</span>
+  </div>
+</section>
 </div>
 </body>
 </html>
