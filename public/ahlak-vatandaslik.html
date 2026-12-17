@@ -382,7 +382,96 @@ const SEC=[
  </div>
  <div class="discuss"><b>⏱️ Haftalık 1 Ders Saati (40 dk) Örnek Akış Planı</b>1) <b>10 dk:</b> 1. Bölümden o haftanın ünitesi + örnek hikâyeyi oku.<br>2) <b>15 dk:</b> 2. Bölümden ("Sen Olsan?") 1–2 ahlaki ikilemi sınıfla oyla ve tartış.<br>3) <b>10 dk:</b> Kısa bir değerler videosu izle veya 3–4. bölümden kavram/oyun yap.<br>4) <b>5 dk:</b> Öğrencilerden o hafta uygulayacakları 1 iyilik hedefi al!</div>`},
 
-{id:'proje',name:'7. 🌱 Proje Tasarla',title:'Aktif Vatandaşlık Projemi Tasarlıyorum',kick:'6. Ünite — Vatandaş Olarak Ben',
+{id:'drama',name:'7. 🎭 Yaratıcı Drama',title:'Sınıf Tiyatrosu & Yaratıcı Drama Atölyesi',kick:'Mini tiyatro senaryoları + Rastgele rol çarkı + Sessiz pandomim!',
+ html:()=>`<p>Tahtaya 2–4 gönüllü öğrenci çağır! Hazır <b>mini tiyatro senaryolarını</b> oynayın ya da <b>Rastgele Drama Çarkı</b> ile anlık canlandırma yapın!</p>
+ <h3>🎬 Hazır Mini Tiyatro Senaryoları (3–4 dk)</h3>
+ <div class="chips" id="drTabs">
+   <button type="button" class="chip" aria-pressed="true" data-dr="0">💵 Kayıp Cüzdan (3 Kişi)</button>
+   <button type="button" class="chip" aria-pressed="false" data-dr="1">📱 Sınıf Grubu (4 Kişi)</button>
+   <button type="button" class="chip" aria-pressed="false" data-dr="2">⚽ Görünmez Faul (3 Kişi)</button>
+   <button type="button" class="chip" aria-pressed="false" data-dr="3">📒 Zimem Defteri (3 Kişi)</button>
+ </div>
+ <div id="drScript" class="u-detail"></div>
+
+ <h3>🎲 Rastgele Yaratıcı Drama Çarkı</h3>
+ <p class="mean">Butona bas, ekrana gelen rol ve tekniği 2 dakikada hazırlayıp (sağ alttaki ⏱️ Sayaç'ı kullan!) sahnede canlandır!</p>
+ <div class="dil-stage" style="text-align:center">
+   <div class="dil-box" id="drSpinBox" style="text-align:left"></div>
+   <div class="game-btns">
+     <button type="button" class="go" id="drSpinBtn">🎲 Yeni Drama Görevi Çek!</button>
+     <button type="button" class="go ghost" id="drMimeBtn">🤐 Sessiz Pandomim Kartı Çek</button>
+   </div>
+ </div>`,
+ init(){
+   const SCRIPTS=[
+     {t:'💵 Oyun 1: Kayıp Cüzdan (Dürüstlük & Vicdan)',roles:'Mert, Ece, Kantinci Amca',
+      lines:[
+        ['Ece','(Yere bakarak şaşırır) Mert! Şu bankın altında bir cüzdan var! İçi dolu gibi...'],
+        ['Mert','(Heyecanla) Vay canına! Kimse görmedi. Alıp kantinde tost mu yesek?'],
+        ['Ece','Dur bir saniye Mert. Ya bu cüzdan bir arkadaşımızın servis parasıysa? Kendini onun yerine koy!'],
+        ['Mert','(Düşünür, başını sallar) Haklısın... Kimse görmese de vicdanımız görüyor. Hadi kantinci amcaya verelim!'],
+        ['Kantinci Amca','(Gülümseyerek) Aferin çocuklar! Az önce 5. sınıftan bir öğrenci ağlayarak cüzdanını arıyordu. Dürüstlüğünüzle onu çok mutlu ettiniz!']
+      ],
+      ask:'💬 Seyirciye Soru: Ece yerine sen olsaydın Mert\'i nasıl ikna ederdin?'},
+     {t:'📱 Oyun 2: Sınıf Grubu Mahkemesi (Empati & Dijital Vatandaşlık)',roles:'Arda (Yeni Öğrenci), Can, Zeynep, Sınıf Sözcüsü',
+      lines:[
+        ['Can','(Telefona bakıp gülerek) Haha! Yeni gelen Arda\'nın gözlüklerine bakın, gruba komik bir fotoğraf attım!'],
+        ['Arda','(Üzgün ve sessiz bir köşede durur) Neden benimle dalga geçiyorlar ki? Okula daha dün geldim...'],
+        ['Zeynep','(Kararlı bir sesle) Can, bu yaptığın hiç komik değil! Onun yerinde sen olsan ne hissederdin? Hemen silmelisin!'],
+        ['Sınıf Sözcüsü','(Sınıfa döner) Arkadaşlar! Dijital ortamda alay etmek de zorbalıktır. Arda\'yı grubumuza sevgiyle kabul ediyor muyuz?'],
+        ['Can','(Pişman olur, Arda\'nın yanına gider) Özür dilerim Arda, fotoğrafı sildim. Teneffüste birlikte oynayalım mı?']
+      ],
+      ask:'💬 Seyirciye Soru: Grupta kimse ses çıkarmasaydı ne olurdu?'},
+     {t:'⚽ Oyun 3: Görünmez Faul (Fair Play)',roles:'Kaptan Deniz, Rakip Oyuncu Kerem, Hakem',
+      lines:[
+        ['Hakem','(Düdük çalar) Penaltı! Son dakika, bu golü atarsanız şampiyon sizsiniz Deniz!'],
+        ['Kerem','(Üzgün) Hocam ama ben Deniz\'e dokunmadım, kendi ayağı kaydı!'],
+        ['Hakem','Ben öyle gördüm Kerem, karar kesin!'],
+        ['Kaptan Deniz','(Topu eline alır, hakeme yürür) Hocam, Kerem doğru söylüyor. Kimse dokunmadı, ayağım kaydı. Penaltı değil!'],
+        ['Hakem','(Alkışlayarak) İşte gerçek şampiyonluk budur! Maçı değil ama herkesin saygısını kazandın Deniz!']
+      ],
+      ask:'💬 Seyirciye Soru: Haksız bir golle kupa kazanmak seni gerçekten mutlu eder miydi?'},
+     {t:'📒 Oyun 4: Zimem Defteri (Yardımlaşma & İncelik)',roles:'Bakkal Hasan Amca, Hayırsever Komşu, Mahalleli Ayşe Teyze',
+      lines:[
+        ['Hayırsever Komşu','Selamünaleyküm Hasan Amca. Bana şu veresiye defterini uzatır mısın?'],
+        ['Bakkal Hasan Amca','Buyur evladım, kimin borcuna bakacaksın?'],
+        ['Hayırsever Komşu','Kimin olduğunu bilmeme gerek yok amca. Ortadan 3 sayfa seç, hepsini ben ödeyeyim. Kimseye adımı söyleme!'],
+        ['Ayşe Teyze','(İçeri girer) Hasan Amca, geçen haftaki ekmek borcumu ödemeye geldim.'],
+        ['Bakkal Hasan Amca','(Gülümseyerek) Ayşe Teyze, senin sayfan silinmiş! Bir hayırsever ödemiş. Ne veren övündü, ne alan mahcup oldu!']
+      ],
+      ask:'💬 Seyirciye Soru: İyiliği gizlice yapmanın güzelliği nedir?'}
+   ];
+   const drawScript=i=>{
+     const s=SCRIPTS[i];
+     document.querySelectorAll('#drTabs .chip').forEach((c,k)=>c.setAttribute('aria-pressed',k===i));
+     document.getElementById('drScript').innerHTML=`<h4 style="margin:0 0 4px;font:800 20px 'Baloo 2',sans-serif">${esc(s.t)}</h4>
+       <p class="mean" style="margin:0 0 10px"><b>🎭 Roller:</b> ${esc(s.roles)}</p>
+       <div style="display:grid;gap:7px">${s.lines.map(([w,tx])=>`<div style="background:var(--card);border-radius:12px;padding:9px 13px;border:1.5px solid var(--line)"><b style="color:var(--acc)">${esc(w)}:</b> ${esc(tx)}</div>`).join('')}</div>
+       <div class="discuss" style="margin-top:10px"><b>Canlandırma Sonrası</b>${esc(s.ask)}</div>`;
+   };
+   document.getElementById('drTabs').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)drawScript(+c.dataset.dr)});
+   drawScript(0);
+
+   const PLACES=['Okul Kantini 🥪','Belediye Otobüsü 🚌','Mahalle Parkı 🌳','Kütüphane 📚','Apartman Merdiveni 🏢','Futbol Sahası ⚽'];
+   const EVENTS=['Yaşlı bir teyze ayakta kaldı ama kimse yer vermiyor.','Bir arkadaşın yere tüm defterlerini düşürdü ve herkes gülüyor.','Birisi yere çöp attı ve uyarınca "Bana ne!" dedi.','İki arkadaş aynı salıncak için tartışmaya başladı.','Bir öğrenci okul duvarına kalemle yazı yazıyor.','Bir arkadaşın oyuna yeni gelen kişiyi dışlıyor.'];
+   const TECHS=['🧊 Donuk İmge (Önce olay anında heykel gibi donun, öğretmen omuza dokununca duygunuzu söyleyin!)','🔁 Alternatif Son (Önce yanlış davranışı, sonra "DUR!" deyip doğrusunu oynayın!)','🎤 Haber Muhabiri (Bir öğrenci mikrofon tutup olaya şahit olanlarla röportaj yapsın!)','🎭 Kısa Doğaçlama (2 dakikalık diyalogla sorunu adil ve nazikçe çözün!)'];
+   const MIMES=['🤝 Empati (Düşen bir arkadaşına el uzatmak)','⚖️ Adalet (Sırada beklemek ve hakkına razı olmak)','💧 İsraftan Kaçınma (Açık musluğu ve boşa yanan ışığı kapatmak)','🐾 Hayvan Sevgisi (Sokak kedisine su ve mama vermek)','📚 Emeğe Saygı (Kendi ödevini özenle yapmak)','🤫 Ortak Yaşam (Kütüphanede sessiz olmak)'];
+   const spin=()=>{
+     const p=PLACES[Math.floor(Math.random()*PLACES.length)], ev=EVENTS[Math.floor(Math.random()*EVENTS.length)], tc=TECHS[Math.floor(Math.random()*TECHS.length)];
+     document.getElementById('drSpinBox').innerHTML=`<div style="font:800 19px 'Baloo 2',sans-serif;color:var(--acc);margin-bottom:6px">🎬 Yaratıcı Drama Göreviniz Hazır!</div>
+       <div><b>📍 Mekân:</b> ${esc(p)}</div><div><b>⚡ Olay:</b> ${esc(ev)}</div><div><b>🎭 Teknik:</b> ${esc(tc)}</div>`;
+   };
+   document.getElementById('drSpinBtn').addEventListener('click',spin);
+   document.getElementById('drMimeBtn').addEventListener('click',()=>{
+     const m=MIMES[Math.floor(Math.random()*MIMES.length)];
+     document.getElementById('drSpinBox').innerHTML=`<div style="font:800 19px 'Baloo 2',sans-serif;color:var(--ok);margin-bottom:6px">🤐 Sessiz Pandomim Kartı!</div>
+       <div style="font-size:20px;font-weight:800">${esc(m)}</div>
+       <p class="mean" style="margin:6px 0 0">Hiç konuşmadan sadece yüz ifaden ve beden dilinle canlandır — sınıf hangi değer olduğunu tahmin etsin!</p>`;
+   });
+   spin();
+ }},
+
+{id:'proje',name:'8. 🌱 Proje Tasarla',title:'Aktif Vatandaşlık Projemi Tasarlıyorum',kick:'6. Ünite — Vatandaş Olarak Ben',
  html:()=>`<p>Okulunda veya mahallende fark ettiğin bir ihtiyacı seç ve kendi <b>Sosyal Sorumluluk Proje Kartını</b> oluştur!</p>
  <div class="form">
    <label>Öğrenci / Grup Adı<input type="text" id="p_who" value="6-A Değerler Ekibi"></label>
@@ -401,7 +490,7 @@ const SEC=[
    build();
  }},
 
-{id:'test',name:'8. 🏆 Değerlendirme',title:'Ahlak ve Vatandaşlık Testi',kick:'10 soruluk ünite değerlendirmesi',
+{id:'test',name:'9. 🏆 Değerlendirme',title:'Ahlak ve Vatandaşlık Testi',kick:'10 soruluk ünite değerlendirmesi',
  html:()=>`<div id="final"></div>`,
  init(){mountQuiz('final',TEST_Q,'Değerler Pusulası Şampiyonu! ⚖️🏆')}}
 ];

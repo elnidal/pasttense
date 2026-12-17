@@ -384,7 +384,66 @@ const SEC=[
    <div class="rule g"><b>📍 Toplanma Alanı Sorgulama (Ödev)</b>Öğrencilere ev ödevi: Ailenle birlikte e-Devlet'ten evine en yakın toplanma alanını öğren!<br><a class="go" style="margin-top:10px;font-size:15px;min-height:40px" href="https://www.turkiye.gov.tr/afet-ve-acil-durum-yonetimi-acil-toplanma-alani-sorgulama" target="_blank" rel="noopener">📍 Sorgulama Sayfası →</a></div>
  </div>`},
 
-{id:'plan',name:'7. 🏠 Aile Afet Planım',title:'Aile Afet & Toplanma Planımı Oluşturuyorum',kick:'Ailenle birlikte doldur ve buzdolabına as!',
+{id:'drama',name:'7. 🎭 Afet Draması',title:'Afet Tiyatrosu & Canlı Rol Oyunu',kick:'112 canlandırması, komik afet çantası skeci ve rastgele tatbikat çarkı!',
+ html:()=>`<p>Afet bilinci en iyi <b>canlandırarak</b> öğrenilir! Tahtaya gönüllü öğrencileri çağırın, hazır skeçleri oynayın ya da rastgele tatbikat görevi çekin!</p>
+ <div class="chips" id="adTabs">
+   <button type="button" class="chip" aria-pressed="true" data-ad="0">📞 Skeç 1: Alo 112! (2 Kişi)</button>
+   <button type="button" class="chip" aria-pressed="false" data-ad="1">🎒 Skeç 2: Çanta Komedisi (3 Kişi)</button>
+ </div>
+ <div id="adScript" class="d-card"></div>
+
+ <h3>🎲 Rastgele Tatbikat &amp; Drama Görevi Çek!</h3>
+ <div class="dil-stage" style="text-align:center">
+   <div class="dil-box" id="adSpinBox" style="text-align:left"></div>
+   <button type="button" class="go" id="adSpinBtn">🎲 Yeni Tatbikat Görevi Çek!</button>
+ </div>`,
+ init(){
+   const SCRIPTS=[
+     {t:'📞 Skeç 1: Alo 112! (Doğru Acil Çağrı)',roles:'Arayan Öğrenci (Ege) & 112 Operatörü',
+      lines:[
+        ['112 Operatörü','112 Acil Çağrı Merkezi, buyurun nasıl yardımcı olabilirim?'],
+        ['Ege','(Sakin kalmaya çalışarak) Merhaba! Piknik alanının arkasındaki ağaçlardan yoğun duman çıkıyor, yangın başladı!'],
+        ['112 Operatörü','Sakin olun, hemen ekip yönlendiriyorum. Tam adresinizi söyler misiniz?'],
+        ['Ege','Çamlık Mahallesi, Yeşil Vadi Piknik Alanı girişinin 200 metre yukarısı.'],
+        ['112 Operatörü','Yaralı veya tehlikede olan kimse var mı? Adınız nedir?'],
+        ['Ege','Hayır, herkes uzaklaştı. Adım Ege.'],
+        ['112 Operatörü','Teşekkürler Ege, itfaiye yola çıktı. Güvenli bir yerde bekle, şimdi kapatabilirsin!']
+      ]},
+     {t:'🎒 Skeç 2: Afet Çantası Komedisi',roles:'Baba, Hazırlıklı Abla (Defne), Kardeş (Kaan)',
+      lines:[
+        ['Baba','Çocuklar, aile afet çantamızı kontrol ediyoruz! Herkes koyduğu eşyayı söylesin.'],
+        ['Defne','Ben 3 günlük içme suyu, düdük, el feneri, yedek pil ve ilk yardım çantası koydum!'],
+        ['Kaan','(Kocaman bir poşetle gelir) Ben de oyun konsolumu, 2 kilo dondurma ve kaykayımı koydum!'],
+        ['Defne','(Gülerek) Kaan! Elektrik kesilince oyun konsolu çalışmaz, dondurma da eriyip çantayı mahveder!'],
+        ['Kaan','(Şaşırır) Aa doğru ya! Peki onun yerine pilli radyo, kuru gıda ve kimlik fotokopisi koyayım!'],
+        ['Baba','İşte şimdi tam bir Afet Kahramanları takımı olduk!']
+      ]}
+   ];
+   const draw=i=>{
+     const s=SCRIPTS[i];
+     document.querySelectorAll('#adTabs .chip').forEach((c,k)=>c.setAttribute('aria-pressed',k===i));
+     document.getElementById('adScript').innerHTML=`<h4 style="margin:0 0 4px;font:800 20px 'Baloo 2',sans-serif">${esc(s.t)}</h4>
+       <p class="mean" style="margin:0 0 10px"><b>🎭 Roller:</b> ${esc(s.roles)}</p>
+       <div style="display:grid;gap:7px">${s.lines.map(([w,tx])=>`<div style="background:var(--card);border-radius:12px;padding:9px 13px;border:1.5px solid var(--line)"><b style="color:var(--acc)">${esc(w)}:</b> ${esc(tx)}</div>`).join('')}</div>`;
+   };
+   document.getElementById('adTabs').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)draw(+c.dataset.ad)});
+   draw(0);
+
+   const TASKS=[
+     ['🏫 Sınıfta Deprem Anı','Öğretmen "Sarsıntı başladı!" dediğinde tüm sınıf 5 saniyede sessizce ÇÖK-KAPAN-TUTUN pozisyonunda donuk imge (heykel) olsun!'],
+     ['🌊 Sahilde Tsunami İşareti','Bir öğrenci sahilde denizin aniden çekildiğini fark ediyor. Yanındakileri fotoğraf çekmekten vazgeçirip yüksek tepeye nasıl yönlendirir? Canlandır!'],
+     ['📞 112 Muhabiri','Bir öğrenci 112 operatörü, diğeri sel suyunda mahsur kalmış bir komşuyu gören çocuk olsun. 4 altın bilgiyi eksiksiz vererek konuşmayı canlandırın!'],
+     ['♿ Savunmasız Komşuya Yardım','Deprem sonrası apartmandan çıkarken bastonla yürüyen komşu teyzeye sakin ve güvenli şekilde nasıl yardım edersiniz? 3 kişi canlandırın!']
+   ];
+   const spin=()=>{
+     const [t,d]=TASKS[Math.floor(Math.random()*TASKS.length)];
+     document.getElementById('adSpinBox').innerHTML=`<div style="font:800 19px 'Baloo 2',sans-serif;color:var(--acc);margin-bottom:6px">${esc(t)}</div><div style="font-weight:700">${esc(d)}</div>`;
+   };
+   document.getElementById('adSpinBtn').addEventListener('click',spin);
+   spin();
+ }},
+
+{id:'plan',name:'8. 🏠 Aile Afet Planım',title:'Aile Afet & Toplanma Planımı Oluşturuyorum',kick:'Ailenle birlikte doldur ve buzdolabına as!',
  html:()=>`<p>Her ailenin afet öncesi bir buluşma planı olmalıdır. Kutuları doldur, plan kartını kopyala veya yazdır!</p>
  <div class="form">
    <label>Ailemizin Adı<input type="text" id="a_fam" value="Öztürk Ailesi"></label>
@@ -403,7 +462,7 @@ const SEC=[
    build();
  }},
 
-{id:'test',name:'8. 🏆 Afet Testi',title:'5. Sınıf Afet Bilinci Değerlendirme Testi',kick:'10 soruluk sınav',
+{id:'test',name:'9. 🏆 Afet Testi',title:'5. Sınıf Afet Bilinci Değerlendirme Testi',kick:'10 soruluk sınav',
  html:()=>`<div id="final"></div>`,
  init(){mountQuiz('final',TEST_Q,'Tebrikler, Sertifikalı Afet Kahramanısın! 🚨🏆')}}
 ];
