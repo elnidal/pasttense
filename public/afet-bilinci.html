@@ -136,7 +136,22 @@ const DISASTERS=[
    why:'Çok şiddetli rüzgârların çatıları uçurması, ağaçları devirmesi ve ulaşımı aksatmasıdır.',
    pre:'Balkondaki saksı ve eşyaları içeri al, meteoroloji sarı/turuncu/kırmızı uyarılarını takip et.',
    dur:'Pencerelerden uzak dur, dışarıdaysan ağaç ve tabela altlarında bekleme.',
-   post:'Kopmuş elektrik tellerine kesinlikle dokunma ve 112\'ye haber ver.'}
+   post:'Kopmuş elektrik tellerine kesinlikle dokunma ve 112\'ye haber ver.'},
+  {id:'erozyon',emoji:'🏜️',name:'Erozyon',where:'Bitki örtüsünün zayıf olduğu eğimli alanlar (İç Anadolu, Güneydoğu).',
+   why:'Verimli toprağın rüzgâr, yağmur ve ağaç kesimi yüzünden YAVAŞ YAVAŞ aşınıp taşınmasıdır. (Heyelan aniden olur, erozyon yıllarca sürer!)',
+   pre:'Ağaçlandırma yap, yamaçları terasla, meralarda aşırı otlatmayı önle.',
+   dur:'Uzun süreli bir süreçtir; bitki örtüsünü korumak en güçlü kalkandır.',
+   post:'TEMA ve okul fidan dikme etkinliklerine katılarak toprağımızı koru!'},
+  {id:'kuraklik',emoji:'☀️',name:'Kuraklık',where:'Yağışın azaldığı İç Anadolu, Güneydoğu ve yazın sıcak bölgeler.',
+   why:'Yağışların uzun süre azalmasıyla su kaynaklarının tükenmesi ve tarımın zarar görmesidir.',
+   pre:'Evde muslukları boşa akıtma, tarımda damlama sulama kullan, yağmur suyunu biriktir.',
+   dur:'Su tasarrufu kurallarına sıkı sıkıya uy, suyu kirletme.',
+   post:'Su bilincini ailede ve okulda yaygınlaştır.'},
+  {id:'tsunami',emoji:'🌊',name:'Tsunami',where:'Deniz tabanında büyük deprem olabilen kıyı şeritleri (Ege, Akdeniz, Marmara).',
+   why:'Deniz altındaki büyük deprem veya heyelan sonucu oluşan dev dalgalardır.',
+   pre:'Kıyıdaysan yüksek tahliye yollarını önceden bil.',
+   dur:'Deniz aniden normalden fazla geri çekilirse fotoğraf çekme — HEMEN yüksek bir tepeye koş!',
+   post:'İlk dalga en büyüğü olmayabilir; yetkililer "güvenli" diyene kadar sahile inme.'}
 ];
 
 /* ---------- 2. AFET ÇANTASI OYUNU (16 EŞYA: 10 DOĞRU, 6 TUZAK) ---------- */
@@ -331,7 +346,45 @@ const SEC=[
    <div class="rule y"><b>4. İyileştirme</b>Afet sonrası yaraların sarılması ve hayatın normale dönmesi.</div>
  </div>`},
 
-{id:'plan',name:'5. 🏠 Aile Afet Planım',title:'Aile Afet & Toplanma Planımı Oluşturuyorum',kick:'Ailenle birlikte doldur ve buzdolabına as!',
+{id:'turkiye',name:'5. 🗺️ Türkiye & İlginç Bilgiler',title:'Fay Hatları, Meteoroloji Kodları & İlginç Gerçekler',kick:'MEB Afet Bilinci derinleştirme & "Biliyor muydun?"',
+ html:()=>`<h3>🇹🇷 Türkiye'nin 3 Büyük Fay Hattı</h3>
+ <div class="rules">
+   <div class="rule"><b>KAF (Kuzey Anadolu Fay Hattı)</b>Saros Körfezi'nden başlayıp Marmara ve Karadeniz güneyinden Doğu Anadolu'ya uzanır. Dünyanın en aktif fay hatlarındandır.</div>
+   <div class="rule b"><b>DAF (Doğu Anadolu Fay Hattı)</b>Hatay'dan başlayıp Kahramanmaraş, Malatya, Elazığ üzerinden Bingöl'e (Karlıova) uzanır.</div>
+   <div class="rule y"><b>BAF (Batı Anadolu Fay Hattı)</b>Ege Bölgesi'ndeki çok sayıda kırık hattan oluşur; sık ama genelde orta büyüklükte depremler üretir.</div>
+ </div>
+ <h3>🚦 Meteoroloji Renk Kodları (MeteoUYARI)</h3>
+ <div class="rules">
+   <div class="rule g"><b>🟢 Yeşil Uyarı</b>Tehlike yok, hava durumu normal.</div>
+   <div class="rule y"><b>🟡 Sarı Uyarı</b>Potansiyel tehlike! Hava koşullarına karşı dikkatli ol.</div>
+   <div class="rule" style="background:#ffedd5;border-color:#fdba74"><b style="color:#c2410c">🟠 Turuncu Uyarı</b>Tehlikeli hava! Hasar olasılığı yüksek, tedbirli ol.</div>
+   <div class="rule"><b>🔴 Kırmızı Uyarı</b>Çok tehlikeli! Olağanüstü önlem al, resmi duyuruları takip et.</div>
+ </div>
+ <h3>🏦 DASK &amp; ♿ Savunmasız Gruplar</h3>
+ <div class="rules">
+   <div class="rule b"><b>🏦 DASK (Zorunlu Deprem Sigortası)</b>Deprem ve deprem kaynaklı tsunaminin binalarda oluşturduğu maddi zararı güvence altına alır.</div>
+   <div class="rule g"><b>♿ Savunmasız Gruplara Destek</b>Afet anında yaşlılar, bebekler, engelli bireyler ve evcil hayvanlar için önceden özel tahliye planı yapılmalıdır.</div>
+ </div>
+ <h3>🤯 Biliyor muydun? (Sınıfta Çok İlgi Çeken 6 Gerçek!)</h3>
+ <div class="rules">
+   <div class="rule b"><b>📏 Büyüklük ≠ Şiddet!</b>Büyüklük (örn. 6.5) sismografla ölçülür; şiddet ise hissedilen etkidir. Sağlam binada şiddet çok daha az hissedilir!</div>
+   <div class="rule g"><b>📣 Düdük = 10x Daha Güçlü</b>Düdük çalmak bağırmaktan çok daha az oksijen harcar ve sesi 1 km öteden duyulabilir.</div>
+   <div class="rule"><b>🌊 Deniz Çekilirse Koş!</b>Tsunami öncesi deniz aniden geri çekilir. Fotoğraf çekmek yerine hemen yüksek bir yere çıkılmalıdır!</div>
+   <div class="rule y"><b>🔥 Yangınların %90'ı İnsan Kaynaklı!</b>Ormana atılan tek bir kırık cam şişe büyüteç gibi güneş ışığını toplayıp yangın çıkarabilir.</div>
+   <div class="rule b"><b>💧 15 cm Sel Suyu Tehlikeli!</b>Hızlı akan 15–20 cm su bir çocuğu, 60 cm sel suyu ise bir otomobili sürükleyebilir.</div>
+   <div class="rule g"><b>🏜️ Erozyon ≠ Heyelan!</b>Heyelan toprağın ANİDEN kaymasıdır; erozyon ise verimli toprağın yıllar içinde YAVAŞÇA aşınmasıdır.</div>
+ </div>`},
+
+{id:'kaynaklar',name:'6. 🎬 Video & Canlı Araçlar',title:'Resmî Eğitim Videoları & Canlı Afet Araçları',kick:'Akıllı tahtada tek tıkla açıp izletebileceğiniz güvenli kaynaklar',
+ html:()=>`<p>Ders saatinde akıllı tahtada öğrencilere doğrudan izletebileceğiniz veya canlı inceleyebileceğiniz <b>resmî AFAD, MGM ve e-Devlet</b> kaynakları:</p>
+ <div class="rules">
+   <div class="rule"><b>🎬 AFAD Resmî YouTube Kanalı</b>"Çök-Kapan-Tutun", "Afet Farkındalık Eğitimi" ve çocuklar için animasyon kamu spotları.<br><a class="go" style="margin-top:10px;font-size:15px;min-height:40px" href="https://www.youtube.com/@AFADBaskanlk/search?query=%C3%A7%C3%B6k%20kapan%20tutun" target="_blank" rel="noopener">▶ Videoları Aç →</a></div>
+   <div class="rule b"><b>🌍 AFAD Son Depremler (Canlı Harita)</b>Sınıfta akıllı tahtada Türkiye'deki son depremleri anlık haritada inceleyin — öğrenciler çok ilgilenir!<br><a class="go" style="margin-top:10px;font-size:15px;min-height:40px" href="https://deprem.afad.gov.tr/last-earthquakes.html" target="_blank" rel="noopener">📡 Canlı Haritayı Aç →</a></div>
+   <div class="rule y"><b>🌦️ MGM MeteoUYARI (Canlı)</b>Bugün Türkiye'nin hangi illerinde Sarı / Turuncu / Kırmızı uyarı var birlikte kontrol edin!<br><a class="go" style="margin-top:10px;font-size:15px;min-height:40px" href="https://www.mgm.gov.tr/tahmin/uyari-goster.aspx" target="_blank" rel="noopener">🚦 Uyarı Haritası →</a></div>
+   <div class="rule g"><b>📍 Toplanma Alanı Sorgulama (Ödev)</b>Öğrencilere ev ödevi: Ailenle birlikte e-Devlet'ten evine en yakın toplanma alanını öğren!<br><a class="go" style="margin-top:10px;font-size:15px;min-height:40px" href="https://www.turkiye.gov.tr/afet-ve-acil-durum-yonetimi-acil-toplanma-alani-sorgulama" target="_blank" rel="noopener">📍 Sorgulama Sayfası →</a></div>
+ </div>`},
+
+{id:'plan',name:'7. 🏠 Aile Afet Planım',title:'Aile Afet & Toplanma Planımı Oluşturuyorum',kick:'Ailenle birlikte doldur ve buzdolabına as!',
  html:()=>`<p>Her ailenin afet öncesi bir buluşma planı olmalıdır. Kutuları doldur, plan kartını kopyala veya yazdır!</p>
  <div class="form">
    <label>Ailemizin Adı<input type="text" id="a_fam" value="Öztürk Ailesi"></label>
@@ -350,7 +403,7 @@ const SEC=[
    build();
  }},
 
-{id:'test',name:'6. 🏆 Afet Testi',title:'5. Sınıf Afet Bilinci Değerlendirme Testi',kick:'10 soruluk sınav',
+{id:'test',name:'8. 🏆 Afet Testi',title:'5. Sınıf Afet Bilinci Değerlendirme Testi',kick:'10 soruluk sınav',
  html:()=>`<div id="final"></div>`,
  init(){mountQuiz('final',TEST_Q,'Tebrikler, Sertifikalı Afet Kahramanısın! 🚨🏆')}}
 ];
