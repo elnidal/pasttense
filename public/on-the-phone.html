@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murat Hoca'nın Çağrı Merkezi | 8. Sınıf Unit 4: On The Phone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#4338ca,#131136);--field:light-dark(#3730a3,#1e1b4b);
+--card:light-dark(#ffffff,#1b1942);--ink:light-dark(#17153b,#f1f0ff);--soft:light-dark(#52507a,#b2afd9);
+--line:light-dark(#dcd9f7,#34306e);--sun:#ffd400;--sunInk:#1b1b1b;
+--acc:light-dark(#4f46e5,#818cf8);--accBg:light-dark(#eef2ff,#23205a);
+--ok:light-dark(#0f766e,#5eead4);--okBg:light-dark(#ccfbf1,#113838);
+--bad:light-dark(#be123c,#fda4af);--badBg:light-dark(#ffe4e6,#4a1525);
+--warm:light-dark(#c2410c,#fdba74);--warmBg:light-dark(#ffedd5,#472414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(18px,4vw,38px) max(4vw,14px) 52px}
+header{color:#fff;margin-bottom:16px}
+.brand{display:inline-block;margin:0 0 10px;background:var(--sun);color:var(--sunInk);font:800 18px/1 'Baloo 2',sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 4px 0 #0002}
+h1{font:800 clamp(30px,5.2vw,48px)/1.05 'Baloo 2',sans-serif;margin:0;text-wrap:balance}
+h1 span{color:var(--sun)}
+.sub{margin:6px 0 0;color:#e0e7ff;font-weight:700;max-width:70ch}
+.sub a{color:var(--sun);font-weight:800}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:8px;scroll-snap-type:x mandatory}
+.steps a{flex:none;scroll-snap-align:start;text-decoration:none;color:#fff;background:var(--field);border:3px solid transparent;border-radius:999px;padding:8px 15px;font-weight:800;font-size:15px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.steps a[aria-current=true]{background:var(--sun);color:var(--sunInk);border-color:#fff}
+.lvl{background:var(--card);border-radius:26px;padding:clamp(18px,4vw,34px);box-shadow:0 18px 0 -6px #00000026}
+h2{font:800 clamp(25px,4vw,35px)/1.1 'Baloo 2',sans-serif;margin:0 0 6px;text-wrap:balance}
+h3{font:800 22px/1.2 'Baloo 2',sans-serif;margin:24px 0 8px}
+.kick{color:var(--soft);font-weight:800;margin:0;font-size:15px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin:12px 0}
+.rule{background:var(--accBg);border-radius:16px;padding:13px 16px}
+.rule b{display:block;color:var(--acc);font:800 19px/1.25 'Baloo 2',sans-serif}
+.rule.g{background:var(--okBg)}.rule.g b{color:var(--ok)}
+.rule.o{background:var(--warmBg)}.rule.o b{color:var(--warm)}
+.rule.r{background:var(--badBg)}.rule.r b{color:var(--bad)}
+.rule.y{background:#fff4b8;color:#2a2400}.rule.y b{color:#6b5200}
+.formula{font:800 clamp(18px,3vw,25px)/1.25 'Baloo 2',sans-serif;background:var(--sun);color:var(--sunInk);border-radius:16px;padding:12px 18px;text-align:center;margin:12px 0}
+mark{background:var(--sun);color:var(--sunInk);border-radius:6px;padding:0 5px}
+s{color:var(--bad)}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+input[type=text],select{font:700 17px Nunito,sans-serif;padding:9px 14px;border-radius:12px;border:3px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;width:100%}
+label{font-weight:800;font-size:15px;color:var(--soft);display:grid;gap:4px}
+.go{font:800 18px 'Baloo 2',sans-serif;background:var(--sun);color:var(--sunInk);border:0;border-radius:14px;padding:10px 22px;cursor:pointer;min-height:48px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.go.ghost{background:transparent;color:var(--ink);border:3px solid var(--line)}
+.go.ok{background:#0f766e;color:#fff}
+.go.bad{background:#be123c;color:#fff}
+.go:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font:800 15px Nunito,sans-serif;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.mean{font-size:15px;color:var(--soft)}
+
+/* Smartphone Simulator */
+.phone-wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start;margin-top:12px}
+@media(max-width:780px){.phone-wrap{grid-template-columns:1fr}}
+.phone{background:#121324;color:#f8fafc;border:6px solid #2e2c59;border-radius:34px;padding:14px;box-shadow:0 16px 32px -12px #0006}
+.p-notch{width:92px;height:14px;background:#2e2c59;border-radius:999px;margin:0 auto 10px}
+.p-bar{display:flex;align-items:center;justify-content:space-between;background:#1e1c42;border-radius:14px;padding:8px 12px;margin-bottom:10px}
+.p-caller{display:flex;align-items:center;gap:10px}
+.p-ava{width:40px;height:40px;border-radius:50%;background:#4f46e5;display:grid;place-items:center;font-size:21px}
+.p-bar b{display:block;font:800 16px/1.1 'Baloo 2',sans-serif;color:#fff}
+.p-bar small{color:#a5b4fc;font-size:12px;font-weight:700}
+.p-live{background:#10b981;color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px}
+.p-chat{display:flex;flex-direction:column;gap:8px;min-height:220px;max-height:330px;overflow-y:auto;padding:4px 2px}
+.bub{max-width:88%;padding:9px 12px;border-radius:16px;font-size:14.5px;line-height:1.4;font-weight:700}
+.bub.in{align-self:flex-start;background:#272554;color:#f1f5f9;border-bottom-left-radius:4px}
+.bub.out{align-self:flex-end;background:#4f46e5;color:#fff;border-bottom-right-radius:4px}
+.bub small{display:block;font-size:11px;opacity:.75;margin-bottom:2px}
+.p-panel{background:var(--accBg);border-radius:20px;padding:18px;border:2px solid var(--line)}
+.p-panel h3{margin:0 0 8px}
+.choice-col{display:grid;gap:8px;margin-top:10px}
+.choice-btn{font:800 16px/1.3 Nunito,sans-serif;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;text-align:left}
+.choice-btn:hover:not(:disabled){border-color:var(--acc)}
+.choice-btn.right{background:var(--okBg);border-color:var(--ok);color:var(--ok)}
+.choice-btn.wrong{background:var(--badBg);border-color:var(--bad);color:var(--bad)}
+
+/* Vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;margin:12px 0}
+.vc{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;min-height:84px;padding:10px;cursor:pointer;font:800 18px/1.15 'Baloo 2',sans-serif;display:grid;place-items:center;text-align:center}
+.vc small{display:block;font:700 13px Nunito,sans-serif;color:var(--soft)}
+.vc[aria-pressed=true]{background:var(--okBg);border-color:var(--ok);color:var(--ok)}
+.slide{background:var(--accBg);border-radius:24px;padding:clamp(18px,4vw,32px);text-align:center;margin-top:10px}
+.sTop{display:flex;justify-content:space-between;gap:10px;font-weight:800;color:var(--soft);font-size:15px}
+.sEn{font:800 clamp(32px,7.5vw,62px)/1.05 'Baloo 2',sans-serif;color:var(--acc);margin:22px 0 10px;overflow-wrap:anywhere}
+.sTr{font:800 clamp(22px,4.5vw,34px)/1.15 'Baloo 2',sans-serif;min-height:50px;margin-bottom:20px}
+.sTr:not(:has(button)){display:inline-block;background:var(--sun);color:var(--sunInk);border-radius:14px;padding:4px 18px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+.tog{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:16px;color:var(--ink)}
+.tog input{width:22px;height:22px}
+
+/* Pros & Cons Game */
+.game-stage{background:var(--accBg);border-radius:22px;padding:clamp(18px,4vw,30px);text-align:center;margin-top:12px}
+.game-hud{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-weight:800;color:var(--soft);margin-bottom:14px}
+.game-card{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:22px 18px;margin:10px auto;max-width:640px}
+.game-card .big-prompt{font:800 clamp(21px,3.8vw,30px)/1.2 'Baloo 2',sans-serif;margin:6px 0}
+.game-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px}
+
+/* Memo Sticky Note */
+.memo-note{background:#fef9c3;color:#1e293b;border:3px dashed #eab308;border-radius:20px;padding:18px 22px;margin-top:14px;font-size:17px;line-height:1.7}
+.memo-note h4{margin:0 0 8px;font:800 21px 'Baloo 2',sans-serif;color:#854d0e}
+.memo-note b{color:#713f12}
+
+/* Quiz */
+.q{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.q p{margin:0 0 8px;font:800 18.5px/1.3 'Baloo 2',sans-serif;white-space:pre-line}
+.opt{font:800 16px/1.25 'Baloo 2',sans-serif;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:8px 16px;cursor:pointer;min-height:44px;margin:0 8px 8px 0;text-align:left}
+.opt.right{background:var(--okBg);color:var(--ok);border-color:var(--ok)}.opt.wrong{background:var(--badBg);color:var(--bad);border-color:var(--bad)}
+.fb{font-weight:700;color:var(--soft);margin-top:4px}
+.score{font:800 28px 'Baloo 2',sans-serif;text-align:center;margin-top:12px}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="brand">Murat Hoca · 8. Sınıf LGS 📱</p>
+  <h1>Unit 4: <span>On The Phone</span></h1>
+  <p class="sub">Telefonu aç, çağrıları yönet, LGS kalıplarını eğlenerek öğren! · <a href="index.html">← Tüm Üniteler</a></p>
+</header>
+<nav class="steps" id="steps" aria-label="Bölümler"></nav>
+<main class="lvl" id="lvl" aria-live="polite"></main>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- 1. CANLI TELEFON SİMÜLATÖRÜ SENARYOLARI ---------- */
+const CALLS=[
+  {id:'friend',title:'📞 Arkadaşını Arama',caller:'Selin (Arkadaşın)',ava:'👩🏻',desc:'Ali\'yi aradın ama o şu an müsait değil. Mesaj bırak!',
+   steps:[
+     {in:'Hello! Selin speaking. Who\'s calling, please?',
+      q:'Telefonda kendini nasıl tanıtırsın? (LGS tuzağına dikkat!)',
+      opts:['Hello, this is Efe. Could I speak to Ali, please?','I am Efe. Give me Ali.','You are Efe. I call Ali.'],
+      tip:'Telefonda "I am ..." yerine "This is ... speaking" ve "Could I speak to ...?" kullanılır!'},
+     {in:'Hold on a moment, Efe. Let me check... Oh, I\'m afraid he is not available right now. He went out.',
+      q:'Ali şu an yok. Selin\'den mesaj bırakmasını nasıl istersin?',
+      opts:['Could you tell him to call me back, please?','Don\'t hang up, I am busy.','Sorry, wrong number!'],
+      tip:'"Could you tell him to call me back?" = Ona beni geri aramasını söyler misin?'},
+     {in:'Sure! I\'ll take a memo and tell him as soon as he gets home.',
+      q:'Teşekkür edip nazikçe nasıl kapatırsın?',
+      opts:['Thanks a lot! Have a nice day.','The line is engaged!','Dial the extension number!'],
+      tip:'Harika bir telefon görüşmesi tamamladın! 🎉'}
+   ]},
+  {id:'flight',title:'✈️ Çağrı Merkezi (Bilet)',caller:'SkyAir Call Center',ava:'🎧',desc:'Çağrı merkezini arayıp uçak bileti rezervasyonu yap!',
+   steps:[
+     {in:'Good morning, SkyAir Call Center. How can I help you?',
+      q:'Uçak bileti ayırtmak istediğini nasıl söylersin?',
+      opts:['I\'d like to book a flight ticket to Izmir, please.','I\'ll put you through to Izmir.','Sorry, it\'s a bad line.'],
+      tip:'"book / make a reservation" = rezervasyon yapmak.'},
+     {in:'Certainly! Would you like a single or a return ticket?',
+      q:'Gidiş-dönüş bilet istediğini söyle:',
+      opts:['A return ticket, please.','A missed call, please.','A landline phone, please.'],
+      tip:'single ticket = tek yön, return ticket = gidiş-dönüş.'},
+     {in:'Great! Hold on a second, I\'ll put you through to the payment desk.',
+      q:'Görevli "I\'ll put you through" (Sizi bağlıyorum) dedi. Ne dersin?',
+      opts:['Okay, I\'ll hold on. Thank you!','No, he isn\'t available.','You have the wrong number.'],
+      tip:'"put through" = aktarmak/bağlamak, "hold on" = hatta beklemek!'}
+   ]},
+  {id:'badline',title:'📶 Kötü Hat & Tekrar',caller:'Mr. Kaya (Müdür)',ava:'👨🏻‍💼',desc:'Hat cızırtılı! Karşı tarafı duyamadığında ne dersin?',
+   steps:[
+     {in:'Hello... *cızırtı* ... meeting at... *cızırtı* ...',
+      q:'Ses kesiliyor, hattın kötü olduğunu söyleyip tekrar etmesini iste:',
+      opts:['Sorry, it\'s a bad line. Could you repeat that, please?','I\'ll get back to you yesterday.','Would you like to leave a message?'],
+      tip:'"It\'s a bad line" (Hat kötü) ve "Could you repeat that?" LGS\'de çok çıkar!'},
+     {in:'Can you hear me now? The meeting will start at 3 p.m.',
+      q:'Şimdi duyduğunu ve anlık karar olarak not alacağını söyle (will):',
+      opts:['Yes, loud and clear! I\'ll write it down now.','No, I won\'t hear you.','Yes, hang up the phone!'],
+      tip:'Anlık karar = "I\'ll (I will) write it down"!'}
+   ]},
+  {id:'wrong',title:'❌ Yanlış Numara',caller:'Bilinmeyen Numara',ava:'📱',desc:'Biri yanlış numarayı aradı. Nazikçe uyar!',
+   steps:[
+     {in:'Hello! Is that Pizza World? I\'d like to order two large pizzas.',
+      q:'Yanlış numarayı aradığını nasıl söylersin?',
+      opts:['I\'m sorry, I think you have the wrong number.','Hold on, I\'ll put you through to the kitchen.','He is not available right now.'],
+      tip:'"You have the wrong number" = Yanlış numarayı aradınız.'},
+     {in:'Oh, I\'m really sorry to bother you! Have a good evening.',
+      q:'Sorun olmadığını nasıl söylersin?',
+      opts:['No problem at all. Goodbye!','The line is busy!','Leave a voicemail!'],
+      tip:'Kibar ve kusursuz bir yanıt! 👏'}
+   ]}
+];
+
+/* ---------- 2. KELİMELER (72 LGS KELİMESİ, 5 GRUP) ---------- */
+const VOCAB=[
+  ['📞 Telefon Kalıpları & Fiiller',[['answer / pick up','telefonu açmak'],['hang up','telefonu kapatmak'],['hold on / hang on','hatta beklemek'],['put through','bağlamak, aktarmak'],['call back / get back','geri aramak'],['dial','numara çevirmek'],['leave a message','mesaj bırakmak'],['take a memo','not almak'],['available','müsait'],['engaged / busy','meşgul (hat/kişi)'],['caller','arayan kişi'],['receiver','aranan, açan kişi'],['extension','dahili numara'],['missed call','cevapsız arama'],['wrong number','yanlış numara'],['bad line','kötü hat, cızırtılı hat'],['repeat','tekrar etmek'],['bother','rahatsız etmek']]],
+  ['💬 İletişim Yolları',[['keep in touch','irtibatta kalmak'],['stay in contact','iletişimde kalmak'],['make a phone call','telefon görüşmesi yapmak'],['text a message','mesaj yazmak'],['send an e-mail','e-posta göndermek'],['talk face to face','yüz yüze konuşmak'],['video chat','görüntülü konuşma'],['social network','sosyal ağ'],['write a letter','mektup yazmak'],['send a postcard','kartpostal göndermek'],['use body language','beden dili kullanmak'],['communication','iletişim']]],
+  ['📱 Akıllı Telefon Kullanım Amaçları',[['smartphone','akıllı telefon'],['application (app)','uygulama'],['improve a language','yabancı dil geliştirmek'],['find your way','yolunu bulmak (navigasyon)'],['do online shopping','internetten alışveriş yapmak'],['order food','yemek sipariş etmek'],['check notifications','bildirimleri kontrol etmek'],['read news / e-books','haber / e-kitap okumak'],['educational games','eğitici oyunlar'],['translate sentences','cümle çevirmek'],['share photos / videos','fotoğraf / video paylaşmak'],['listen to music','müzik dinlemek'],['search for information','bilgi aramak'],['book a ticket','bilet ayırtmak']]],
+  ['🏢 Çağrı Merkezi & Günlük Hayat',[['call center','çağrı merkezi'],['customer service','müşteri hizmetleri'],['make a reservation','rezervasyon yapmak'],['single ticket','tek yön bilet'],['return ticket','gidiş-dönüş bilet'],['confirm','onaylamak'],['cancel','iptal etmek'],['delivery','teslimat'],['broken / out of order','bozuk, çalışmıyor'],['report a problem','sorun bildirmek'],['emergency','acil durum'],['voicemail','sesli mesaj'],['landline','sabit telefon (ev/iş)'],['memo / note','kısa not']]],
+  ['📜 İletişim Tarihi & LGS Ekstra',[['smoke signals','duman işaretleri'],['messenger birds','haberci kuşlar'],['telegraph','telgraf'],['printing press','matbaa'],['invention','icat'],['invent','icat etmek'],['pros (advantages)','artılar, avantajlar'],['cons (disadvantages)','eksiler, dezavantajlar'],['addiction','bağımlılık'],['security risks','güvenlik riskleri'],['disturb concentration','dikkati dağıtmak'],['useful / helpful','faydalı'],['harmful','zararlı'],['decision','karar']]]
+];
+const SEQ=VOCAB.flatMap(([g,l])=>l.map(v=>[v[0],v[1],g]));
+const ALLV=VOCAB.flatMap(g=>g[1]);
+
+/* ---------- 3. PROS & CONS OYUNU ---------- */
+const PROS=[
+  ['It is easy and fast to keep in touch with friends.','Arkadaşlarla hızlıca irtibatta kalmak kolaydır.',true],
+  ['Using smartphones too much can cause addiction.','Çok fazla telefon kullanmak bağımlılığa yol açabilir.',false],
+  ['You can find your way easily with navigation apps.','Navigasyon uygulamalarıyla yolunu kolayca bulabilirsin.',true],
+  ['There are security risks when sharing personal info.','Kişisel bilgi paylaşırken güvenlik riskleri vardır.',false],
+  ['You can practice and improve a foreign language.','Yabancı dilini pratik yapıp geliştirebilirsin.',true],
+  ['Notifications can disturb your concentration while studying.','Bildirimler ders çalışırken dikkatini dağıtabilir.',false],
+  ['You can call emergency services quickly in danger.','Tehlike anında acil servisleri hızla arayabilirsin.',true],
+  ['Spending hours on screens can harm your eyes.','Saatlerce ekrana bakmak gözlerine zarar verebilir.',false],
+  ['You can read e-books and search for homework info.','E-kitap okuyup ödev için bilgi arayabilirsin.',true],
+  ['People talk face to face less than in the past.','İnsanlar eskisine göre daha az yüz yüze konuşuyor.',false],
+  ['You can book flight tickets and order food online.','İnternetten uçak bileti ayırtıp yemek sipariş edebilirsin.',true],
+  ['They are expensive and batteries run out quickly.','Pahalıdırlar ve pilleri çabuk biter.',false]
+];
+
+/* ---------- 4. KONU & LGS SORULARI ---------- */
+const KONU_Q=[
+  ['Telefonda kendi adını söylerken hangisi DOĞRUDUR?',['Hello, this is Emre speaking.','Hello, I am Emre.','Hello, my name Emre.'],'LGS Altın Kural: Telefonda "I am" değil "This is ..." kullanılır!'],
+  ['"Hold on a moment, I\'ll ___ you through."',['put','hang','dial'],'put someone through = telefonu birine bağlamak / aktarmak.'],
+  ['"I\'m afraid she is not ___ right now. Can you call back later?"',['available','engaged','wrong'],'not available = müsait değil.'],
+  ['"The line is ___." cümlesi "Hat meşgul" demektir. Boşluğa ne gelir?',['engaged','available','return'],'engaged = busy = meşgul.'],
+  ['The phone is ringing! — Don\'t worry, I ___ answer it.',['will','am','did'],'Anlık kararlar için her zaman "will" kullanılır (I\'ll answer it).'],
+  ['Don\'t ___! I\'m calling my sister to the phone.',['hang up','pick up','call back'],'hang up = telefonu kapatmak (Don\'t hang up = Kapatma!).'],
+  ['"Could you ___ that, please? It\'s a bad line."',['repeat','invent','book'],'Kötü hatta (bad line) karşıdakinden tekrar etmesi (repeat) istenir.'],
+  ['Which one is a HISTORICAL way of communication?',['Smoke signals','Video chat','Social networks'],'Duman işaretleri (smoke signals) tarihi bir iletişim yoludur.'],
+  ['I promise I ___ forget to give him your message.',['won\'t','will','don\'t'],'Söz verme (olumsuz): will not = won\'t + V1.'],
+  ['"Would you like to leave a ___?"',['message','landline','caller'],'leave a message = mesaj bırakmak.']
+];
+
+const LGS_Q=[
+  ['Secretary: Good morning, ABC Company. How can I help you?\nMert: Hello, this is Mert. Could I speak to Mr. Yılmaz?\nSecretary: Hold on a moment. ___\nMert: Thank you.',
+   ['I\'ll put you through to him.','Sorry, you have the wrong number.','I use my phone for online shopping.'],'Sekreter "Bir dakika bekleyin" dedikten sonra "Sizi bağlıyorum" der.'],
+  ['Ece: Hi, is Deniz there?\nMom: Hi Ece. I\'m afraid he went to the gym. ___\nEce: Yes, please. Tell him to call me back.',
+   ['Would you like to leave a message?','Who\'s calling, please?','Can you repeat that?'],'Ece "Yes, please. Tell him..." dediğine göre annesi mesaj bırakmak isteyip istemediğini sormuştur.'],
+  ['"I prefer talking face to face because I think it is more sincere than texting messages."\nKonuşan kişi hangi iletişim yolunu tercih ediyor?',
+   ['Yüz yüze konuşmayı','Mesaj yazmayı','E-posta göndermeyi'],'prefer talking face to face = yüz yüze konuşmayı tercih ederim.'],
+  ['Kerem: Why do you use your smartphone most?\nSelin: I use apps to learn new English words and translate sentences.\nSelin telefonunu hangi amaçla kullanıyor?',
+   ['To improve a foreign language','To order food','To find her way in traffic'],'Yeni İngilizce kelimeler öğrenmek = yabancı dil geliştirmek (improve a foreign language).'],
+  ['Agent: SkyAir. How can I help you?\nAli: I\'d like to book a flight to Ankara.\nAgent: ___\nAli: A return ticket, please.',
+   ['Single or return?','What is your extension number?','Is it a bad line?'],'Cevap "A return ticket" (gidiş-dönüş) olduğuna göre soru "Single or return?" olmalıdır.'],
+  ['Can: Hello? Can you hear me?\nBora: No, Can. Your voice is breaking up. It\'s a bad line. ___\nCan: Okay, I\'ll text you instead!',
+   ['I can\'t hear you well.','I\'ll put you through.','He isn\'t available now.'],'Ses kesiliyor (bad line) → Seni iyi duyamıyorum.'],
+  ['"In the past, people used messenger birds and smoke signals to communicate."\nBu cümle hangi konuyla ilgilidir?',
+   ['History of communication','Smartphone addiction','Call center reservations'],'Geçmişteki iletişim yöntemleri = History of communication.'],
+  ['Aşağıdaki eşleştirmelerden hangisi YANLIŞTIR?',
+   ['hang up = telefonu açmak','call back = geri aramak','keep in touch = irtibatta kalmak'],'hang up = telefonu KAPATMAK demektir (açmak = pick up / answer).']
+];
+
+/* ---------- QUIZ MOTORU ---------- */
+function mountQuiz(id,gen,msg){
+  const el=document.getElementById(id);if(!el)return;let items,ok,done;
+  const render=()=>{items=typeof gen==='function'?gen():gen;ok=0;done=0;
+    el.innerHTML=items.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${esc(q[0])}</p><div>${shuf(q[1]).map(o=>`<button type="button" class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('')+`<div class="score"></div><div class="nav" style="justify-content:center"><button type="button" class="go ghost" data-again>${typeof gen==='function'?'Yeni sorular':'Baştan çöz'}</button></div>`};
+  el.addEventListener('click',e=>{if(e.target.closest('[data-again]')){render();el.scrollIntoView({block:'start'});return}
+    const b=e.target.closest('.opt');if(!b)return;b.blur();const box=b.closest('.q');if(box.dataset.done)return;box.dataset.done=1;done++;
+    const q=items[+box.dataset.i],right=b.dataset.o===q[1][0];if(right)ok++;
+    box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===q[1][0])x.classList.add('right')});if(!right)b.classList.add('wrong');
+    box.querySelector('.fb').textContent=(right?'✅ Doğru! ':'❌ Doğrusu: '+q[1][0]+'. ')+q[2];
+    if(done===items.length){const r=ok/items.length;el.querySelector('.score').textContent=`${ok} / ${items.length} · ${r===1?(msg||'LGS Şampiyonu! 🏆'):r>=.75?'Çok iyi! 🌟':r>=.5?'İyi gidiyorsun! 💪':'Bir tur daha!'}`}});
+  render();
+}
+const vocabQ=n=>shuf(ALLV).slice(0,n).map(([en,tr])=>[`"${en}" ne demek?`,[tr,...shuf(ALLV.filter(v=>v[1]!==tr)).slice(0,2).map(v=>v[1])],`${en} = ${tr}`]);
+
+/* ---------- BÖLÜMLER ---------- */
+const SEC=[
+/* 1. TELEFON SİMÜLATÖRÜ */
+{id:'telefon',name:'1. 📞 Canlı Çağrı',title:'Murat Hoca\'nın Çağrı Merkezi',kick:'Gerçekçi telefon simülatörü — Doğru cevabı seç, görüşmeyi yönet!',
+ html:()=>`<p>Bir telefon senaryosu seç! Ekrandaki gelen konuşmayı oku ve karşı tarafa en doğru İngilizce cevabı ver.</p>
+ <div class="chips" id="cTabs">${CALLS.map((c,i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-c="${c.id}">${esc(c.title)}</button>`).join('')}</div>
+ <div id="cStage"></div>`,
+ init(){
+   let curId=CALLS[0].id, step=0, log=[], locked=false;
+   const load=id=>{curId=id;step=0;locked=false;const c=CALLS.find(x=>x.id===id);log=[{who:'in',name:c.caller,txt:c.steps[0].in}];document.querySelectorAll('#cTabs .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===id));draw()};
+   const draw=()=>{
+     const c=CALLS.find(x=>x.id===curId), done=step>=c.steps.length, s=done?null:c.steps[step];
+     document.getElementById('cStage').innerHTML=`<div class="phone-wrap">
+       <div class="phone">
+         <div class="p-notch"></div>
+         <div class="p-bar"><div class="p-caller"><div class="p-ava">${c.ava}</div><div><b>${esc(c.caller)}</b><small>${done?'Görüşme tamamlandı':'Arama devam ediyor...'}</small></div></div><span class="p-live">${done?'BİTTİ':'CANLI'}</span></div>
+         <div class="p-chat" id="pChat">${log.map(m=>`<div class="bub ${m.who}"><small>${esc(m.name)}</small>${esc(m.txt)}</div>`).join('')}</div>
+       </div>
+       <div class="p-panel">
+         <p class="kick">${esc(c.desc)}</p>
+         ${done?`<h3>🎉 Görüşme Başarıyla Tamamlandı!</h3><p>Tüm telefon kalıplarını doğru kullandın. Şimdi yukarıdan başka bir senaryo seçebilir ya da tekrar deneyebilirsin.</p><button type="button" class="go" id="cRedo">Bu çağrıyı tekrarla ↻</button>`
+         :`<h3>Adım ${step+1} / ${c.steps.length}: ${esc(s.q)}</h3>
+           <div class="choice-col">${shuf(s.opts).map(o=>`<button type="button" class="choice-btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+           <div class="fb" id="cFb" style="margin-top:10px;min-height:24px"></div>`}
+       </div>
+     </div>`;
+     const ch=document.getElementById('pChat');if(ch)ch.scrollTop=ch.scrollHeight;
+   };
+   document.getElementById('cTabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)load(b.dataset.c)});
+   document.getElementById('cStage').addEventListener('click',e=>{
+     if(e.target.closest('#cRedo')){load(curId);return}
+     const b=e.target.closest('.choice-btn');if(!b||locked)return;
+     const c=CALLS.find(x=>x.id===curId), s=c.steps[step], right=b.dataset.o===s.opts[0];
+     if(right){
+       locked=true;b.classList.add('right');
+       document.getElementById('cFb').textContent='✅ Süper! '+s.tip;
+       log.push({who:'out',name:'Sen',txt:b.dataset.o});
+       setTimeout(()=>{step++;if(step<c.steps.length)log.push({who:'in',name:c.caller,txt:c.steps[step].in});locked=false;draw()},1050);
+     }else{
+       b.classList.add('wrong');b.disabled=true;
+       document.getElementById('cFb').textContent='❌ Bu seçenek bu duruma uymuyor, tekrar dene!';
+     }
+   });
+   load(CALLS[0].id);
+ }},
+
+/* 2. KONU ANLATIMI & LGS KALIPLARI */
+{id:'konu',name:'2. 📖 Konu & Kalıplar',title:'On The Phone: LGS Konu Özeti',kick:'Telefon kalıpları, tuzaklar ve Will Future Tense',
+ html:()=>`<h3>1) Telefon Görüşmesi Altın Kalıpları</h3>
+ <div class="rules">
+   <div class="rule"><b>📞 Başlangıç &amp; İsteme</b>Hello, <mark>this is</mark> Ali speaking.<br>Could I speak to Ece, please?<br>Who's calling, please?</div>
+   <div class="rule g"><b>⏳ Bekletme &amp; Bağlama</b>Hold on / Hang on a moment.<br>I'll <mark>put you through</mark>. (Bağlıyorum)<br>Don't <mark>hang up</mark>! (Kapatma!)</div>
+   <div class="rule r"><b>🚫 Müsait Değil / Sorun</b>She is <mark>not available</mark> right now.<br>The line is <mark>engaged / busy</mark>.<br>Sorry, it's a <mark>bad line</mark>. / Wrong number.</div>
+   <div class="rule o"><b>📝 Mesaj Bırakma</b>Would you like to <mark>leave a message</mark>?<br>Could you tell him to <mark>call me back</mark>?<br>I'll <mark>take a memo</mark> / get back to you.</div>
+ </div>
+ <div class="rules">
+   <div class="rule y"><b>⚠️ LGS'nin En Büyük Tuzağı!</b>Telefonda kendini tanıtırken <s>"I am Ali"</s> denmez!<br>Doğrusu: <b>"This is Ali speaking."</b> veya <b>"Ali speaking."</b></div>
+   <div class="rule y"><b>⚠️ Karıştırılan İkililer!</b><b>pick up / answer</b> = telefonu açmak<br><b>hang up</b> = telefonu kapatmak<br><b>engaged = busy</b> = meşgul</div>
+ </div>
+ <h3>2) Will / Won't (Gelecek Zaman — Anlık Karar &amp; Söz)</h3>
+ <div class="formula">Özne + will ('ll) / won't + Fiilin 1. Hali (V1)</div>
+ <table><thead><tr><th>Kullanım</th><th>İngilizce Örnek</th><th>Türkçesi</th></tr></thead><tbody>
+ <tr><td><b>Anlık Karar</b></td><td>The phone is ringing. I<b>'ll answer</b> it.</td><td>Telefon çalıyor. Ben açarım.</td></tr>
+ <tr><td><b>Bağlama / Teklif</b></td><td>Hold on, I<b>'ll put</b> you through.</td><td>Bekleyin, sizi bağlıyorum.</td></tr>
+ <tr><td><b>Söz Verme</b></td><td>I<b>'ll call</b> you back in ten minutes.</td><td>10 dakika içinde seni geri arayacağım.</td></tr>
+ <tr><td><b>Olumsuz (won't)</b></td><td>Don't worry, I <b>won't forget</b> your message.</td><td>Merak etme, mesajını unutmayacağım.</td></tr>
+ <tr><td><b>Soru</b></td><td><b>Will</b> you <b>leave</b> a message?</td><td>Mesaj bırakacak mısın?</td></tr>
+ </tbody></table>
+ <h3>3) İletişim Tarihi (History of Communication)</h3>
+ <p class="mean" style="background:var(--accBg);padding:12px 16px;border-radius:14px;color:var(--ink);font-weight:700">🔥 Smoke signals (duman) → 🕊️ Messenger birds (haberci kuş) → 🖨️ Printing press (matbaa) → 📠 Telegraph (telgraf) → ☎️ Landline (sabit telefon) → 📱 Smartphone (akıllı telefon)</p>`,
+ ex:KONU_Q},
+
+/* 3. KELİMELER */
+{id:'kelimeler',name:'3. 🃏 Kelimeler',title:'Unit 4 Kelime Kartları (LGS)',kick:'72 temel LGS kelimesi',
+ html:()=>`<div class="chips" id="vm"><button type="button" class="chip" aria-pressed="true" data-m="seq">📽️ Slayt Modu (Tahta)</button><button type="button" class="chip" aria-pressed="false" data-m="flip">🃏 Çevirmeli Kartlar</button><button type="button" class="chip" aria-pressed="false" data-m="list">📋 Tam Liste</button></div><div id="vBody"></div>`,
+ init(){let i=0,hide=false;const body=document.getElementById('vBody');
+  const seq=()=>{const v=SEQ[i];body.innerHTML=`<p class="mean">Klavyede ← → oklarıyla ilerleyebilirsin. Sınıf tahtasında "Anlamı gizle" açıp sorabilirsin!</p>
+   <div class="slide"><div class="sTop"><span>${esc(v[2])}</span><b>${i+1} / ${SEQ.length}</b></div><div class="sEn">${esc(v[0])}</div><div class="sTr">${hide?'<button type="button" class="go ghost" id="reveal">Anlamı göster</button>':esc(v[1])}</div>
+   <div class="bar"><i style="width:${(i+1)/SEQ.length*100}%"></i></div></div>
+   <div class="nav"><button type="button" class="go ghost" id="prev"${i===0?' disabled':''}>← Önceki</button><label class="tog"><input type="checkbox" id="hide"${hide?' checked':''}> Anlamı gizle</label><button type="button" class="go" id="next"${i===SEQ.length-1?' disabled':''}>Sonraki →</button></div>
+   <label style="max-width:360px;margin-top:12px">Gruba atla<select id="jump">${VOCAB.map(([g])=>`<option${SEQ[i][2]===g?' selected':''}>${esc(g)}</option>`).join('')}</select></label>`};
+  const flip=()=>{body.innerHTML=`<p>Karta dokun, Türkçesini gör. Tekrar dokunursan İngilizcesine döner.</p>`+VOCAB.map(([g,list])=>`<h3>${esc(g)}</h3><div class="vgrid">${list.map(v=>`<button type="button" class="vc" aria-pressed="false" data-en="${esc(v[0])}" data-tr="${esc(v[1])}">${esc(v[0])}</button>`).join('')}</div>`).join('')};
+  const list=()=>{let n=0;body.innerHTML=VOCAB.map(([g,l])=>`<h3>${esc(g)}</h3><table><thead><tr><th>#</th><th>İngilizce</th><th>Türkçe</th></tr></thead><tbody>${l.map(v=>`<tr><td>${++n}</td><td><b>${esc(v[0])}</b></td><td>${esc(v[1])}</td></tr>`).join('')}</tbody></table>`).join('')};
+  let mode='seq';const draw=()=>({seq,flip,list})[mode]();
+  body.addEventListener('click',e=>{const t=e.target;
+   if(t.closest('#prev')&&i>0){i--;draw()}else if(t.closest('#next')&&i<SEQ.length-1){i++;draw()}else if(t.closest('#reveal')){t.closest('.sTr').textContent=SEQ[i][1]}
+   const c=t.closest('.vc');if(c){const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);c.innerHTML=on?`${esc(c.dataset.tr)}<small>${esc(c.dataset.en)}</small>`:esc(c.dataset.en)}});
+  body.addEventListener('change',e=>{if(e.target.id==='hide'){hide=e.target.checked;draw()}if(e.target.id==='jump'){i=SEQ.findIndex(v=>v[2]===e.target.value);draw()}});
+  document.getElementById('vm').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;mode=c.dataset.m;document.querySelectorAll('#vm .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));draw()});
+  keyH=e=>{if(mode!=='seq'||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight'&&i<SEQ.length-1){i++;draw()}if(e.key==='ArrowLeft'&&i>0){i--;draw()}};
+  addEventListener('keydown',keyH);draw()},
+ ex:()=>vocabQ(10)},
+
+/* 4. PROS & CONS OYUNU */
+{id:'artieksi',name:'4. 📱 Artı / Eksi Oyunu',title:'Akıllı Telefonlar: Pro (Artı) mı, Con (Eksi) mi?',kick:'LGS\'de sık çıkan avantaj / dezavantaj ayrıştırma oyunu',
+ html:()=>`<p>Ekrana gelen akıllı telefon özelliği bir <b>👍 PRO (Avantaj / Fayda)</b> mı yoksa <b>👎 CON (Dezavantaj / Zarar)</b> mı?</p><div id="proGame"></div>`,
+ init(){
+   let deck,idx,score,streak,locked;
+   const box=document.getElementById('proGame');
+   const start=()=>{deck=shuf(PROS);idx=0;score=0;streak=0;locked=false;render()};
+   const render=()=>{
+     if(idx>=deck.length){
+       const badge=score===deck.length?'🏆 Dijital Bilinç Şampiyonu!':score>=9?'🌟 Harika Analiz!':'📱 Bir tur daha deneyelim!';
+       box.innerHTML=`<div class="game-stage"><div style="font-size:52px">📱</div><h3 style="margin:6px 0">${badge}</h3><p class="score" style="margin:6px 0">${score} / ${deck.length} doğru!</p><button type="button" class="go" id="proRestart">Tekrar oyna ↻</button></div>`;
+       return;
+     }
+     const [en,tr]=deck[idx];
+     box.innerHTML=`<div class="game-stage">
+       <div class="game-hud"><span>Kart ${idx+1} / ${deck.length}</span><span>🔥 Seri: ${streak}</span><span>⭐ Puan: ${score}</span></div>
+       <div class="bar"><i style="width:${(idx/deck.length)*100}%"></i></div>
+       <div class="game-card"><div class="big-prompt">${esc(en)}</div><div class="mean">(${esc(tr)})</div>
+         <div class="game-btns"><button type="button" class="go ok" data-ans="1">👍 PRO (Avantaj)</button><button type="button" class="go bad" data-ans="0">👎 CON (Dezavantaj)</button></div>
+         <div class="fb" id="proFb" style="margin-top:12px;min-height:26px"></div>
+       </div>
+     </div>`;
+   };
+   box.addEventListener('click',e=>{
+     if(e.target.closest('#proRestart')){start();return}
+     const b=e.target.closest('[data-ans]');if(!b||locked)return;
+     locked=true;const pick=b.dataset.ans==='1',[,,good]=deck[idx],ok=pick===good;
+     if(ok){score++;streak++}else{streak=0}
+     document.getElementById('proFb').textContent=ok?(good?'✅ Doğru! Bu bir avantaj (PRO).':'✅ Doğru! Bu bir dezavantaj (CON).'):(good?'❌ Dikkat! Bu aslında bir avantaj (PRO).':'❌ Dikkat! Bu aslında bir dezavantaj (CON).');
+     setTimeout(()=>{idx++;locked=false;render()},1100);
+   });
+   start();
+ }},
+
+/* 5. LGS DİYALOG TAMAMLAMA */
+{id:'lgs',name:'5. 🎯 LGS Provası',title:'LGS Tarzı Diyalog & Anlam Soruları',kick:'Gerçek sınav formatında 8 soru',
+ html:()=>`<p>LGS İngilizce'de en çok çıkan diyalog tamamlama ve amaç bulma sorularını çöz, açıklamalarını gör!</p><div id="lgsQ"></div>`,
+ init(){mountQuiz('lgsQ',LGS_Q,'LGS\'ye tam hazırsın! 🎯🏆')}},
+
+/* 6. TELEFON NOTU YAZ (MEMO) */
+{id:'not',name:'6. 📝 Mesaj Notu Yaz',title:'Leave a Memo! (Telefon Notu Oluştur)',kick:'Writing — İngilizce telefon mesaj notu',
+ html:()=>`<p>Biri seni aradı ama ulaşamadı! Kutuları doldur, hem <b>İngilizce Telefon Notu (Memo)</b> hem de örnek konuşma cümlesi otomatik oluşsun.</p>
+ <div class="form">
+   <label>Arayan kişi (Caller)<input type="text" id="m_from" value="Zeynep"></label>
+   <label>Kimin için? (For)<input type="text" id="m_to" value="Murat"></label>
+   <label>Telefon numarası<input type="text" id="m_num" value="0555 123 45 67"></label>
+   <label>Mesaj konusu<select id="m_msg"><option value="wants to study English together tomorrow">yarın birlikte İngilizce çalışmak istiyor</option><option value="wants to invite you to her birthday party">seni doğum günü partisine davet ediyor</option><option value="needs help with the science project">fen projesi için yardım istiyor</option><option value="will be 15 minutes late for the meeting">toplantıya 15 dakika geç kalacak</option></select></label>
+   <label>Ne yapmasını istiyor?<select id="m_act"><option value="Please call her/him back as soon as possible.">En kısa sürede geri ara</option><option value="Please text a message tonight.">Bu akşam mesaj at</option><option value="No need to call back, just be ready at 5 p.m.">Geri aramana gerek yok, 17:00'de hazır ol</option></select></label>
+ </div>
+ <div class="memo-note" id="m_out"></div>
+ <div class="nav"><button type="button" class="go" id="m_cp">📋 Notu kopyala</button><span class="mean" id="m_cm"></span></div>`,
+ init(){
+   const g=id=>document.getElementById(id).value.trim();
+   const build=()=>{
+     const from=g('m_from')||'Zeynep', to=g('m_to')||'Murat', num=g('m_num')||'---';
+     document.getElementById('m_out').innerHTML=`<h4>📌 PHONE MEMO (TELEFON NOTU)</h4>
+     <div><b>To (Kime):</b> ${esc(to)} &nbsp;·&nbsp; <b>From (Kimden):</b> ${esc(from)} &nbsp;·&nbsp; <b>Tel:</b> ${esc(num)}</div>
+     <div style="margin-top:6px"><b>Message:</b> Hi ${esc(to)}! <b>${esc(from)}</b> called while you were not available. ${esc(from)} <b>${esc(g('m_msg'))}</b>. ${esc(g('m_act'))}</div>
+     <div style="margin-top:6px;font-size:15px">💬 <em>Örnek Cevap (Will): "Thanks for the memo! I <b>will call</b> ${esc(from)} back right now."</em></div>`;
+   };
+   document.querySelector('.form').addEventListener('input',build);
+   document.querySelector('.form').addEventListener('change',build);
+   document.getElementById('m_cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('m_out').textContent);document.getElementById('m_cm').textContent='Kopyalandı!'}catch(e){document.getElementById('m_cm').textContent='Metni seçip kopyalayabilirsin.'}});
+   build();
+ }},
+
+/* 7. GENEL TEST */
+{id:'genel-test',name:'7. 🏆 Genel Test',title:'Genel Test: On The Phone (LGS)',kick:'Final — 20 karışık soru',
+ html:()=>`<p class="kick">Kalıplardan, Will Future Tense'ten, LGS diyaloglarından ve kelimelerden karışık 20 soru!</p><div id="final"></div>`,
+ init(){mountQuiz('final',()=>shuf([...KONU_Q,...LGS_Q,...vocabQ(8)]).slice(0,20),'On The Phone LGS Şampiyonusun! 📱🏆')}}
+];
+
+let cur=0,keyH=null;
+const nav=document.getElementById('steps'),lvl=document.getElementById('lvl');
+nav.innerHTML=SEC.map(l=>`<a href="#${l.id}">${esc(l.name)}</a>`).join('');
+function open(){
+  if(keyH){removeEventListener('keydown',keyH);keyH=null}
+  const h=location.hash.slice(1);const k=SEC.findIndex(l=>l.id===h);cur=k<0?0:k;const L=SEC[cur];
+  nav.querySelectorAll('a').forEach((a,i)=>a.setAttribute('aria-current',i===cur));
+  nav.querySelectorAll('a')[cur].scrollIntoView({block:'nearest',inline:'nearest'});
+  lvl.innerHTML=`<p class="kick">${esc(L.kick)}</p><h2>${esc(L.title)}</h2>${L.html()}${L.ex?`<section><h2 style="margin-top:28px">Alıştırma</h2><p class="kick">Bu bölümü anladın mı? Hadi görelim!</p><div id="qz"></div></section>`:''}<div class="nav">${cur>0?`<a class="go ghost" href="#${SEC[cur-1].id}">← Geri</a>`:'<span></span>'}${cur<SEC.length-1?`<a class="go" href="#${SEC[cur+1].id}">Sonraki bölüm →</a>`:''}</div>`;
+  if(L.init)L.init();
+  if(L.ex)mountQuiz('qz',L.ex);
+}
+addEventListener('hashchange',()=>{open();document.querySelector('.wrap').scrollIntoView({block:'start'})});
+open();
+}
+</script>
+</body>
+</html>
