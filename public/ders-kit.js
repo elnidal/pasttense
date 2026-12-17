@@ -48,7 +48,7 @@ const UNIT_META = {
   'biyografi':        { key:'u3_bio',   label:'7. Sınıf · Biographies', total:6 },
   'hayvanat-bahcesi': { key:'u4_zoo',   label:'7. Sınıf · Hayvanat Bahçesi', total:8 },
   'on-the-phone':     { key:'u8_phone', label:'8. Sınıf · On The Phone', total:7 },
-  'ahlak-vatandaslik':{ key:'u6_ahlak', label:'6. Sınıf · Ahlak ve Vatandaşlık', total:6 },
+  'ahlak-vatandaslik':{ key:'u6_ahlak', label:'6. Sınıf · Ahlak ve Vatandaşlık', total:8 },
   'afet-bilinci':     { key:'u5_afet',  label:'5. Sınıf · Afet Bilinci', total:8 }
 };
 
