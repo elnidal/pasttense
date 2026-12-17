@@ -6,6 +6,7 @@
 <title>Murat Hoca | İngilizce Ders Çalışma Modülleri</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ders-kit.css">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f1f5f9,#0b1320);
@@ -128,7 +129,11 @@ h1{font:800 clamp(30px,5.2vw,48px)/1.08 'Baloo 2',sans-serif;margin:0;letter-spa
             <div class="feat"><span>🎯</span> LGS Diyalog Provası</div>
             <div class="feat"><span>📝</span> Mesaj Notu &amp; Final Test</div>
           </div>
-          <a class="u-cta cta-u84" href="on-the-phone.html">📞 Çağrı Merkezine Gir →</a>
+          <div data-prog-keys="u8_phone"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="u-cta cta-u84" style="flex:1" href="on-the-phone.html">📞 Çağrı Merkezine Gir →</a>
+            <a class="u-cta" style="background:var(--u84Bg);color:var(--u84);border:2px solid var(--u84Border)" href="pdf/on-the-phone-calisma-kagidi.pdf" target="_blank">🖨️ PDF</a>
+          </div>
         </div>
       </article>
 
@@ -171,7 +176,11 @@ h1{font:800 clamp(30px,5.2vw,48px)/1.08 'Baloo 2',sans-serif;margin:0;letter-spa
             <div class="feat"><span>🏛️</span> Kayıp Türler Müzesi</div>
             <div class="feat"><span>🔍</span> Kim Bu Hayvan? &amp; Tasarla</div>
           </div>
-          <a class="u-cta cta-u4" href="hayvanat-bahcesi.html">🦁 Hayvanat Bahçesine Gir →</a>
+          <div data-prog-keys="u4_zoo"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="u-cta cta-u4" style="flex:1" href="hayvanat-bahcesi.html">🦁 Hayvanat Bahçesine Gir →</a>
+            <a class="u-cta" style="background:var(--u4Bg);color:var(--u4);border:2px solid var(--u4Border)" href="pdf/wild-animals-calisma-kagidi.pdf" target="_blank">🖨️ PDF</a>
+          </div>
         </div>
       </article>
 
@@ -205,6 +214,8 @@ h1{font:800 clamp(30px,5.2vw,48px)/1.08 'Baloo 2',sans-serif;margin:0;letter-spa
               <small>Unit 3 yazdırılabilir sınıf kartları</small>
             </a>
           </div>
+          <div data-prog-keys="u3_past,u3_bio"></div>
+          <a class="u-cta" style="background:var(--u3Bg);color:var(--u3);border:2px solid var(--u3Border);font-size:16px;padding:10px 14px" href="pdf/past-tense-calisma-kagidi.pdf" target="_blank">🖨️ Unit 3 Çalışma Kağıdı (PDF)</a>
         </div>
       </article>
     </div>
@@ -220,5 +231,6 @@ document.getElementById('gradeTabs').addEventListener('click',e=>{
   document.querySelectorAll('.grade-sec').forEach(s=>s.classList.toggle('hidden',g!=='all'&&s.dataset.grade!==g));
 });
 </script>
+<script src="ders-kit.js"></script>
 </body>
 </html>
