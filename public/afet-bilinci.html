@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afet Kahramanları Akademisi | 5. Sınıf Afet Bilinci Eğitimi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ders-kit.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#b91c1c,#2c0a0a);--field:light-dark(#991b1b,#451111);
+--card:light-dark(#ffffff,#241010);--ink:light-dark(#1f1212,#fdf2f2);--soft:light-dark(#644747,#d4a9a9);
+--line:light-dark(#f0d4d4,#522424);--sun:#ffd400;--sunInk:#1b1b1b;
+--acc:light-dark(#dc2626,#f87171);--accBg:light-dark(#fef2f2,#3f1313);
+--ok:light-dark(#0f766e,#5eead4);--okBg:light-dark(#ccfbf1,#113838);
+--bad:light-dark(#b91c1c,#fca5a5);--badBg:light-dark(#fee2e2,#4a1515);
+--blue:light-dark(#1d4ed8,#93c5fd);--blueBg:light-dark(#eff6ff,#16294a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(18px,4vw,38px) max(4vw,14px) 52px}
+header{color:#fff;margin-bottom:16px}
+.brand{display:inline-block;margin:0 0 10px;background:var(--sun);color:var(--sunInk);font:800 18px/1 'Baloo 2',sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 4px 0 #0002}
+h1{font:800 clamp(28px,5vw,46px)/1.05 'Baloo 2',sans-serif;margin:0;text-wrap:balance}
+h1 span{color:var(--sun)}
+.sub{margin:6px 0 0;color:#fee2e2;font-weight:700;max-width:72ch}
+.sub a{color:var(--sun);font-weight:800}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:8px;scroll-snap-type:x mandatory}
+.steps a{flex:none;scroll-snap-align:start;text-decoration:none;color:#fff;background:var(--field);border:3px solid transparent;border-radius:999px;padding:8px 15px;font-weight:800;font-size:15px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.steps a[aria-current=true]{background:var(--sun);color:var(--sunInk);border-color:#fff}
+.lvl{background:var(--card);border-radius:26px;padding:clamp(18px,4vw,34px);box-shadow:0 18px 0 -6px #00000026}
+h2{font:800 clamp(24px,4vw,34px)/1.1 'Baloo 2',sans-serif;margin:0 0 6px;text-wrap:balance}
+h3{font:800 22px/1.2 'Baloo 2',sans-serif;margin:22px 0 8px}
+.kick{color:var(--soft);font-weight:800;margin:0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font:800 15px Nunito,sans-serif;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.go{font:800 18px 'Baloo 2',sans-serif;background:var(--sun);color:var(--sunInk);border:0;border-radius:14px;padding:10px 22px;cursor:pointer;min-height:48px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.go.ghost{background:transparent;color:var(--ink);border:3px solid var(--line)}
+.go:disabled{opacity:.45;cursor:default}
+.mean{font-size:15px;color:var(--soft)}
+
+/* Disaster Detail */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.rule{background:var(--accBg);border:2px solid var(--line);border-radius:16px;padding:12px 15px}
+.rule b{display:block;font:800 18px 'Baloo 2',sans-serif;color:var(--acc);margin-bottom:3px}
+.rule.g{background:var(--okBg)}.rule.g b{color:var(--ok)}
+.rule.b{background:var(--blueBg)}.rule.b b{color:var(--blue)}
+.rule.y{background:#fff4b8;color:#2a2400}.rule.y b{color:#713f12}
+.d-card{margin-top:12px;border:3px solid var(--acc);border-radius:22px;padding:18px 20px;background:var(--accBg)}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.pbox{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.pbox b{display:block;font:800 17px 'Baloo 2',sans-serif;margin-bottom:4px}
+
+/* Emergency Bag Game */
+.bag-hud{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--accBg);border-radius:16px;padding:12px 16px;margin:12px 0;font-weight:800}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#10b981,#ffd400);transition:width .25s}
+.items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.item-btn{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 8px;cursor:pointer;display:grid;place-items:center;gap:4px;text-align:center;font:800 15px/1.2 Nunito,sans-serif;transition:transform .12s}
+.item-btn:hover:not(:disabled){transform:translateY(-2px);border-color:var(--sun)}
+.item-btn .ie{font-size:34px;line-height:1.1}
+.item-btn.packed{background:var(--okBg);border-color:var(--ok);color:var(--ok)}
+.item-btn.nope{background:var(--badBg);border-color:var(--bad);color:var(--bad);opacity:.75}
+.bag-fb{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--blueBg);font-weight:800;min-height:44px;display:flex;align-items:center}
+
+/* Scenario & Quiz */
+.dil-stage{background:var(--accBg);border-radius:22px;padding:clamp(18px,4vw,28px);margin-top:12px}
+.dil-box{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:18px 20px;margin:10px 0}
+.dil-opts{display:grid;gap:8px;margin-top:12px}
+.dil-btn{font:800 16px/1.35 Nunito,sans-serif;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:14px;padding:11px 15px;cursor:pointer;text-align:left}
+.dil-btn.best{background:var(--okBg);border-color:var(--ok);color:var(--ok)}
+.dil-btn.warn{background:var(--badBg);border-color:var(--bad);color:var(--bad)}
+.dil-fb{margin-top:12px;padding:12px 15px;border-radius:14px;background:var(--okBg);font-weight:700;display:none}
+
+.call112{background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;border-radius:22px;padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:12px 0}
+.big112{font:800 clamp(42px,8vw,64px)/1 'Baloo 2',sans-serif;background:var(--sun);color:var(--sunInk);padding:8px 22px;border-radius:18px;box-shadow:0 6px 0 #0003}
+
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+input[type=text],select{font:700 16.5px Nunito,sans-serif;padding:9px 14px;border-radius:12px;border:3px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;width:100%}
+label{font-weight:800;font-size:15px;color:var(--soft);display:grid;gap:4px}
+.out{background:var(--okBg);border:3px dashed var(--ok);border-radius:18px;padding:18px 20px;font-size:17px;line-height:1.7;margin-top:12px}
+
+.q{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.q p{margin:0 0 8px;font:800 18.5px/1.3 'Baloo 2',sans-serif}
+.opt{font:800 16px/1.25 'Baloo 2',sans-serif;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:8px 16px;cursor:pointer;min-height:44px;margin:0 8px 8px 0;text-align:left}
+.opt.right{background:var(--okBg);color:var(--ok);border-color:var(--ok)}.opt.wrong{background:var(--badBg);color:var(--bad);border-color:var(--bad)}
+.fb{font-weight:700;color:var(--soft);margin-top:4px}
+.score{font:800 28px 'Baloo 2',sans-serif;text-align:center;margin-top:12px}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="brand">Murat Hoca · 5. Sınıf 🚨</p>
+  <h1>Afet Bilinci: <span>Afet Kahramanları Akademisi</span></h1>
+  <p class="sub">Afetleri tanı, afet çantanı hazırla, ÇÖK-KAPAN-TUTUN kuralını öğren ve aileni koru! · <a href="index.html">← Tüm Modüller</a></p>
+</header>
+<nav class="steps" id="steps" aria-label="Bölümler"></nav>
+<main class="lvl" id="lvl" aria-live="polite"></main>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- 1. AFET TÜRLERİ ---------- */
+const DISASTERS=[
+  {id:'deprem',emoji:'🏚️',name:'Deprem',where:'Türkiye\'nin büyük bölümü aktif fay hatları üzerindedir.',
+   why:'Yer kabuğundaki kırıkların (fayların) ani hareketiyle oluşan yer sarsıntısıdır. Depremi durduramayız ama sağlam binalar ve doğru hazırlıkla zararını azaltabiliriz!',
+   pre:'Dolapları duvara sabitle, Afet Çantası hazırla, aile toplanma alanını belirle.',
+   dur:'Sakin kal! Balkona/merdivene koşma. Sağlam bir eşyanın yanında ÇÖK – KAPAN – TUTUN!',
+   post:'Sarsıntı bitince gaz/elektrik vanalarını kapat, asansör kullanmadan toplanma alanına git.'},
+  {id:'sel',emoji:'🌊',name:'Sel ve Taşkın',where:'Karadeniz, Marmara ve dere yataklarının çevresi.',
+   why:'Aşırı yağış veya kar erimesi sonucu suların dere yataklarını aşmasıdır. Dere yataklarına ev yapmak ve ağaçları kesmek sel riskini büyütür!',
+   pre:'Dere yataklarına yapılaşma yapılmamalı, ağaçlandırma artırılmalı, meteoroloji uyarıları takip edilmeli.',
+   dur:'Yüksek ve güvenli yerlere çık. Sel suyunun içinden kesinlikle yürüme veya araçla geçme!',
+   post:'Kirlenmiş sulara dokunma, hasarlı elektrik direklerinden uzak dur, yetkilileri dinle.'},
+  {id:'heyelan',emoji:'⛰️',name:'Heyelan (Toprak Kayması)',where:'Eğimli ve çok yağış alan bölgeler (özellikle Doğu Karadeniz).',
+   why:'Eğimli yamaçlarda toprağın yağmur ve yer çekimiyle aşağı doğru kaymasıdır.',
+   pre:'Eğimli yamaçlara ev yapılmamalı, istinat duvarları yapılmalı, doğal bitki örtüsü korunmalı.',
+   dur:'Bölgeden hızla uzaklaş; kaçamıyorsan başını koruyarak kapalı güvenli bir noktada ÇÖK-KAPAN yap.',
+   post:'İkinci bir kayma riskine karşı alandan uzak dur ve 112\'ye bilgi ver.'},
+  {id:'cig',emoji:'❄️',name:'Çığ',where:'Yüksek, karlı ve eğimli dağlık alanlar (Doğu Anadolu vb.).',
+   why:'Dağ yamaçlarında biriken büyük kar kütlesinin hızla aşağı kaymasıdır.',
+   pre:'Kışın çığ uyarı levhalarına uy, riskli yamaçlarda yüksek ses çıkarma.',
+   dur:'Yana doğru (çığın kenarına) kaçmaya çalış; kar altında kalırsan yüzünün önünde hava boşluğu oluştur.',
+   post:'Enerjini koru, arama kurtarma ekiplerine sesini duyurmak için düdük çal veya bağır.'},
+  {id:'yangin',emoji:'🔥',name:'Orman Yangını',where:'Yazları sıcak ve kurak geçen Akdeniz ve Ege bölgeleri.',
+   why:'Çoğunlukla insan dikkatsizliği (piknik ateşi, cam kırığı, izmarit) yüzünden çıkar!',
+   pre:'Ormanda ateş yakma, cam şişe bırakma, anız yakma; duman görünce hemen 112\'yi ara.',
+   dur:'Rüzgârın ters yönüne doğru, dumanın az olduğu güvenli alana hızla uzaklaş.',
+   post:'Yetkililer izin vermeden yangın bölgesine dönme, fidan dikme kampanyalarına katıl.'},
+  {id:'firtina',emoji:'🌪️',name:'Fırtına ve Hortum',where:'Kıyı bölgeleri ve açık alanlar.',
+   why:'Çok şiddetli rüzgârların çatıları uçurması, ağaçları devirmesi ve ulaşımı aksatmasıdır.',
+   pre:'Balkondaki saksı ve eşyaları içeri al, meteoroloji sarı/turuncu/kırmızı uyarılarını takip et.',
+   dur:'Pencerelerden uzak dur, dışarıdaysan ağaç ve tabela altlarında bekleme.',
+   post:'Kopmuş elektrik tellerine kesinlikle dokunma ve 112\'ye haber ver.'}
+];
+
+/* ---------- 2. AFET ÇANTASI OYUNU (16 EŞYA: 10 DOĞRU, 6 TUZAK) ---------- */
+const BAG_ITEMS=[
+  {e:'💧',n:'İçme Suyu',ok:true,t:'Kişi başı en az 3 günlük su hayat kurtarır!'},
+  {e:'🔦',n:'El Feneri',ok:true,t:'Elektrik kesilince karanlıkta yolunu bulmanı sağlar.'},
+  {e:'📣',n:'Düdük',ok:true,t:'Bağırmadan çok daha az enerjiyle yerini belli edersin!'},
+  {e:'🩹',n:'İlk Yardım Çantası',ok:true,t:'Küçük yaralanmalarda ilk müdahale için şart.'},
+  {e:'🥫',n:'Konserve / Kuru Gıda',ok:true,t:'Bozulmayan, pişirme gerektirmeyen besinler idealdir.'},
+  {e:'🔋',n:'Yedek Pil',ok:true,t:'El feneri ve radyonun çalışması için yedek pil gerekir.'},
+  {e:'🪪',n:'Kimlik Fotokopisi',ok:true,t:'Önemli belgelerin kopyaları su geçirmez dosyada olmalı.'},
+  {e:'📻',n:'Pilli Radyo',ok:true,t:'İnternet ve telefon kesilirse resmi duyuruları dinlersin.'},
+  {e:'🧣',n:'Battaniye / Kıyafet',ok:true,t:'Soğuktan korunmak için sıcak tutan giysi ve battaniye.'},
+  {e:'🧻',n:'Islak Mendil & Hijyen',ok:true,t:'Temizlik ve sağlık için hijyen malzemeleri önemlidir.'},
+  {e:'🎮',n:'Oyun Konsolu',ok:false,t:'Tuzak! Acil durumda ağır ve gereksiz yer kaplar.'},
+  {e:'🍦',n:'Dondurma',ok:false,t:'Tuzak! Çantada hemen erir ve bozulur.'},
+  {e:'🏺',n:'Cam Vazo',ok:false,t:'Tuzak! Kırılabilir ve tehlikelidir.'},
+  {e:'📺',n:'Televizyon',ok:false,t:'Tuzak! Taşınamaz ve elektrik olmadan çalışmaz.'},
+  {e:'🛹',n:'Kaykay',ok:false,t:'Tuzak! Afet çantasında sadece hayati eşyalar olmalı.'},
+  {e:'🧴',n:'Parfüm Şişesi',ok:false,t:'Tuzak! Camdır ve acil ihtiyaç değildir.'}
+];
+
+/* ---------- 3. ÇÖK-KAPAN-TUTUN SENARYOLARI ---------- */
+const SCENARIOS=[
+  {title:'🏫 Depremde Sınıftasın!',
+   text:'Ders işlerken birden sıralar sallanmaya başladı. Öğretmenin "Deprem!" dedi. İlk ne yapmalısın?',
+   opts:[
+     {t:'Sakin kalıp sıramın yanında ÇÖK – KAPAN – TUTUN yaparım.',best:true,fb:'✅ Harika! Pencereden uzak durup sıranın yanında hedef küçültmek hayat kurtarır.'},
+     {t:'Hemen kapıya koşup merdivenlerden aşağı inerim.',best:false,fb:'❌ Tehlikeli! Sarsıntı sırasında merdivenler en riskli yerlerdir.'},
+     {t:'Pencereyi açıp dışarı bakarım.',best:false,fb:'❌ Tehlikeli! Cam kırıkları yaralanmaya yol açabilir.'}
+   ]},
+  {title:'🏠 Depremde Evde Balkondasın',
+   text:'Sarsıntı başladığında evin balkonundasın. Ne yapmalısın?',
+   opts:[
+     {t:'Hemen içeri girip sağlam bir koltuk/masa yanında ÇÖK – KAPAN – TUTUN yaparım.',best:true,fb:'✅ Doğru! Balkonlar binanın en zayıf bölümlerindendir, hemen içeri girilmeli.'},
+     {t:'Balkondan aşağı atlarım.',best:false,fb:'❌ Kesinlikle hayır! Atlamak çok ciddi yaralanmalara sebep olur.'},
+     {t:'Asansöre binip aşağı inerim.',best:false,fb:'❌ Asansörde elektrik kesilip mahsur kalabilirsin!'}
+   ]},
+  {title:'🌊 Şiddetli Yağmur ve Sel',
+   text:'Okuldan dönerken yolun alt geçidi hızla suyla dolmaya başladı. Ne yapmalısın?',
+   opts:[
+     {t:'Alt geçide kesinlikle girmem, yüksek ve güvenli bir yere çıkarım.',best:true,fb:'✅ Doğru! 15–20 cm hızlı akan sel suyu bile bir insanı sürükleyebilir.'},
+     {t:'Paçalarımı sıvayıp hızla suyun içinden geçerim.',best:false,fb:'❌ Çok tehlikeli! Suyun altında açık rögar veya çukur olabilir.'},
+     {t:'Ağaç altına oturup beklerim.',best:false,fb:'❌ Dere kenarı ve alçak yerler hızla su altında kalabilir.'}
+   ]},
+  {title:'🔥 Ormanda Duman Gördün',
+   text:'Ailenle piknikten dönerken ağaçların arasından yoğun duman ve alev yükseldiğini gördün. İlk ne yapmalısın?',
+   opts:[
+     {t:'Güvenli mesafeye uzaklaşıp hemen 112 Acil Çağrı Hattı\'nı ararım.',best:true,fb:'✅ Doğru! Tüm acil durumlar (Orman yangını, İtfaiye, AFAD) için tek numara 112\'dir!'},
+     {t:'Su şişemle tek başıma alevlerin içine koşarım.',best:false,fb:'❌ Çok tehlikeli! Yangına profesyonel ekipler müdahale etmelidir.'},
+     {t:'Video çekip sosyal medyada paylaşırım, biri arar nasılsa.',best:false,fb:'❌ Her saniye kritik! Önce mutlaka 112 aranmalıdır.'}
+   ]},
+  {title:'🚨 Sarsıntı Bitti!',
+   text:'Deprem sarsıntısı tamamen durdu. Evden çıkarken hangisini yapmalısın?',
+   opts:[
+     {t:'Gaz/elektrik vanalarını kapatıp, afet çantamı alarak merdivenden toplanma alanına giderim.',best:true,fb:'✅ Tam bir Afet Kahramanı! Asansör kullanmadan, sakin adımlarla toplanma alanına!'},
+     {t:'Hemen asansöre binip aşağı inerim.',best:false,fb:'❌ Deprem sonrası asansörler kesinlikle kullanılmaz.'},
+     {t:'En sevdiğim oyuncakları toplamak için odaları gezerim.',best:false,fb:'❌ Artçı sarsıntı olabilir; eşya değil can güvenliği önemlidir.'}
+   ]}
+];
+
+/* ---------- 4. AFET BİLİNCİ TESTİ (10 SORU) ---------- */
+const TEST_Q=[
+  ['Türkiye\'de Polis, İtfaiye, Ambulans, AFAD ve Orman Yangını için tek acil çağrı numarası hangisidir?',['112','155','110'],'Artık tüm acil durumlar tek çatı altında: 112!'],
+  ['Deprem anında bina içindeyken uygulanması gereken doğru hareket hangisidir?',['Çök – Kapan – Tutun','Koş – Zıpla – Bağır','Asansöre binip inmek'],'Sağlam bir eşyanın yanında ÇÖK – KAPAN – TUTUN hayat kurtarır.'],
+  ['Aşağıdakilerden hangisi Afet ve Acil Durum Çantasında MUTLAKA bulunmalıdır?',['Düdük, su ve el feneri','Oyun konsolu ve tablet','Cam vazo ve parfüm'],'Su, düdük, el feneri, ilk yardım ve pil temel ihtiyaçlardır.'],
+  ['Aşağıdaki insan davranışlarından hangisi doğa olayının AFETE dönüşmesini hızlandırır?',['Dere yataklarına ev yapmak ve ormanları kesmek','Dolapları duvara sabitlemek','Toplanma alanını önceden öğrenmek'],'Dere yataklarına yerleşmek sel felaketine davetiye çıkarır.'],
+  ['Deprem sırasında aşağıdakilerden hangisini yapmak YANLIŞTIR?',['Balkona çıkmak veya merdivene koşmak','Başımızı ve ensemizi korumak','Sakin kalmaya çalışmak'],'Balkon ve merdivenler deprem anında en riskli alanlardır.'],
+  ['Afet yönetiminin 4 evresinden hangisi "afet olmadan önce yapılan hazırlıkları" kapsar?',['Zarar azaltma ve Hazırlık','Sadece iyileştirme','Sadece enkaz kaldırma'],'Önceden önlem alma = Zarar azaltma ve Hazırlık.'],
+  ['112\'yi aradığımızda aşağıdakilerden hangisini söylemek EN ÖNEMLİDİR?',['Olayın ne olduğu ve açık adresimiz','Hangi takımı tuttuğumuz','Okul numaramız'],'Ekiplerin hızla ulaşması için olay türü ve açık adres hayati önem taşır.'],
+  ['Doğu Karadeniz gibi eğimli ve çok yağışlı bölgelerde en sık görülen afet hangisidir?',['Heyelan (Toprak kayması)','Volkanik patlama','Çöl fırtınası'],'Eğim + aşırı yağış = Heyelan riski.'],
+  ['Afet çantasında neden "düdük" bulundurulur?',['Az enerji harcayarak sesimizi kurtarma ekiplerine duyurmak için','Oyun oynamak için','Müzik çalmak için'],'Düdük sesi bağırmaktan çok daha uzağa gider ve yormaz.'],
+  ['Sarsıntı bittikten sonra ailece buluşacağımız önceden belirlenmiş güvenli yere ne denir?',['Afet ve Acil Durum Toplanma Alanı','Alışveriş merkezi','Otopark'],'e-Devlet üzerinden evimize en yakın Toplanma Alanını önceden öğrenmeliyiz!']
+];
+
+function mountQuiz(id,gen,msg){
+  const el=document.getElementById(id);if(!el)return;let items,ok,done;
+  const render=()=>{items=typeof gen==='function'?gen():gen;ok=0;done=0;
+    el.innerHTML=items.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${esc(q[0])}</p><div>${shuf(q[1]).map(o=>`<button type="button" class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('')+`<div class="score"></div><div class="nav" style="justify-content:center"><button type="button" class="go ghost" data-again>Baştan çöz</button></div>`};
+  el.addEventListener('click',e=>{if(e.target.closest('[data-again]')){render();el.scrollIntoView({block:'start'});return}
+    const b=e.target.closest('.opt');if(!b)return;b.blur();const box=b.closest('.q');if(box.dataset.done)return;box.dataset.done=1;done++;
+    const q=items[+box.dataset.i],right=b.dataset.o===q[1][0];if(right)ok++;
+    box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===q[1][0])x.classList.add('right')});if(!right)b.classList.add('wrong');
+    box.querySelector('.fb').textContent=(right?'✅ Doğru! ':'❌ Doğrusu: '+q[1][0]+'. ')+q[2];
+    if(done===items.length){const r=ok/items.length;el.querySelector('.score').textContent=`${ok} / ${items.length} · ${r===1?(msg||'Afet Kahramanı Şampiyonu! 🚨🏆'):r>=.75?'Harika bilinç! 🌟':'Bir tur daha!'}`}});
+  render();
+}
+
+const SEC=[
+{id:'afetler',name:'1. 🌪️ Afetleri Tanı',title:'Doğa Kaynaklı Afetler ve Temel Kavramlar',kick:'MEB 5. Sınıf Afet Bilinci-I',
+ html:()=>`<div class="rules">
+   <div class="rule"><b>⚠️ Tehlike</b>Zarar verme potansiyeli olan doğa veya insan olayı (örn. fay hattı, aşırı yağış).</div>
+   <div class="rule b"><b>📊 Risk</b>Tehlikenin can ve mal kaybına yol açma olasılığı.</div>
+   <div class="rule y"><b>🚨 Afet</b>Toplumun normal yaşamını durduran, yerel imkânların yetersiz kaldığı büyük olay.</div>
+   <div class="rule g"><b>🛡️ Afet Bilinci</b>Önceden hazırlık yaparak tehlikenin afete dönüşmesini önleme kültürü!</div>
+ </div>
+ <h3>Afet Türlerini İncele</h3>
+ <div class="chips" id="dTabs">${DISASTERS.map((d,i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-d="${d.id}">${d.emoji} ${esc(d.name)}</button>`).join('')}</div>
+ <div id="dView"></div>`,
+ init(){
+   const show=id=>{
+     const d=DISASTERS.find(x=>x.id===id);
+     document.querySelectorAll('#dTabs .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.d===id));
+     document.getElementById('dView').innerHTML=`<div class="d-card">
+       <h3 style="margin:0 0 6px">${d.emoji} ${esc(d.name)}</h3>
+       <p style="margin:0 0 6px;font-weight:700">${esc(d.why)}</p>
+       <p class="mean" style="margin:0 0 8px"><b>📍 Türkiye'de nerelerde görülür?</b> ${esc(d.where)}</p>
+       <div class="phases">
+         <div class="pbox"><b style="color:var(--blue)">1️⃣ Öncesinde</b>${esc(d.pre)}</div>
+         <div class="pbox"><b style="color:var(--acc)">2️⃣ Anında</b>${esc(d.dur)}</div>
+         <div class="pbox"><b style="color:var(--ok)">3️⃣ Sonrasında</b>${esc(d.post)}</div>
+       </div>
+     </div>`;
+   };
+   document.getElementById('dTabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)show(b.dataset.d)});
+   show(DISASTERS[0].id);
+ }},
+
+{id:'canta',name:'2. 🎒 Afet Çantası',title:'Afet Çantanı Hazırla! (Oyun)',kick:'10 doğru eşyayı seç, 6 tuzağa düşme!',
+ html:()=>`<p>Acil bir durum için çantanı hazırlıyorsun! Çantaya <b>girmesi gereken 10 hayati eşyaya</b> tıkla, gereksiz tuzak eşyalardan uzak dur.</p><div id="bagApp"></div>`,
+ init(){
+   let items,found,mistakes;
+   const app=document.getElementById('bagApp');
+   const start=()=>{items=shuf(BAG_ITEMS);found=0;mistakes=0;render('👇 Başlamak için çantaya koyacağın ilk eşyaya tıkla!')};
+   const render=(msg)=>{
+     const won=found===10;
+     app.innerHTML=`
+       <div class="bag-hud">
+         <span>🎒 Çanta: <b>${found} / 10</b> eşya</span>
+         <span>⚠️ Yanlış seçim: <b>${mistakes}</b></span>
+         <button type="button" class="go ghost" id="bagRe" style="min-height:38px;padding:4px 12px;font-size:15px">↻ Yeniden Başla</button>
+       </div>
+       <div class="bar"><i style="width:${found*10}%"></i></div>
+       <div class="bag-fb">${won?'🏆 TEBRİKLER! Afet Çantan kusursuz hazırlandı — Afet Kahramanı Rozetini kazandın!':esc(msg)}</div>
+       <div class="items-grid" style="margin-top:12px">${items.map((it,i)=>`<button type="button" class="item-btn${it.state==='ok'?' packed':it.state==='bad'?' nope':''}" data-i="${i}"${it.state?' disabled':''}><span class="ie">${it.e}</span><span>${esc(it.n)}</span></button>`).join('')}</div>`;
+   };
+   app.addEventListener('click',e=>{
+     if(e.target.id==='bagRe'){items.forEach(x=>delete x.state);start();return}
+     const b=e.target.closest('.item-btn');if(!b)return;
+     const it=items[+b.dataset.i];
+     if(it.ok){it.state='ok';found++;render('✅ '+it.n+': '+it.t)}
+     else{it.state='bad';mistakes++;render('❌ '+it.n+': '+it.t)}
+   });
+   start();
+ }},
+
+{id:'senaryo',name:'3. 🛡️ Çök-Kapan-Tutun',title:'Acil Durumda Ne Yaparsın?',kick:'Hayat kurtaran 5 senaryo',
+ html:()=>`<p>Gerçek bir acil durum anında nasıl davranmalısın? Senaryoyu oku ve en güvenli seçeneği işaretle!</p><div id="scWrap"></div>`,
+ init(){
+   let idx=0;
+   const draw=()=>{
+     const s=SCENARIOS[idx];
+     document.getElementById('scWrap').innerHTML=`<div class="dil-stage">
+       <div style="display:flex;justify-content:space-between;font-weight:800;color:var(--soft);margin-bottom:8px"><span>Senaryo ${idx+1} / ${SCENARIOS.length}</span><span>🛡️ Önce düşün, sonra seç!</span></div>
+       <div class="dil-box">
+         <h3 style="margin:0 0 6px;color:var(--acc)">${esc(s.title)}</h3>
+         <p style="font-size:18px;font-weight:700;margin:6px 0">${esc(s.text)}</p>
+         <div class="dil-opts">${shuf(s.opts).map((o,i)=>`<button type="button" class="dil-btn" data-best="${o.best}" data-fb="${esc(o.fb)}">${['A','B','C'][i]}) ${esc(o.t)}</button>`).join('')}</div>
+         <div class="dil-fb" id="scFb"></div>
+       </div>
+       <div class="nav"><button type="button" class="go ghost" id="sPrev"${idx===0?' disabled':''}>← Önceki</button><button type="button" class="go" id="sNext"${idx===SCENARIOS.length-1?' disabled':''}>Sonraki Senaryo →</button></div>
+     </div>`;
+   };
+   document.getElementById('scWrap').addEventListener('click',e=>{
+     if(e.target.id==='sPrev'&&idx>0){idx--;draw();return}
+     if(e.target.id==='sNext'&&idx<SCENARIOS.length-1){idx++;draw();return}
+     const b=e.target.closest('.dil-btn');if(!b)return;
+     document.querySelectorAll('.dil-btn').forEach(x=>{x.classList.remove('best','warn');if(x.dataset.best==='true')x.classList.add('best')});
+     if(b.dataset.best!=='true')b.classList.add('warn');
+     const fb=document.getElementById('scFb');fb.style.display='block';fb.textContent=b.dataset.fb;
+   });
+   draw();
+ }},
+
+{id:'112',name:'4. 📞 112 & Evreler',title:'112 Acil Çağrı & Afet Yönetimi',kick:'Tek numara hayat kurtarır!',
+ html:()=>`<div class="call112">
+   <div><h3 style="margin:0 0 4px;color:#fff">🇹🇷 Türkiye'de Tüm Acil Durumlar Tek Numara!</h3><p style="margin:0;color:#fee2e2;font-weight:700">Ambulans · İtfaiye · Polis · Jandarma · AFAD · Orman Yangını</p></div>
+   <div class="big112">📞 112</div>
+ </div>
+ <h3>112'yi Ararken Söylemen Gereken 4 Altın Bilgi</h3>
+ <div class="rules">
+   <div class="rule"><b>1) Ne oldu?</b>Yangın mı, kaza mı, sağlık sorunu mu? Kısaca söyle.</div>
+   <div class="rule b"><b>2) Tam Adres?</b>İlçe, mahalle, sokak, bina no ve yakındaki bilindik yer.</div>
+   <div class="rule g"><b>3) Kaç Kişi?</b>Yaralı veya yardıma ihtiyacı olan kaç kişi var?</div>
+   <div class="rule y"><b>4) Kapatma!</b>Görevli "kapatabilirsin" diyene kadar hatta kal!</div>
+ </div>
+ <h3>Afet Yönetiminin 4 Evresi</h3>
+ <div class="rules">
+   <div class="rule b"><b>1. Zarar Azaltma</b>Sağlam bina yapmak, dere yatağına ev yapmamak, eşyaları sabitlemek.</div>
+   <div class="rule g"><b>2. Hazırlık</b>Afet çantası, aile planı, okul tatbikatları, toplanma alanı öğrenme.</div>
+   <div class="rule"><b>3. Müdahale</b>Afet anında Çök-Kapan-Tutun, arama-kurtarma, ilk yardım.</div>
+   <div class="rule y"><b>4. İyileştirme</b>Afet sonrası yaraların sarılması ve hayatın normale dönmesi.</div>
+ </div>`},
+
+{id:'plan',name:'5. 🏠 Aile Afet Planım',title:'Aile Afet & Toplanma Planımı Oluşturuyorum',kick:'Ailenle birlikte doldur ve buzdolabına as!',
+ html:()=>`<p>Her ailenin afet öncesi bir buluşma planı olmalıdır. Kutuları doldur, plan kartını kopyala veya yazdır!</p>
+ <div class="form">
+   <label>Ailemizin Adı<input type="text" id="a_fam" value="Öztürk Ailesi"></label>
+   <label>Toplanma Alanımız (e-Devlet'ten bak!)<input type="text" id="a_meet" value="Mahalle Parkı / Okul Bahçesi"></label>
+   <label>Evdeki Güvenli Yaşam Üçgeni Noktam<input type="text" id="a_safe" value="Oturma odasındaki sağlam koltuk yanı"></label>
+   <label>Afet Çantamızın Yeri<input type="text" id="a_bag" value="Giriş kapısının yanındaki dolap"></label>
+   <label>Şehir Dışı İletişim Kişimiz<input type="text" id="a_contact" value="Ankara'daki Halam (05xx ...)"></label>
+ </div>
+ <div class="out" id="a_out"></div>
+ <div class="nav"><button type="button" class="go" id="a_cp">📋 Aile Planını Kopyala</button><span class="mean" id="a_msg"></span></div>`,
+ init(){
+   const g=id=>document.getElementById(id).value.trim();
+   const build=()=>{document.getElementById('a_out').innerHTML=`🏠 <b>${esc(g('a_fam')||'Aile')} AFET VE ACİL DURUM PLANI</b><br>📍 <b>Toplanma Alanımız:</b> ${esc(g('a_meet'))}<br>🛡️ <b>Evdeki Güvenli Noktam:</b> ${esc(g('a_safe'))}<br>🎒 <b>Afet Çantamızın Yeri:</b> ${esc(g('a_bag'))}<br>📞 <b>Şehir Dışı İletişim Kişimiz:</b> ${esc(g('a_contact'))}<br>🚨 <b>Acil Çağrı:</b> 112 (Gereksiz meşgul etmiyoruz, SMS ile haberleşiyoruz!)`};
+   document.querySelector('.form').addEventListener('input',build);
+   document.getElementById('a_cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('a_out').textContent);document.getElementById('a_msg').textContent='Kopyalandı!'}catch(e){}});
+   build();
+ }},
+
+{id:'test',name:'6. 🏆 Afet Testi',title:'5. Sınıf Afet Bilinci Değerlendirme Testi',kick:'10 soruluk sınav',
+ html:()=>`<div id="final"></div>`,
+ init(){mountQuiz('final',TEST_Q,'Tebrikler, Sertifikalı Afet Kahramanısın! 🚨🏆')}}
+];
+
+let cur=0;const nav=document.getElementById('steps'),lvl=document.getElementById('lvl');
+nav.innerHTML=SEC.map(l=>`<a href="#${l.id}">${esc(l.name)}</a>`).join('');
+function open(){
+  const h=location.hash.slice(1);const k=SEC.findIndex(l=>l.id===h);cur=k<0?0:k;const L=SEC[cur];
+  nav.querySelectorAll('a').forEach((a,i)=>a.setAttribute('aria-current',i===cur));
+  lvl.innerHTML=`<p class="kick">${esc(L.kick)}</p><h2>${esc(L.title)}</h2>${L.html()}<div class="nav">${cur>0?`<a class="go ghost" href="#${SEC[cur-1].id}">← Geri</a>`:'<span></span>'}${cur<SEC.length-1?`<a class="go" href="#${SEC[cur+1].id}">Sonraki bölüm →</a>`:''}</div>`;
+  if(L.init)L.init();
+}
+addEventListener('hashchange',()=>{open();document.querySelector('.wrap').scrollIntoView({block:'start'})});
+open();
+}
+</script>
+<script src="ders-kit.js"></script>
+</body>
+</html>

@@ -17,7 +17,9 @@
 --sun:#ffd400;--sunInk:#1b1b1b;
 --u3:light-dark(#0b74c8,#60a5fa);--u3Bg:light-dark(#eff6ff,#102542);--u3Border:light-dark(#93c5fd,#1e40af);
 --u4:light-dark(#0e7a48,#4ade80);--u4Bg:light-dark(#ecfdf5,#0c2c1e);--u4Border:light-dark(#6ee7b7,#166534);
---u84:light-dark(#4f46e5,#a5b4fc);--u84Bg:light-dark(#eef2ff,#1e1b4b);--u84Border:light-dark(#a5b4fc,#3730a3)}
+--u84:light-dark(#4f46e5,#a5b4fc);--u84Bg:light-dark(#eef2ff,#1e1b4b);--u84Border:light-dark(#a5b4fc,#3730a3);
+--u6:light-dark(#b45309,#fbbf24);--u6Bg:light-dark(#fef3c7,#3d240b);--u6Border:light-dark(#fcd34d,#92400e);
+--u5:light-dark(#dc2626,#f87171);--u5Bg:light-dark(#fef2f2,#3f1313);--u5Border:light-dark(#fca5a5,#991b1b)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
 .wrap{max-width:1040px;margin:0 auto;padding:clamp(22px,4.5vw,44px) max(4vw,16px) 56px}
@@ -47,12 +49,16 @@ h1{font:800 clamp(30px,5.2vw,48px)/1.08 'Baloo 2',sans-serif;margin:0;letter-spa
 .unit-u3{border-color:var(--u3Border)}
 .unit-u4{border-color:var(--u4Border)}
 .unit-u84{border-color:var(--u84Border)}
+.unit-u6{border-color:var(--u6Border)}
+.unit-u5{border-color:var(--u5Border)}
 .unit-soon{border-style:dashed;background:transparent;box-shadow:none}
 
 .u-head{padding:20px 22px 16px;color:#fff;position:relative}
 .unit-u3 .u-head{background:linear-gradient(135deg,#0b74c8 0%,#2563eb 100%)}
 .unit-u4 .u-head{background:linear-gradient(135deg,#0f7a49 0%,#15803d 100%)}
 .unit-u84 .u-head{background:linear-gradient(135deg,#4338ca 0%,#6d28d9 100%)}
+.unit-u6 .u-head{background:linear-gradient(135deg,#b45309 0%,#d97706 100%)}
+.unit-u5 .u-head{background:linear-gradient(135deg,#b91c1c 0%,#dc2626 100%)}
 
 .u-num{display:inline-block;background:#ffffff26;border:1.5px solid #ffffff44;border-radius:999px;padding:3px 11px;font:800 12.5px Nunito,sans-serif;letter-spacing:0.3px;margin-bottom:7px}
 .new-pill{position:absolute;top:16px;right:16px;background:var(--sun);color:var(--sunInk);font:800 13px 'Baloo 2',sans-serif;padding:4px 12px;border-radius:999px;box-shadow:0 3px 0 #0003}
@@ -78,12 +84,16 @@ h1{font:800 clamp(30px,5.2vw,48px)/1.08 'Baloo 2',sans-serif;margin:0;letter-spa
 .feat span{font-size:18px}
 .unit-u4 .feat{background:var(--u4Bg);border:1.5px solid var(--u4Border)}
 .unit-u84 .feat{background:var(--u84Bg);border:1.5px solid var(--u84Border)}
+.unit-u6 .feat{background:var(--u6Bg);border:1.5px solid var(--u6Border)}
+.unit-u5 .feat{background:var(--u5Bg);border:1.5px solid var(--u5Border)}
 
 .u-cta{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:16px;padding:13px 18px;font:800 18.5px 'Baloo 2',sans-serif;transition:transform .12s,filter .12s}
 .u-cta:hover{transform:translateY(-2px);filter:brightness(1.06)}
 .u-cta:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 .cta-u4{background:#12804d;color:#fff}
 .cta-u84{background:#4f46e5;color:#fff}
+.cta-u6{background:#b45309;color:#fff}
+.cta-u5{background:#dc2626;color:#fff}
 
 /* Soon card */
 .soon-box{padding:22px;display:flex;flex-direction:column;justify-content:center;gap:12px;height:100%}
@@ -95,13 +105,15 @@ h1{font:800 clamp(30px,5.2vw,48px)/1.08 'Baloo 2',sans-serif;margin:0;letter-spa
 <body>
 <div class="wrap">
 <header>
-  <p class="brand">🎓 Murat Hoca · İngilizce Platformu</p>
+  <p class="brand">🎓 Murat Hoca · DersDinliyorum Platformu</p>
   <h1>Ders Çalışma Modülleri</h1>
-  <p class="sub">Sınıfını ve üniteni seç; her ünitenin kendi dünyası, kelimeleri, oyunları ve testleri ayrı ayrı seni bekliyor!</p>
+  <p class="sub">Sınıfını ve dersini seç; her dersin kendi dünyası, oyunları, etkinlikleri ve testleri seni bekliyor!</p>
   <div class="tabs" id="gradeTabs" role="group" aria-label="Sınıf filtresi">
     <button type="button" class="tab" aria-pressed="true" data-g="all">📚 Tüm Sınıflar</button>
     <button type="button" class="tab" aria-pressed="false" data-g="8">📗 8. Sınıf (LGS)</button>
     <button type="button" class="tab" aria-pressed="false" data-g="7">📘 7. Sınıf</button>
+    <button type="button" class="tab" aria-pressed="false" data-g="6">📙 6. Sınıf</button>
+    <button type="button" class="tab" aria-pressed="false" data-g="5">📕 5. Sınıf</button>
   </div>
 </header>
 
@@ -216,6 +228,80 @@ h1{font:800 clamp(30px,5.2vw,48px)/1.08 'Baloo 2',sans-serif;margin:0;letter-spa
           </div>
           <div data-prog-keys="u3_past,u3_bio"></div>
           <a class="u-cta" style="background:var(--u3Bg);color:var(--u3);border:2px solid var(--u3Border);font-size:16px;padding:10px 14px" href="pdf/past-tense-calisma-kagidi.pdf" target="_blank">🖨️ Unit 3 Çalışma Kağıdı (PDF)</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. SINIF: AHLAK VE VATANDAŞLIK -->
+  <section class="grade-sec" data-grade="6" aria-label="6. Sınıf Modülleri">
+    <div class="grade-head">
+      <h2>📙 6. Sınıf — Ahlak ve Vatandaşlık Eğitimi</h2>
+      <span class="g-pill">1 Aktif Modül</span>
+    </div>
+    <div class="units">
+      <article class="unit unit-u6">
+        <div class="u-head">
+          <span class="new-pill">YENİ! 🌟</span>
+          <span class="u-num">6. SINIF · SEÇMELİ DERS</span>
+          <h3>⚖️ Değerler Pusulası</h3>
+          <p>Haftalık 1 ders saatine özel MEB 6 ünite rehberi, ahlaki ikilemler ve aktif vatandaşlık.</p>
+        </div>
+        <div class="u-body">
+          <div class="features">
+            <div class="feat"><span>🧭</span> MEB 6 Ünite &amp; Hikâyeler</div>
+            <div class="feat"><span>🤔</span> Sen Olsan Ne Yapardın?</div>
+            <div class="feat"><span>🃏</span> 20 Temel Kavram Kartı</div>
+            <div class="feat"><span>✅</span> Doğru / Yanlış Oyunu</div>
+            <div class="feat"><span>🌱</span> Sosyal Sorumluluk Projesi</div>
+            <div class="feat"><span>🏆</span> Değerlendirme Testi</div>
+          </div>
+          <div data-prog-keys="u6_ahlak"></div>
+          <a class="u-cta cta-u6" href="ahlak-vatandaslik.html">⚖️ Değerler Pusulasına Gir →</a>
+        </div>
+      </article>
+
+      <article class="unit unit-soon">
+        <div class="soon-box">
+          <p class="soon-title">💡 Haftalık 1 Ders Saati İçin Tasarlandı</p>
+          <p style="margin:0;color:var(--soft);font-size:14.5px;font-weight:700">Akıllı tahtada 1 ünite hikâyesi + 1 ahlaki ikilem tartışması + 5 dk hızlı oyun = akıcı ve keyifli 40 dakikalık ders!</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. SINIF: AFET BİLİNCİ -->
+  <section class="grade-sec" data-grade="5" aria-label="5. Sınıf Modülleri">
+    <div class="grade-head">
+      <h2>📕 5. Sınıf — Afet Bilinci Eğitimi</h2>
+      <span class="g-pill">1 Aktif Modül</span>
+    </div>
+    <div class="units">
+      <article class="unit unit-u5">
+        <div class="u-head">
+          <span class="new-pill">YENİ! 🌟</span>
+          <span class="u-num">5. SINIF · AFET BİLİNCİ-I</span>
+          <h3>🚨 Afet Kahramanları Akademisi</h3>
+          <p>Doğa kaynaklı afetler, afet çantası oyunu, ÇÖK-KAPAN-TUTUN, 112 ve aile afet planı.</p>
+        </div>
+        <div class="u-body">
+          <div class="features">
+            <div class="feat"><span>🌪️</span> 6 Afet Türü &amp; Öncesi-Sonrası</div>
+            <div class="feat"><span>🎒</span> Afet Çantası Hazırlama Oyunu</div>
+            <div class="feat"><span>🛡️</span> Çök-Kapan-Tutun Senaryoları</div>
+            <div class="feat"><span>📞</span> 112 Tek Numara &amp; 4 Evre</div>
+            <div class="feat"><span>🏠</span> Aile Afet Planım Kartı</div>
+            <div class="feat"><span>🏆</span> Afet Bilinci Testi</div>
+          </div>
+          <div data-prog-keys="u5_afet"></div>
+          <a class="u-cta cta-u5" href="afet-bilinci.html">🚨 Akademiye Gir →</a>
+        </div>
+      </article>
+
+      <article class="unit unit-soon">
+        <div class="soon-box">
+          <p class="soon-title">🛡️ Hayat Kurtaran Uygulamalı Ders</p>
+          <p style="margin:0;color:var(--soft);font-size:14.5px;font-weight:700">Öğrenciler çanta hazırlama oyununda eğlenerek öğrenir, hazırladıkları Aile Afet Planını eve götürüp aileleriyle paylaşır!</p>
         </div>
       </article>
     </div>

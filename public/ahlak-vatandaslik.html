@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Değerler Pusulası | 6. Sınıf Ahlak ve Vatandaşlık Eğitimi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ders-kit.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#b45309,#271507);--field:light-dark(#92400e,#3d200a);
+--card:light-dark(#ffffff,#23160d);--ink:light-dark(#24170c,#fdf4eb);--soft:light-dark(#6b5344,#d6b9a3);
+--line:light-dark(#eedbc9,#4f3320);--sun:#ffd400;--sunInk:#1b1b1b;
+--acc:light-dark(#b45309,#fbbf24);--accBg:light-dark(#fef3c7,#3d240b);
+--ok:light-dark(#0f766e,#5eead4);--okBg:light-dark(#ccfbf1,#113838);
+--bad:light-dark(#be123c,#fda4af);--badBg:light-dark(#ffe4e6,#4a1525);
+--blue:light-dark(#1d4ed8,#93c5fd);--blueBg:light-dark(#eff6ff,#16294a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(18px,4vw,38px) max(4vw,14px) 52px}
+header{color:#fff;margin-bottom:16px}
+.brand{display:inline-block;margin:0 0 10px;background:var(--sun);color:var(--sunInk);font:800 18px/1 'Baloo 2',sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 4px 0 #0002}
+h1{font:800 clamp(28px,5vw,46px)/1.05 'Baloo 2',sans-serif;margin:0;text-wrap:balance}
+h1 span{color:var(--sun)}
+.sub{margin:6px 0 0;color:#fef3c7;font-weight:700;max-width:72ch}
+.sub a{color:var(--sun);font-weight:800}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:8px;scroll-snap-type:x mandatory}
+.steps a{flex:none;scroll-snap-align:start;text-decoration:none;color:#fff;background:var(--field);border:3px solid transparent;border-radius:999px;padding:8px 15px;font-weight:800;font-size:15px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.steps a[aria-current=true]{background:var(--sun);color:var(--sunInk);border-color:#fff}
+.lvl{background:var(--card);border-radius:26px;padding:clamp(18px,4vw,34px);box-shadow:0 18px 0 -6px #00000026}
+h2{font:800 clamp(24px,4vw,34px)/1.1 'Baloo 2',sans-serif;margin:0 0 6px;text-wrap:balance}
+h3{font:800 22px/1.2 'Baloo 2',sans-serif;margin:22px 0 8px}
+.kick{color:var(--soft);font-weight:800;margin:0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font:800 15px Nunito,sans-serif;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.go{font:800 18px 'Baloo 2',sans-serif;background:var(--sun);color:var(--sunInk);border:0;border-radius:14px;padding:10px 22px;cursor:pointer;min-height:48px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.go.ghost{background:transparent;color:var(--ink);border:3px solid var(--line)}
+.go.ok{background:#0f766e;color:#fff}
+.go.bad{background:#be123c;color:#fff}
+.go:disabled{opacity:.45;cursor:default}
+.mean{font-size:15px;color:var(--soft)}
+
+/* Weekly Unit Cards */
+.u-detail{margin-top:12px;border:3px solid var(--acc);border-radius:22px;padding:18px 20px;background:var(--accBg)}
+.u-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.u-box{background:var(--card);border:2px solid var(--line);border-radius:15px;padding:12px 15px}
+.u-box b{display:block;font:800 17px 'Baloo 2',sans-serif;color:var(--acc);margin-bottom:4px}
+.discuss{background:var(--blueBg);border:2px solid var(--blue);border-radius:16px;padding:13px 16px;margin-top:10px}
+.discuss b{display:block;color:var(--blue);font:800 18px 'Baloo 2',sans-serif;margin-bottom:4px}
+.story{background:var(--card);border-left:5px solid var(--acc);border-radius:12px;padding:12px 16px;margin-top:10px;font-size:16px}
+
+/* Dilemma Cards */
+.dil-stage{background:var(--accBg);border-radius:22px;padding:clamp(18px,4vw,28px);margin-top:12px}
+.dil-box{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:18px 20px;margin:10px 0}
+.dil-title{font:800 22px/1.2 'Baloo 2',sans-serif;color:var(--acc);margin:0 0 6px}
+.dil-opts{display:grid;gap:8px;margin-top:12px}
+.dil-btn{font:800 16px/1.35 Nunito,sans-serif;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:14px;padding:11px 15px;cursor:pointer;text-align:left}
+.dil-btn:hover:not(:disabled){border-color:var(--acc)}
+.dil-btn.best{background:var(--okBg);border-color:var(--ok);color:var(--ok)}
+.dil-btn.warn{background:var(--badBg);border-color:var(--bad);color:var(--bad)}
+.dil-fb{margin-top:12px;padding:12px 15px;border-radius:14px;background:var(--okBg);font-weight:700;display:none}
+
+/* Concept Cards */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin:12px 0}
+.vc{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;min-height:92px;padding:12px;cursor:pointer;font:800 18px/1.2 'Baloo 2',sans-serif;display:grid;place-items:center;text-align:center}
+.vc small{display:block;font:700 13px Nunito,sans-serif;color:var(--soft);margin-top:4px}
+.vc[aria-pressed=true]{background:var(--okBg);border-color:var(--ok);color:var(--ok)}
+.slide{background:var(--accBg);border-radius:24px;padding:clamp(18px,4vw,32px);text-align:center;margin-top:10px}
+.sTop{display:flex;justify-content:space-between;gap:10px;font-weight:800;color:var(--soft);font-size:15px}
+.sEn{font:800 clamp(32px,7vw,58px)/1.08 'Baloo 2',sans-serif;color:var(--acc);margin:20px 0 10px}
+.sTr{font:700 clamp(18px,3.2vw,24px)/1.35 Nunito,sans-serif;min-height:56px;margin-bottom:20px;background:var(--card);border-radius:16px;padding:12px 18px;display:inline-block;max-width:640px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+
+/* Game & Quiz */
+.game-stage{background:var(--accBg);border-radius:22px;padding:clamp(18px,4vw,28px);text-align:center;margin-top:12px}
+.game-hud{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-weight:800;color:var(--soft);margin-bottom:12px}
+.game-card{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:20px 18px;margin:10px auto;max-width:660px}
+.big-prompt{font:800 clamp(20px,3.5vw,27px)/1.25 'Baloo 2',sans-serif;margin:6px 0}
+.game-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px}
+
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+input[type=text],select{font:700 16.5px Nunito,sans-serif;padding:9px 14px;border-radius:12px;border:3px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;width:100%}
+label{font-weight:800;font-size:15px;color:var(--soft);display:grid;gap:4px}
+.out{background:var(--okBg);border:3px dashed var(--ok);border-radius:18px;padding:18px 20px;font-size:17px;line-height:1.7;margin-top:12px}
+
+.q{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.q p{margin:0 0 8px;font:800 18.5px/1.3 'Baloo 2',sans-serif}
+.opt{font:800 16px/1.25 'Baloo 2',sans-serif;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:8px 16px;cursor:pointer;min-height:44px;margin:0 8px 8px 0;text-align:left}
+.opt.right{background:var(--okBg);color:var(--ok);border-color:var(--ok)}.opt.wrong{background:var(--badBg);color:var(--bad);border-color:var(--bad)}
+.fb{font-weight:700;color:var(--soft);margin-top:4px}
+.score{font:800 28px 'Baloo 2',sans-serif;text-align:center;margin-top:12px}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="brand">Murat Hoca · 6. Sınıf ⚖️</p>
+  <h1>Ahlak ve Vatandaşlık: <span>Değerler Pusulası</span></h1>
+  <p class="sub">Haftalık 1 ders saatine özel MEB 6 ünite rehberi, sınıf içi ahlaki ikilemler ve aktif vatandaşlık! · <a href="index.html">← Tüm Modüller</a></p>
+</header>
+<nav class="steps" id="steps" aria-label="Bölümler"></nav>
+<main class="lvl" id="lvl" aria-live="polite"></main>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- 1. MEB 6 ÜNİTE REHBERİ ---------- */
+const UNITS=[
+  {id:'u1',num:'1. Ünite',title:'Birey ve Ahlak',emoji:'🧭',
+   summary:'Ahlak, insanın doğru ile yanlışı ayırt edip kendi iradesiyle iyiyi seçmesidir. Vicdan, içimizdeki pusuladır; kimse görmese bile doğruyu yapmamızı sağlar.',
+   keys:['Ahlak, Erdem, Vicdan, Edep, Mizaç','İyi ve kötüyü ayırt etme','Karar verirken ahlaki sorumluluk alma'],
+   story:'📜 Kısa Örnek: Bir pazarcı terazisinin 50 gram fazla tarttığını fark eder. Kimse bilmese de teraziyi hemen tamir ettirir ve o gün alışveriş yapan komşularından helallik ister. İşte vicdan, "kimse görmüyor" dediğimiz anda bile doğruyu seçmektir.',
+   q:'💬 Haftanın Sınıf Tartışması: "Kimsenin seni görmediği bir anda doğru davranmak neden zordur ama neden değerlidir?"'},
+  {id:'u2',num:'2. Ünite',title:'Toplum ve Ahlak',emoji:'🤝',
+   summary:'İnsan tek başına değil toplum içinde yaşar. Kültürümüz, ailemiz, selamlaşma, misafirperverlik ve yardımlaşma geleneklerimiz güzel ahlakı büyütür.',
+   keys:['Ortak fayda bilinci','Kültür ve sosyal çevrenin etkisi','Örnek şahsiyetler ve toplumsal güven'],
+   story:'📜 Kısa Örnek: Eskiden mahallelerde "zimem defteri" geleneği vardı; durumu iyi olanlar bakkala girer, tanımadığı komşularının borçlarını gizlice öderdi. Ne veren övünür ne de alan mahcup olurdu.',
+   q:'💬 Haftanın Sınıf Tartışması: "Sınıfımızda güven ve saygı ortamını güçlendirmek için hangi 3 kuralı hep birlikte koymalıyız?"'},
+  {id:'u3',num:'3. Ünite',title:'Ortak Yaşam',emoji:'🏘️',
+   summary:'Okul, apartman, park ve toplu taşıma hepimizin ortak evidir. Kurallar özgürlüğümüzü kısıtlamak için değil, herkesin huzurla yaşaması için vardır.',
+   keys:['Komşuluk ve okul kuralları','Ortak alanları temiz ve sessiz kullanma','Sorunları kavga değil iletişimle çözme'],
+   story:'📜 Kısa Örnek: Aynı apartmanda yaşayan iki komşudan biri gece geç saatte yüksek sesle müzik dinleyince yan dairedeki hasta dede uyuyamaz. Empati kurup kulaklık takmak, ortak yaşama saygının en basit örneğidir.',
+   q:'💬 Haftanın Sınıf Tartışması: "Okulumuzdaki ortak alanlarda (kantin, koridor, bahçe) en çok hangi sorunla karşılaşıyoruz ve nasıl çözebiliriz?"'},
+  {id:'u4',num:'4. Ünite',title:'Evrensel Ahlak',emoji:'🌍',
+   summary:'Dürüstlük, adalet, merhamet ve doğayı korumak sadece bir ülkenin değil, tüm insanlığın ortak değeridir. Bilimde, sanatta ve sporda (Fair Play) etik kurallar geçerlidir.',
+   keys:['Sporda Fair Play (Adil Oyun)','Bilim ve sanatta emeğe saygı (intihal yapmama)','Doğal kaynakları koruma ve israftan kaçınma'],
+   story:'📜 Kısa Örnek: Bir koşu yarışında öndeki sporcu sakatlanınca arkasındaki rakibi birinciliği bırakıp onu kolundan tutarak bitiş çizgisine birlikte yürür. Madalyadan daha değerli olan şey: Fair Play!',
+   q:'💬 Haftanın Sınıf Tartışması: "Bir maçı hileyle kazanmak mı, yoksa dürüstçe oynayıp kaybetmek mi daha onurludur? Neden?"'},
+  {id:'u5',num:'5. Ünite',title:'Vatandaşlık',emoji:'🇹🇷',
+   summary:'Vatandaşlık bir devlete hukuki ve gönül bağıyla ait olmaktır. Devlet bize eğitim, sağlık, güvenlik sunar; biz de kurallara uyarak, kamu malını koruyarak ve görevlerimizi yaparak karşılık veririz.',
+   keys:['Hak ve ödev dengesi','Kamu hizmetleri ve kamu malını koruma','Hukuka ve demokratik kurallara saygı'],
+   story:'📜 Kısa Örnek: Okuldaki sıralar, parktaki banklar ve kütüphanedeki kitaplar hepimizin ödediği vergilerle alınır. Bir sıraya zarar vermek aslında kendi ortak malımıza zarar vermektir.',
+   q:'💬 Haftanın Sınıf Tartışması: "Devletin bize sunduğu 3 temel hizmet ve bizim vatandaş olarak 3 temel görevimiz nelerdir?"'},
+  {id:'u6',num:'6. Ünite',title:'Vatandaş Olarak Ben',emoji:'🌱',
+   summary:'Aktif vatandaş olmak için 18 yaşını beklemeye gerek yok! Çocuk olarak da haklarını bilmek, okul kulüplerine katılmak, gönüllü olmak ve çevrendeki bir sorunu çözmek senin elinde.',
+   keys:['Çocuk hakları ve sorumlulukları','Gönüllülük ve okul kulüplerine katılım','Toplumsal ihtiyaçlara proje üretme'],
+   story:'📜 Kısa Örnek: 6. sınıf öğrencileri okul bahçesinde atık piller için kutu olmadığını fark eder. Müdürlükle konuşup her kata pil kutusu koyar ve 1 ayda 400 atık pilin doğaya karışmasını önlerler.',
+   q:'💬 Haftanın Sınıf Tartışması: "Bu hafta okulda veya mahallemizde tek bir şeyi iyileştirebilsen, neyi değiştirirdin?"'}
+];
+
+/* ---------- 2. AHLAKİ İKİLEMLER (SEN OLSAN NE YAPARDIN?) ---------- */
+const DILEMMAS=[
+  {title:'🥪 Kantin Sırası İkilemi',
+   text:'Teneffüs çok kısa ve kantin sırası uzun. En yakın arkadaşın en önde ve sana "Gel yanıma, kimse fark etmez!" diye işaret ediyor. Ne yaparsın?',
+   opts:[
+     {t:'Sıranın sonuna geçerim; arkadaşlarımın hakkına girmek istemem.',best:true,fb:'⚖️ Adalet ve Hakkaniyet! Başkalarının sırasına saygı duymak gerçek dürüstlüktür.'},
+     {t:'Kimse görmeden öne geçerim, zaten zil çalacak.',best:false,fb:'⚠️ Acelemiz olsa da başkasının hakkını almak ortak yaşam kurallarına aykırıdır.'},
+     {t:'Arkadaşıma da "Sen de çık, başka zaman alırız" diye kızarım.',best:false,fb:'💡 Kızmak yerine nazikçe "Sıramı bekleyeceğim, teşekkürler" demek en güzel duruştur.'}
+   ]},
+  {title:'💵 Parkta Bulunan 200 TL',
+   text:'Okul çıkışı parkta yürürken bankın altında 200 TL buldun. Çevrede kimse yok. Ne yaparsın?',
+   opts:[
+     {t:'Etrafa sorarım, sahibi çıkmazsa güvenlik görevlisine veya okul idaresine teslim ederim.',best:true,fb:'💎 Dürüstlük ve Emanet Bilinci! Sahibi olmayan bir para bize ait değildir; onu sahibine ulaştırmaya çalışmak büyük erdemdir.'},
+     {t:'Kimse görmediğine göre cebime atarım.',best:false,fb:'⚠️ Vicdan, kimse görmese bile doğru olanı yapmayı gerektirir.'},
+     {t:'Arkadaşlarımla hemen dondurma alıp yeriz.',best:false,fb:'⚠️ Belki o para bir öğrencinin haftalık harçlığı ya da bir ailenin ihtiyacıydı — empati kuralım!'}
+   ]},
+  {title:'📱 Sınıf Grubunda Alay',
+   text:'Sınıfın mesajlaşma grubunda birkaç kişi yeni gelen bir arkadaşınızla dalga geçiyor. Kimse ses çıkarmıyor. Ne yaparsın?',
+   opts:[
+     {t:'Bunun kırıcı olduğunu nazikçe yazar, yeni arkadaşımın yanında dururum.',best:true,fb:'🛡️ Empati ve Dijital Vatandaşlık! Zorbalığa sessiz kalmamak cesaret ve güzel ahlaktır.'},
+     {t:'Ben de gülücük atarım ki gruptan dışlanmayayım.',best:false,fb:'⚠️ Bir başkasının üzülmesine ortak olmak dijital zorbalıktır.'},
+     {t:'Hiçbir şey yazmam ama ekran görüntüsü alıp başka gruba atarım.',best:false,fb:'⚠️ Olayı yaymak sorunu büyütür; doğru olan durdurmak ve gerekirse öğretmene bildirmektir.'}
+   ]},
+  {title:'⚽ Maçta Görünmeyen Dokunuş (Fair Play)',
+   text:'Sınıflar arası turnuvanın son dakikasında top senden dışarı çıktı ama hakem görmedi ve korneri sizin takıma verdi. Ne yaparsın?',
+   opts:[
+     {t:'Hakeme gidip topun benden çıktığını dürüstçe söylerim.',best:true,fb:'🏆 Fair Play (Adil Oyun)! Dürüstlük, kazanılan bir golden çok daha değerlidir.'},
+     {t:'Sesimi çıkarmam, hakem görseydi.',best:false,fb:'⚠️ Evrensel spor ahlakı (Fair Play), haksız avantajı kabul etmemeyi gerektirir.'},
+     {t:'Rakip takım itiraz ederse onlarla tartışırım.',best:false,fb:'⚠️ Gerçeği bilerek tartışmak hem adalete hem sportmenliğe zarar verir.'}
+   ]},
+  {title:'📝 Ödevde Kopyala-Yapıştır',
+   text:'Sunum ödevin yarın teslim edilecek. İnternetten bir yazıyı hiç okumadan kopyalayıp adını yazmak çok kolay görünüyor. Ne yaparsın?',
+   opts:[
+     {t:'Kendi cümlelerimle özetler, yararlandığım kaynağı da altına yazarım.',best:true,fb:'📚 Bilim ve Emek Etiği! Başkasının emeğini kendininmiş gibi göstermemek (intihal yapmamak) dürüstlüktür.'},
+     {t:'Tamamını kopyalarım, öğretmen nasıl olsa anlamaz.',best:false,fb:'⚠️ Kopyala-yapıştır hem emeğe saygısızlıktır hem de öğrenmeni engeller.'},
+     {t:'Ödevi hiç yapmam, bahaneyle geçiştiririm.',best:false,fb:'⚠️ Sorumluluk bilinci, görevimizi elimizden gelen en iyi şekilde yapmaktır.'}
+   ]},
+  {title:'💧 Açık Kalan Musluk',
+   text:'Okul lavabosunda bir musluğun boşa aktığını gördün ama sen açmadın. Ders zili de çalmak üzere. Ne yaparsın?',
+   opts:[
+     {t:'Hemen musluğu kapatırım; su hepimizin ortak kaynağıdır.',best:true,fb:'🌍 Evrensel Sorumluluk ve İsraftan Kaçınma! "Ben açmadım" dememek aktif vatandaşlıktır.'},
+     {t:'Ben açmadım, nöbetçi öğrenci kapatsın der çıkarım.',best:false,fb:'⚠️ Ortak kaynakları korumak herkesin sorumluluğudur.'},
+     {t:'Görmezden gelip koşarak sınıfa giderim.',best:false,fb:'⚠️ Sadece 2 saniyelik bir hareketle litrelerce suyu kurtarabilirsin!'}
+   ]}
+];
+
+/* ---------- 3. TEMEL KAVRAMLAR (20 KAVRAM) ---------- */
+const CONCEPTS=[
+  ['Ahlak','İnsanın iyi ve kötüyü ayırt ederek doğru davranışlarda bulunmasını sağlayan değerler bütünü.'],
+  ['Erdem','Dürüstlük, adalet, cesaret, merhamet gibi güzel huyların davranışa dönüşmüş hâli.'],
+  ['Vicdan','İnsanın kendi davranışlarını iyilik ve doğruluk açısından yargılayan iç pusulası.'],
+  ['Empati','Kendini başkasının yerine koyarak onun duygu ve düşüncelerini anlamaya çalışmak.'],
+  ['Adalet','Herkese hakkını vermek, ayrım yapmadan eşit ve hakkaniyetli davranmak.'],
+  ['Sorumluluk','Üstlenilen görevleri yerine getirmek ve davranışlarının sonuçlarını kabullenmek.'],
+  ['Edep / Nezaket','Toplum içinde ölçülü, saygılı ve kibar davranma bilinci.'],
+  ['Ortak Fayda','Sadece kendini değil, tüm toplumun iyiliğini ve huzurunu gözetmek.'],
+  ['Etik','Bilim, spor, meslek ve günlük yaşamda uyulması gereken ahlaki ilkeler.'],
+  ['Fair Play','Sporda kurallara, rakibe ve hakeme saygı göstererek dürüstçe yarışmak.'],
+  ['İsraf','Su, elektrik, yemek veya zaman gibi kaynakları gereksiz yere tüketmek.'],
+  ['Vatandaşlık','Bir devlete hukuki ve gönül bağıyla bağlı olma, hak ve ödevlere sahip olma durumu.'],
+  ['Hak','Yasaların ve insan olmanın bireye tanıdığı özgürlük ve yetkiler (eğitim hakkı vb.).'],
+  ['Ödev / Görev','Vatandaş olarak topluma ve devlete karşı yerine getirmemiz gereken sorumluluklar.'],
+  ['Kamu Malı','Okul, park, yol, hastane gibi tüm vatandaşların ortak kullanımına ait mallar.'],
+  ['Aktif Vatandaş','Sorunlara seyirci kalmayıp çözüm üreten, gönüllü faaliyetlere katılan bilinçli birey.'],
+  ['Gönüllülük','Karşılık beklemeden toplum, doğa veya ihtiyaç sahipleri için emek vermek.'],
+  ['Dijital Vatandaşlık','İnternette ve sosyal medyada saygılı, güvenli ve sorumlu davranmak.'],
+  ['İntihal','Başkasının yazısını veya emeğini kaynak göstermeden kendininmiş gibi sunmak.'],
+  ['Hoşgörü','Farklı düşünce ve özelliklere sahip insanlara saygı ve anlayışla yaklaşmak.']
+];
+
+/* ---------- 4. DOĞRU / YANLIŞ OYUNU ---------- */
+const TF=[
+  ['Vicdan, kimse bizi görmese bile doğru olanı yapmamızı sağlar.',true,'Doğru! Vicdan içimizdeki ahlak pusulasıdır.'],
+  ['Sporda önemli olan ne olursa olsun kazanmaktır; kural ihlali sorun olmaz.',false,'Yanlış! Sporda dürüstlük ve Fair Play her şeyden önemlidir.'],
+  ['Okul sıraları ve parktaki banklar kamu malıdır; korumak hepimizin görevidir.',true,'Doğru! Kamu malları tüm vatandaşların ortak emeğidir.'],
+  ['İnternette anonim olduğumuz için başkalarına kırıcı yorum yapabiliriz.',false,'Yanlış! Dijital ortamda da ahlak ve saygı kuralları geçerlidir.'],
+  ['Haklarımızı kullanırken başkalarının haklarına zarar vermemeliyiz.',true,'Doğru! Özgürlüğümüz başkasının hakkının başladığı yerde biter.'],
+  ['Aktif vatandaş olmak için 18 yaşına gelmeyi beklemek gerekir.',false,'Yanlış! Çocuk olarak da gönüllü projelere ve okul kulüplerine katılabiliriz.'],
+  ['Boşa akan bir musluğu kapatmak evrensel ahlak ve çevre sorumluluğudur.',true,'Doğru! Doğal kaynakları korumak tüm insanlığa karşı sorumluluğumuzdur.'],
+  ['Başkasının hazırladığı ödevi kaynak göstermeden kopyalamak etiktir.',false,'Yanlış! Bu intihaldir ve emeğe saygısızlıktır.'],
+  ['Empati kurmak ortak yaşamda çıkan sorunları azaltır.',true,'Doğru! Kendimizi başkasının yerine koyunca daha anlayışlı oluruz.'],
+  ['Kurallar sadece özgürlüğümüzü kısıtlamak için vardır.',false,'Yanlış! Kurallar herkesin güven ve huzur içinde yaşaması içindir.']
+];
+
+/* ---------- 5. DEĞERLENDİRME TESTİ (15 SORU) ---------- */
+const TEST_Q=[
+  ['Kimse görmese bile bulduğu parayı sahibine ulaştırmaya çalışan bir öğrencide hangi değer öne çıkar?',['Dürüstlük ve vicdan','İsraf','Bencillik'],'Doğruyu gizlice de seçmek dürüstlük ve vicdan göstergesidir.'],
+  ['Kendimizi başkasının yerine koyarak onun duygularını anlamaya ne denir?',['Empati','İntihal','Tüketim'],'Empati = kendini başkasının yerine koyma becerisi.'],
+  ['Sporda hakeme ve rakibe saygı göstererek dürüstçe oynamaya ne ad verilir?',['Fair Play (Adil Oyun)','Kamu hizmeti','Gönüllülük'],'Fair Play = spor ahlakı / adil oyun.'],
+  ['Aşağıdakilerden hangisi "ortak yaşam" kurallarına uygun bir davranıştır?',['Apartmanda gece yüksek ses çıkarmamak','Parktaki çiçekleri koparmak','Kantin sırasında öne geçmek'],'Komşuların huzuruna saygı göstermek ortak yaşam kuralıdır.'],
+  ['Devletin tüm vatandaşlar için sunduğu okul, park, kütüphane gibi alanlara ne denir?',['Kamu malı','Özel mülk','Ticari ürün'],'Herkesin ortak kullanımındaki devlet malları kamu malıdır.'],
+  ['Aşağıdakilerden hangisi bir "evrensel ahlak" sorumluluğudur?',['Doğal kaynakları israf etmeden kullanmak','Sadece kendi arkadaşlarına adil davranmak','Kuralları sadece polis varken uygulamak'],'Doğayı ve kaynakları korumak tüm insanlığın ortak sorumluluğudur.'],
+  ['İnternetten bulduğu bir metni kaynak göstermeden kendi ödevi gibi sunmak hangi kurala aykırıdır?',['Bilim ve emek etiğine','Trafik kurallarına','Spor kurallarına'],'Başkasının emeğini kaynak göstermeden almak (intihal) etik dışıdır.'],
+  ['Aşağıdakilerden hangisi "aktif vatandaşlık" örneğidir?',['Okulda atık pil toplama kampanyası başlatmak','Çevredeki sorunları görmezden gelmek','Hiçbir kulübe katılmamak'],'Sorunlara çözüm üreten ve gönüllü katılan kişi aktif vatandaştır.'],
+  ['Vatandaşlık ilişkisinde aşağıdakilerden hangisi doğrudur?',['Hem haklarımız hem de görevlerimiz vardır.','Sadece haklarımız vardır, görevimiz yoktur.','Sadece yetişkinlerin hakkı vardır.'],'Vatandaşlık hak ve sorumlulukların dengesidir.'],
+  ['Sosyal medyada bir arkadaşıyla alay edilmesine karşı çıkan bir öğrenci hangi bilinci göstermiştir?',['Dijital vatandaşlık ve empati','İsraf','Kural ihlali'],'Dijital ortamda saygılı ve koruyucu olmak dijital vatandaşlıktır.']
+];
+
+function mountQuiz(id,gen,msg){
+  const el=document.getElementById(id);if(!el)return;let items,ok,done;
+  const render=()=>{items=typeof gen==='function'?gen():gen;ok=0;done=0;
+    el.innerHTML=items.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${esc(q[0])}</p><div>${shuf(q[1]).map(o=>`<button type="button" class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('')+`<div class="score"></div><div class="nav" style="justify-content:center"><button type="button" class="go ghost" data-again>Baştan çöz</button></div>`};
+  el.addEventListener('click',e=>{if(e.target.closest('[data-again]')){render();el.scrollIntoView({block:'start'});return}
+    const b=e.target.closest('.opt');if(!b)return;b.blur();const box=b.closest('.q');if(box.dataset.done)return;box.dataset.done=1;done++;
+    const q=items[+box.dataset.i],right=b.dataset.o===q[1][0];if(right)ok++;
+    box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===q[1][0])x.classList.add('right')});if(!right)b.classList.add('wrong');
+    box.querySelector('.fb').textContent=(right?'✅ Doğru! ':'❌ Doğrusu: '+q[1][0]+'. ')+q[2];
+    if(done===items.length){const r=ok/items.length;el.querySelector('.score').textContent=`${ok} / ${items.length} · ${r===1?(msg||'Değerler Şampiyonu! 🏆'):r>=.75?'Harika gidiyorsun! 🌟':'Bir tur daha deneyelim!'}`}});
+  render();
+}
+
+const SEC=[
+{id:'uniteler',name:'1. 🧭 6 Ünite Rehberi',title:'MEB 6. Sınıf Ahlak ve Vatandaşlık',kick:'Haftalık 1 ders saatine uygun ünite rehberi',
+ html:()=>`<p>İşlemek istediğin üniteyi seç; <b>konu özeti</b>, <b>örnek hikâye</b> ve <b>sınıf tartışma sorusu</b> hemen tahtaya gelsin!</p>
+ <div class="chips" id="uTabs">${UNITS.map((u,i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-u="${u.id}">${u.emoji} ${esc(u.num)}: ${esc(u.title)}</button>`).join('')}</div>
+ <div id="uView"></div>`,
+ init(){
+   const show=id=>{
+     const u=UNITS.find(x=>x.id===id);
+     document.querySelectorAll('#uTabs .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.u===id));
+     document.getElementById('uView').innerHTML=`<div class="u-detail">
+       <h3 style="margin:0 0 6px">${u.emoji} ${esc(u.num)} — ${esc(u.title)}</h3>
+       <p style="margin:0 0 10px;font-weight:700">${esc(u.summary)}</p>
+       <div class="u-grid">${u.keys.map((k,i)=>`<div class="u-box"><b>Kazanım ${i+1}</b>${esc(k)}</div>`).join('')}</div>
+       <div class="story">${esc(u.story)}</div>
+       <div class="discuss"><b>Sınıf İçi Tartışma (5–10 dk)</b>${esc(u.q)}</div>
+     </div>`;
+   };
+   document.getElementById('uTabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)show(b.dataset.u)});
+   show(UNITS[0].id);
+ }},
+
+{id:'ikilemler',name:'2. 🤔 Sen Olsan?',title:'Sen Olsan Ne Yapardın? (Ahlaki İkilemler)',kick:'Sınıfta birlikte oyla, tartış ve değer pusulasını gör!',
+ html:()=>`<p>Her hafta derste 1–2 ikilemi tahtada açıp öğrencilere oylatabilir, ardından nedenlerini tartışabilirsiniz.</p><div id="dilWrap"></div>`,
+ init(){
+   let idx=0;
+   const draw=()=>{
+     const d=DILEMMAS[idx];
+     document.getElementById('dilWrap').innerHTML=`<div class="dil-stage">
+       <div class="game-hud"><span>İkilem ${idx+1} / ${DILEMMAS.length}</span><span>💬 Önce sınıfla tartış, sonra seç!</span></div>
+       <div class="dil-box">
+         <h3 class="dil-title">${esc(d.title)}</h3>
+         <p style="font-size:18px;font-weight:700;margin:6px 0">${esc(d.text)}</p>
+         <div class="dil-opts">${shuf(d.opts).map((o,i)=>`<button type="button" class="dil-btn" data-best="${o.best}" data-fb="${esc(o.fb)}">${['A','B','C'][i]}) ${esc(o.t)}</button>`).join('')}</div>
+         <div class="dil-fb" id="dilFb"></div>
+       </div>
+       <div class="nav"><button type="button" class="go ghost" id="dPrev"${idx===0?' disabled':''}>← Önceki</button><button type="button" class="go" id="dNext"${idx===DILEMMAS.length-1?' disabled':''}>Sonraki İkilem →</button></div>
+     </div>`;
+   };
+   document.getElementById('dilWrap').addEventListener('click',e=>{
+     if(e.target.id==='dPrev'&&idx>0){idx--;draw();return}
+     if(e.target.id==='dNext'&&idx<DILEMMAS.length-1){idx++;draw();return}
+     const b=e.target.closest('.dil-btn');if(!b)return;
+     document.querySelectorAll('.dil-btn').forEach(x=>{x.classList.remove('best','warn');if(x.dataset.best==='true')x.classList.add('best')});
+     if(b.dataset.best!=='true')b.classList.add('warn');
+     const fb=document.getElementById('dilFb');fb.style.display='block';fb.textContent=b.dataset.fb;
+   });
+   draw();
+ }},
+
+{id:'kavramlar',name:'3. 🃏 Kavram Kartları',title:'20 Temel Ahlak ve Vatandaşlık Kavramı',kick:'Slayt modu ve çevirmeli kartlar',
+ html:()=>`<div class="chips" id="cm"><button type="button" class="chip" aria-pressed="true" data-m="seq">📽️ Slayt Modu</button><button type="button" class="chip" aria-pressed="false" data-m="flip">🃏 Çevirmeli Kartlar</button></div><div id="cBody"></div>`,
+ init(){
+   let i=0,mode='seq';const body=document.getElementById('cBody');
+   const draw=()=>{
+     if(mode==='seq'){
+       const [k,v]=CONCEPTS[i];
+       body.innerHTML=`<div class="slide"><div class="sTop"><span>Temel Kavram</span><b>${i+1} / ${CONCEPTS.length}</b></div><div class="sEn">${esc(k)}</div><div class="sTr">${esc(v)}</div><div class="bar"><i style="width:${(i+1)/CONCEPTS.length*100}%"></i></div></div>
+       <div class="nav"><button type="button" class="go ghost" id="cPrev"${i===0?' disabled':''}>← Önceki</button><button type="button" class="go" id="cNext"${i===CONCEPTS.length-1?' disabled':''}>Sonraki →</button></div>`;
+     }else{
+       body.innerHTML=`<p>Kavrama tıkla, açıklamasını gör!</p><div class="vgrid">${CONCEPTS.map(([k,v])=>`<button type="button" class="vc" aria-pressed="false" data-k="${esc(k)}" data-v="${esc(v)}">${esc(k)}</button>`).join('')}</div>`;
+     }
+   };
+   body.addEventListener('click',e=>{
+     if(e.target.id==='cPrev'&&i>0){i--;draw()}
+     if(e.target.id==='cNext'&&i<CONCEPTS.length-1){i++;draw()}
+     const c=e.target.closest('.vc');
+     if(c){const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);c.innerHTML=on?`<b>${esc(c.dataset.k)}</b><small>${esc(c.dataset.v)}</small>`:esc(c.dataset.k)}
+   });
+   document.getElementById('cm').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;mode=c.dataset.m;document.querySelectorAll('#cm .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));draw()});
+   draw();
+ }},
+
+{id:'oyun',name:'4. ✅ Doğru / Yanlış',title:'Ortak Yaşam & Vatandaşlık Oyunu',kick:'Hızlı sınıf içi değerlendirme oyunu',
+ html:()=>`<p>Ekrandaki cümle ahlak ve vatandaşlık kurallarına göre <b>✅ DOĞRU</b> mu, <b>❌ YANLIŞ</b> mı?</p><div id="tfBox"></div>`,
+ init(){
+   let deck,idx,score,locked;const box=document.getElementById('tfBox');
+   const start=()=>{deck=shuf(TF);idx=0;score=0;locked=false;render()};
+   const render=()=>{
+     if(idx>=deck.length){box.innerHTML=`<div class="game-stage"><div style="font-size:52px">⚖️</div><h3 style="margin:6px 0">${score>=8?'🏆 Bilinçli Vatandaş Rozeti!':'🌱 Güzel Deneme!'}</h3><p class="score">${score} / ${deck.length} doğru!</p><button type="button" class="go" id="tfAg">Tekrar oyna ↻</button></div>`;return}
+     const [txt]=deck[idx];
+     box.innerHTML=`<div class="game-stage"><div class="game-hud"><span>Soru ${idx+1} / ${deck.length}</span><span>⭐ Puan: ${score}</span></div><div class="bar"><i style="width:${idx/deck.length*100}%"></i></div><div class="game-card"><div class="big-prompt">${esc(txt)}</div><div class="game-btns"><button type="button" class="go ok" data-a="1">✅ DOĞRU</button><button type="button" class="go bad" data-a="0">❌ YANLIŞ</button></div><div class="fb" id="tfFb" style="margin-top:12px;min-height:24px"></div></div></div>`;
+   };
+   box.addEventListener('click',e=>{
+     if(e.target.id==='tfAg'){start();return}
+     const b=e.target.closest('[data-a]');if(!b||locked)return;
+     locked=true;const [,ans,tip]=deck[idx],ok=(b.dataset.a==='1')===ans;if(ok)score++;
+     document.getElementById('tfFb').textContent=(ok?'🎉 ':'❌ ')+tip;
+     setTimeout(()=>{idx++;locked=false;render()},1300);
+   });
+   start();
+ }},
+
+{id:'proje',name:'5. 🌱 Proje Tasarla',title:'Aktif Vatandaşlık Projemi Tasarlıyorum',kick:'6. Ünite — Vatandaş Olarak Ben',
+ html:()=>`<p>Okulunda veya mahallende fark ettiğin bir ihtiyacı seç ve kendi <b>Sosyal Sorumluluk Proje Kartını</b> oluştur!</p>
+ <div class="form">
+   <label>Öğrenci / Grup Adı<input type="text" id="p_who" value="6-A Değerler Ekibi"></label>
+   <label>Çözmek istediğimiz sorun<select id="p_prob"><option value="okul bahçesinde atık ve çöp sorunu">Okul bahçesinde çöp / geri dönüşüm</option><option value="sokak hayvanlarının su ve mama ihtiyacı">Sokak hayvanları için su ve mama</option><option value="okulda su ve elektrik israfı">Su ve elektrik israfını önleme</option><option value="kitap paylaşımı ve okuma köşesi ihtiyacı">Sınıf kitap paylaşım köşesi</option></select></label>
+   <label>İlk adımımız<input type="text" id="p_s1" value="afiş hazırlayıp tüm sınıflara duyuru yapmak"></label>
+   <label>Uygulama adımı<input type="text" id="p_s2" value="her hafta nöbetçi gönüllülerle kontrol etmek"></label>
+ </div>
+ <div class="out" id="p_out"></div>
+ <div class="nav"><button type="button" class="go" id="p_cp">📋 Proje Kartını Kopyala</button><span class="mean" id="p_msg"></span></div>`,
+ init(){
+   const g=id=>document.getElementById(id).value.trim();
+   const build=()=>{document.getElementById('p_out').innerHTML=`🌱 <b>AKTİF VATANDAŞLIK PROJE KARTI</b><br><b>Ekip:</b> ${esc(g('p_who')||'6. Sınıf Ekibi')}<br><b>Hedefimiz:</b> Çevremizdeki <b>${esc(g('p_prob'))}</b> konusunda farkındalık oluşturmak ve çözüm üretmek.<br><b>1. Adım:</b> ${esc(g('p_s1'))}.<br><b>2. Adım:</b> ${esc(g('p_s2'))}.<br><em>💡 "Küçük adımlar büyük iyilikler başlatır!"</em>`};
+   document.querySelector('.form').addEventListener('input',build);
+   document.querySelector('.form').addEventListener('change',build);
+   document.getElementById('p_cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('p_out').textContent);document.getElementById('p_msg').textContent='Kopyalandı!'}catch(e){}});
+   build();
+ }},
+
+{id:'test',name:'6. 🏆 Değerlendirme',title:'Ahlak ve Vatandaşlık Testi',kick:'10 soruluk ünite değerlendirmesi',
+ html:()=>`<div id="final"></div>`,
+ init(){mountQuiz('final',TEST_Q,'Değerler Pusulası Şampiyonu! ⚖️🏆')}}
+];
+
+let cur=0;const nav=document.getElementById('steps'),lvl=document.getElementById('lvl');
+nav.innerHTML=SEC.map(l=>`<a href="#${l.id}">${esc(l.name)}</a>`).join('');
+function open(){
+  const h=location.hash.slice(1);const k=SEC.findIndex(l=>l.id===h);cur=k<0?0:k;const L=SEC[cur];
+  nav.querySelectorAll('a').forEach((a,i)=>a.setAttribute('aria-current',i===cur));
+  lvl.innerHTML=`<p class="kick">${esc(L.kick)}</p><h2>${esc(L.title)}</h2>${L.html()}<div class="nav">${cur>0?`<a class="go ghost" href="#${SEC[cur-1].id}">← Geri</a>`:'<span></span>'}${cur<SEC.length-1?`<a class="go" href="#${SEC[cur+1].id}">Sonraki bölüm →</a>`:''}</div>`;
+  if(L.init)L.init();
+}
+addEventListener('hashchange',()=>{open();document.querySelector('.wrap').scrollIntoView({block:'start'})});
+open();
+}
+</script>
+<script src="ders-kit.js"></script>
+</body>
+</html>
