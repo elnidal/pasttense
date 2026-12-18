@@ -89,6 +89,7 @@ body.board-mode .text,body.board-mode .pass-bio{font-size:22px!important;line-he
 
 /* Audio / TTS Buttons injected into content */
 .dd-tts-row{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.slide .dd-tts-row{display:flex;justify-content:center;margin:0 0 14px}
 .dd-tts{
   appearance:none;border:2px solid light-dark(#cbd5e1,#3b4d6b);
   background:light-dark(#ffffff,#1e293b);color:light-dark(#0f172a,#f8fafc);

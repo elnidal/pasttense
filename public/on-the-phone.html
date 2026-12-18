@@ -20,15 +20,36 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 .wrap{max-width:1000px;margin:0 auto;padding:clamp(18px,4vw,38px) max(4vw,14px) 52px}
-header{color:#fff;margin-bottom:16px}
-.brand{display:inline-block;margin:0 0 10px;background:var(--sun);color:var(--sunInk);font:800 18px/1 'Baloo 2',sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 4px 0 #0002}
-h1{font:800 clamp(30px,5.2vw,48px)/1.05 'Baloo 2',sans-serif;margin:0;text-wrap:balance}
+header{color:#fff;margin-bottom:18px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.back-link{color:#e0e7ff;text-decoration:none;font:800 15px Nunito,sans-serif;display:inline-flex;align-items:center;gap:6px}
+.back-link:hover{color:var(--sun)}
+.grade-tag{font:800 13px Nunito,sans-serif;background:#ffffff1f;border:1.5px solid #ffffff38;color:#fff;padding:4px 12px;border-radius:999px}
+h1{font:800 clamp(28px,4.8vw,42px)/1.08 'Baloo 2',sans-serif;margin:0;text-wrap:balance}
 h1 span{color:var(--sun)}
-.sub{margin:6px 0 0;color:#e0e7ff;font-weight:700;max-width:70ch}
-.sub a{color:var(--sun);font-weight:800}
-.steps{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:8px;scroll-snap-type:x mandatory}
-.steps a{flex:none;scroll-snap-align:start;text-decoration:none;color:#fff;background:var(--field);border:3px solid transparent;border-radius:999px;padding:8px 15px;font-weight:800;font-size:15px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.sub{margin:4px 0 0;color:#c7d2fe;font-weight:600;font-size:15.5px;max-width:62ch}
+
+/* Clean 6-Step Progress Stepper (no horizontal cut-off!) */
+.steps{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:6px;
+  margin:0 0 14px;padding:0;
+}
+@media(max-width:700px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps a{
+  text-decoration:none;color:#e0e7ff;background:var(--field);
+  border:2px solid #ffffff1a;border-radius:14px;
+  padding:8px 6px;font-weight:800;font-size:13.5px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  text-align:center;line-height:1.15;transition:transform .12s,background .15s;
+}
+.steps a .sn{
+  width:24px;height:24px;border-radius:50%;background:#ffffff24;
+  display:grid;place-items:center;font:800 13px 'Baloo 2',sans-serif;
+}
+.steps a:hover{border-color:#ffffff55;transform:translateY(-1px)}
 .steps a[aria-current=true]{background:var(--sun);color:var(--sunInk);border-color:#fff}
+.steps a[aria-current=true] .sn{background:var(--sunInk);color:var(--sun)}
+.steps a.done .sn{background:#10b981;color:#fff}
 .lvl{background:var(--card);border-radius:26px;padding:clamp(18px,4vw,34px);box-shadow:0 18px 0 -6px #00000026}
 h2{font:800 clamp(25px,4vw,35px)/1.1 'Baloo 2',sans-serif;margin:0 0 6px;text-wrap:balance}
 h3{font:800 22px/1.2 'Baloo 2',sans-serif;margin:24px 0 8px}
@@ -123,9 +144,15 @@ label{font-weight:800;font-size:15px;color:var(--soft);display:grid;gap:4px}
 <body>
 <div class="wrap">
 <header>
-  <p class="brand">Murat Hoca · 8. Sınıf LGS 📱</p>
+  <div class="topbar">
+    <a class="back-link" href="index.html">← Murat Hoca'nın Sınıfları</a>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="grade-tag">8. Sınıf · LGS</span>
+      <a class="dd-pdf-link" href="pdf/on-the-phone-calisma-kagidi.pdf" target="_blank">🖨️ PDF</a>
+    </div>
+  </div>
   <h1>Unit 4: <span>On The Phone</span></h1>
-  <p class="sub">Telefonu aç, çağrıları yönet, LGS kalıplarını eğlenerek öğren! · <a href="index.html">← Tüm Üniteler</a> <a class="dd-pdf-link" href="pdf/on-the-phone-calisma-kagidi.pdf" target="_blank">🖨️ Çalışma Kağıdı (PDF)</a></p>
+  <p class="sub">Adım adım ilerle: Önce kelimeleri ve kalıpları öğren, sonra canlı çağrıyı yönet ve LGS provasını çöz.</p>
 </header>
 <nav class="steps" id="steps" aria-label="Bölümler"></nav>
 <main class="lvl" id="lvl" aria-live="polite"></main>
@@ -267,11 +294,58 @@ function mountQuiz(id,gen,msg){
 }
 const vocabQ=n=>shuf(ALLV).slice(0,n).map(([en,tr])=>[`"${en}" ne demek?`,[tr,...shuf(ALLV.filter(v=>v[1]!==tr)).slice(0,2).map(v=>v[1])],`${en} = ${tr}`]);
 
-/* ---------- BÖLÜMLER ---------- */
+/* ---------- BÖLÜMLER (MANTIKLI 6 ADIMLI DERS AKIŞI) ---------- */
 const SEC=[
-/* 1. TELEFON SİMÜLATÖRÜ */
-{id:'telefon',name:'1. 📞 Canlı Çağrı',title:'Murat Hoca\'nın Çağrı Merkezi',kick:'Gerçekçi telefon simülatörü — Doğru cevabı seç, görüşmeyi yönet!',
- html:()=>`<p>Bir telefon senaryosu seç! Ekrandaki gelen konuşmayı oku ve karşı tarafa en doğru İngilizce cevabı ver.</p>
+/* ADIM 1: KELİMELER */
+{id:'kelimeler',name:'Kelimeler',title:'Adım 1: Ünite Kelimeleri (72 Kelime)',kick:'Önce temel kelimeleri tanı ve dinle',
+ html:()=>`<div class="chips" id="vm"><button type="button" class="chip" aria-pressed="true" data-m="seq">Slayt Modu (Tahta)</button><button type="button" class="chip" aria-pressed="false" data-m="flip">Çevirmeli Kartlar</button><button type="button" class="chip" aria-pressed="false" data-m="list">Tam Liste</button></div><div id="vBody"></div>`,
+ init(){let i=0,hide=false;const body=document.getElementById('vBody');
+  const seq=()=>{const v=SEQ[i];body.innerHTML=`<p class="mean">Klavyede ← → oklarıyla ilerleyebilir, 🔊 butonuna basıp İngilizce telaffuzu dinleyebilirsin.</p>
+   <div class="slide"><div class="sTop"><span>${esc(v[2])}</span><b>${i+1} / ${SEQ.length}</b></div><div class="sEn">${esc(v[0])}</div><div class="sTr">${hide?'<button type="button" class="go ghost" id="reveal">Anlamı göster</button>':esc(v[1])}</div>
+   <div class="bar"><i style="width:${(i+1)/SEQ.length*100}%"></i></div></div>
+   <div class="nav"><button type="button" class="go ghost" id="prev"${i===0?' disabled':''}>← Önceki</button><label class="tog"><input type="checkbox" id="hide"${hide?' checked':''}> Anlamı gizle</label><button type="button" class="go" id="next"${i===SEQ.length-1?' disabled':''}>Sonraki →</button></div>
+   <label style="max-width:360px;margin-top:12px">Gruba atla<select id="jump">${VOCAB.map(([g])=>`<option${SEQ[i][2]===g?' selected':''}>${esc(g)}</option>`).join('')}</select></label>`};
+  const flip=()=>{body.innerHTML=`<p>Karta dokun, Türkçesini gör. Tekrar dokunursan İngilizcesine döner.</p>`+VOCAB.map(([g,list])=>`<h3>${esc(g)}</h3><div class="vgrid">${list.map(v=>`<button type="button" class="vc" aria-pressed="false" data-en="${esc(v[0])}" data-tr="${esc(v[1])}">${esc(v[0])}</button>`).join('')}</div>`).join('')};
+  const list=()=>{let n=0;body.innerHTML=VOCAB.map(([g,l])=>`<h3>${esc(g)}</h3><table><thead><tr><th>#</th><th>İngilizce</th><th>Türkçe</th></tr></thead><tbody>${l.map(v=>`<tr><td>${++n}</td><td><b>${esc(v[0])}</b></td><td>${esc(v[1])}</td></tr>`).join('')}</tbody></table>`).join('')};
+  let mode='seq';const draw=()=>({seq,flip,list})[mode]();
+  body.addEventListener('click',e=>{const t=e.target;
+   if(t.closest('#prev')&&i>0){i--;draw()}else if(t.closest('#next')&&i<SEQ.length-1){i++;draw()}else if(t.closest('#reveal')){t.closest('.sTr').textContent=SEQ[i][1]}
+   const c=t.closest('.vc');if(c){const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);c.innerHTML=on?`${esc(c.dataset.tr)}<small>${esc(c.dataset.en)}</small>`:esc(c.dataset.en)}});
+  body.addEventListener('change',e=>{if(e.target.id==='hide'){hide=e.target.checked;draw()}if(e.target.id==='jump'){i=SEQ.findIndex(v=>v[2]===e.target.value);draw()}});
+  document.getElementById('vm').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;mode=c.dataset.m;document.querySelectorAll('#vm .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));draw()});
+  keyH=e=>{if(mode!=='seq'||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight'&&i<SEQ.length-1){i++;draw()}if(e.key==='ArrowLeft'&&i>0){i--;draw()}};
+  addEventListener('keydown',keyH);draw()},
+ ex:()=>vocabQ(10)},
+
+/* ADIM 2: KONU ANLATIMI & LGS KALIPLARI */
+{id:'konu',name:'Konu & Kalıplar',title:'Adım 2: Telefon Kalıpları & Will Kuralı',kick:'LGS\'de en çok çıkan kurallar ve tuzaklar',
+ html:()=>`<h3>1) Telefon Görüşmesi Altın Kalıpları</h3>
+ <div class="rules">
+   <div class="rule"><b>Başlangıç &amp; İsteme</b>Hello, <mark>this is</mark> Ali speaking.<br>Could I speak to Ece, please?<br>Who's calling, please?</div>
+   <div class="rule g"><b>Bekletme &amp; Bağlama</b>Hold on / Hang on a moment.<br>I'll <mark>put you through</mark>. (Bağlıyorum)<br>Don't <mark>hang up</mark>! (Kapatma!)</div>
+   <div class="rule r"><b>Müsait Değil / Sorun</b>She is <mark>not available</mark> right now.<br>The line is <mark>engaged / busy</mark>.<br>Sorry, it's a <mark>bad line</mark>. / Wrong number.</div>
+   <div class="rule o"><b>Mesaj Bırakma</b>Would you like to <mark>leave a message</mark>?<br>Could you tell him to <mark>call me back</mark>?<br>I'll <mark>take a memo</mark> / get back to you.</div>
+ </div>
+ <div class="rules">
+   <div class="rule y"><b>⚠️ LGS'nin En Büyük Tuzağı</b>Telefonda kendini tanıtırken <s>"I am Ali"</s> denmez!<br>Doğrusu: <b>"This is Ali speaking."</b> veya <b>"Ali speaking."</b></div>
+   <div class="rule y"><b>⚠️ Karıştırılan İkililer</b><b>pick up / answer</b> = telefonu açmak<br><b>hang up</b> = telefonu kapatmak<br><b>engaged = busy</b> = meşgul</div>
+ </div>
+ <h3>2) Will / Won't (Anlık Karar, Söz Verme, Teklif)</h3>
+ <div class="formula">Özne + will ('ll) / won't + Fiilin 1. Hali (V1)</div>
+ <table><thead><tr><th>Kullanım</th><th>İngilizce Örnek</th><th>Türkçesi</th></tr></thead><tbody>
+ <tr><td><b>Anlık Karar</b></td><td>The phone is ringing. I<b>'ll answer</b> it.</td><td>Telefon çalıyor. Ben açarım.</td></tr>
+ <tr><td><b>Bağlama / Teklif</b></td><td>Hold on, I<b>'ll put</b> you through.</td><td>Bekleyin, sizi bağlıyorum.</td></tr>
+ <tr><td><b>Söz Verme</b></td><td>I<b>'ll call</b> you back in ten minutes.</td><td>10 dakika içinde seni geri arayacağım.</td></tr>
+ <tr><td><b>Olumsuz (won't)</b></td><td>Don't worry, I <b>won't forget</b> your message.</td><td>Merak etme, mesajını unutmayacağım.</td></tr>
+ <tr><td><b>Soru</b></td><td><b>Will</b> you <b>leave</b> a message?</td><td>Mesaj bırakacak mısın?</td></tr>
+ </tbody></table>
+ <h3>3) İletişim Tarihi</h3>
+ <p class="mean" style="background:var(--accBg);padding:12px 16px;border-radius:14px;color:var(--ink);font-weight:700">Smoke signals (duman) → Messenger birds (haberci kuş) → Printing press (matbaa) → Telegraph (telgraf) → Landline (sabit telefon) → Smartphone (akıllı telefon)</p>`,
+ ex:KONU_Q},
+
+/* ADIM 3: CANLI TELEFON SİMÜLATÖRÜ */
+{id:'telefon',name:'Canlı Çağrı',title:'Adım 3: Canlı Telefon Simülatörü',kick:'Öğrendiğin kalıpları şimdi gerçek görüşmelerde uygula!',
+ html:()=>`<p>Bir senaryo seç, gelen mesajı oku (🔊 ile dinle) ve en doğru İngilizce cevabı seç:</p>
  <div class="chips" id="cTabs">${CALLS.map((c,i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-c="${c.id}">${esc(c.title)}</button>`).join('')}</div>
  <div id="cStage"></div>`,
  init(){
@@ -287,8 +361,8 @@ const SEC=[
        </div>
        <div class="p-panel">
          <p class="kick">${esc(c.desc)}</p>
-         ${done?`<h3>🎉 Görüşme Başarıyla Tamamlandı!</h3><p>Tüm telefon kalıplarını doğru kullandın. Şimdi yukarıdan başka bir senaryo seçebilir ya da tekrar deneyebilirsin.</p><button type="button" class="go" id="cRedo">Bu çağrıyı tekrarla ↻</button>`
-         :`<h3>Adım ${step+1} / ${c.steps.length}: ${esc(s.q)}</h3>
+         ${done?`<h3>🎉 Görüşme Başarıyla Tamamlandı!</h3><p>Tüm telefon kalıplarını doğru kullandın. Başka bir senaryo seçebilir ya da sonraki adıma geçebilirsin.</p><button type="button" class="go" id="cRedo">Bu çağrıyı tekrarla ↻</button>`
+         :`<h3>Soru ${step+1} / ${c.steps.length}: ${esc(s.q)}</h3>
            <div class="choice-col">${shuf(s.opts).map(o=>`<button type="button" class="choice-btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
            <div class="fb" id="cFb" style="margin-top:10px;min-height:24px"></div>`}
        </div>
@@ -313,56 +387,9 @@ const SEC=[
    load(CALLS[0].id);
  }},
 
-/* 2. KONU ANLATIMI & LGS KALIPLARI */
-{id:'konu',name:'2. 📖 Konu & Kalıplar',title:'On The Phone: LGS Konu Özeti',kick:'Telefon kalıpları, tuzaklar ve Will Future Tense',
- html:()=>`<h3>1) Telefon Görüşmesi Altın Kalıpları</h3>
- <div class="rules">
-   <div class="rule"><b>📞 Başlangıç &amp; İsteme</b>Hello, <mark>this is</mark> Ali speaking.<br>Could I speak to Ece, please?<br>Who's calling, please?</div>
-   <div class="rule g"><b>⏳ Bekletme &amp; Bağlama</b>Hold on / Hang on a moment.<br>I'll <mark>put you through</mark>. (Bağlıyorum)<br>Don't <mark>hang up</mark>! (Kapatma!)</div>
-   <div class="rule r"><b>🚫 Müsait Değil / Sorun</b>She is <mark>not available</mark> right now.<br>The line is <mark>engaged / busy</mark>.<br>Sorry, it's a <mark>bad line</mark>. / Wrong number.</div>
-   <div class="rule o"><b>📝 Mesaj Bırakma</b>Would you like to <mark>leave a message</mark>?<br>Could you tell him to <mark>call me back</mark>?<br>I'll <mark>take a memo</mark> / get back to you.</div>
- </div>
- <div class="rules">
-   <div class="rule y"><b>⚠️ LGS'nin En Büyük Tuzağı!</b>Telefonda kendini tanıtırken <s>"I am Ali"</s> denmez!<br>Doğrusu: <b>"This is Ali speaking."</b> veya <b>"Ali speaking."</b></div>
-   <div class="rule y"><b>⚠️ Karıştırılan İkililer!</b><b>pick up / answer</b> = telefonu açmak<br><b>hang up</b> = telefonu kapatmak<br><b>engaged = busy</b> = meşgul</div>
- </div>
- <h3>2) Will / Won't (Gelecek Zaman — Anlık Karar &amp; Söz)</h3>
- <div class="formula">Özne + will ('ll) / won't + Fiilin 1. Hali (V1)</div>
- <table><thead><tr><th>Kullanım</th><th>İngilizce Örnek</th><th>Türkçesi</th></tr></thead><tbody>
- <tr><td><b>Anlık Karar</b></td><td>The phone is ringing. I<b>'ll answer</b> it.</td><td>Telefon çalıyor. Ben açarım.</td></tr>
- <tr><td><b>Bağlama / Teklif</b></td><td>Hold on, I<b>'ll put</b> you through.</td><td>Bekleyin, sizi bağlıyorum.</td></tr>
- <tr><td><b>Söz Verme</b></td><td>I<b>'ll call</b> you back in ten minutes.</td><td>10 dakika içinde seni geri arayacağım.</td></tr>
- <tr><td><b>Olumsuz (won't)</b></td><td>Don't worry, I <b>won't forget</b> your message.</td><td>Merak etme, mesajını unutmayacağım.</td></tr>
- <tr><td><b>Soru</b></td><td><b>Will</b> you <b>leave</b> a message?</td><td>Mesaj bırakacak mısın?</td></tr>
- </tbody></table>
- <h3>3) İletişim Tarihi (History of Communication)</h3>
- <p class="mean" style="background:var(--accBg);padding:12px 16px;border-radius:14px;color:var(--ink);font-weight:700">🔥 Smoke signals (duman) → 🕊️ Messenger birds (haberci kuş) → 🖨️ Printing press (matbaa) → 📠 Telegraph (telgraf) → ☎️ Landline (sabit telefon) → 📱 Smartphone (akıllı telefon)</p>`,
- ex:KONU_Q},
-
-/* 3. KELİMELER */
-{id:'kelimeler',name:'3. 🃏 Kelimeler',title:'Unit 4 Kelime Kartları (LGS)',kick:'72 temel LGS kelimesi',
- html:()=>`<div class="chips" id="vm"><button type="button" class="chip" aria-pressed="true" data-m="seq">📽️ Slayt Modu (Tahta)</button><button type="button" class="chip" aria-pressed="false" data-m="flip">🃏 Çevirmeli Kartlar</button><button type="button" class="chip" aria-pressed="false" data-m="list">📋 Tam Liste</button></div><div id="vBody"></div>`,
- init(){let i=0,hide=false;const body=document.getElementById('vBody');
-  const seq=()=>{const v=SEQ[i];body.innerHTML=`<p class="mean">Klavyede ← → oklarıyla ilerleyebilirsin. Sınıf tahtasında "Anlamı gizle" açıp sorabilirsin!</p>
-   <div class="slide"><div class="sTop"><span>${esc(v[2])}</span><b>${i+1} / ${SEQ.length}</b></div><div class="sEn">${esc(v[0])}</div><div class="sTr">${hide?'<button type="button" class="go ghost" id="reveal">Anlamı göster</button>':esc(v[1])}</div>
-   <div class="bar"><i style="width:${(i+1)/SEQ.length*100}%"></i></div></div>
-   <div class="nav"><button type="button" class="go ghost" id="prev"${i===0?' disabled':''}>← Önceki</button><label class="tog"><input type="checkbox" id="hide"${hide?' checked':''}> Anlamı gizle</label><button type="button" class="go" id="next"${i===SEQ.length-1?' disabled':''}>Sonraki →</button></div>
-   <label style="max-width:360px;margin-top:12px">Gruba atla<select id="jump">${VOCAB.map(([g])=>`<option${SEQ[i][2]===g?' selected':''}>${esc(g)}</option>`).join('')}</select></label>`};
-  const flip=()=>{body.innerHTML=`<p>Karta dokun, Türkçesini gör. Tekrar dokunursan İngilizcesine döner.</p>`+VOCAB.map(([g,list])=>`<h3>${esc(g)}</h3><div class="vgrid">${list.map(v=>`<button type="button" class="vc" aria-pressed="false" data-en="${esc(v[0])}" data-tr="${esc(v[1])}">${esc(v[0])}</button>`).join('')}</div>`).join('')};
-  const list=()=>{let n=0;body.innerHTML=VOCAB.map(([g,l])=>`<h3>${esc(g)}</h3><table><thead><tr><th>#</th><th>İngilizce</th><th>Türkçe</th></tr></thead><tbody>${l.map(v=>`<tr><td>${++n}</td><td><b>${esc(v[0])}</b></td><td>${esc(v[1])}</td></tr>`).join('')}</tbody></table>`).join('')};
-  let mode='seq';const draw=()=>({seq,flip,list})[mode]();
-  body.addEventListener('click',e=>{const t=e.target;
-   if(t.closest('#prev')&&i>0){i--;draw()}else if(t.closest('#next')&&i<SEQ.length-1){i++;draw()}else if(t.closest('#reveal')){t.closest('.sTr').textContent=SEQ[i][1]}
-   const c=t.closest('.vc');if(c){const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);c.innerHTML=on?`${esc(c.dataset.tr)}<small>${esc(c.dataset.en)}</small>`:esc(c.dataset.en)}});
-  body.addEventListener('change',e=>{if(e.target.id==='hide'){hide=e.target.checked;draw()}if(e.target.id==='jump'){i=SEQ.findIndex(v=>v[2]===e.target.value);draw()}});
-  document.getElementById('vm').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;mode=c.dataset.m;document.querySelectorAll('#vm .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));draw()});
-  keyH=e=>{if(mode!=='seq'||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight'&&i<SEQ.length-1){i++;draw()}if(e.key==='ArrowLeft'&&i>0){i--;draw()}};
-  addEventListener('keydown',keyH);draw()},
- ex:()=>vocabQ(10)},
-
-/* 4. PROS & CONS OYUNU */
-{id:'artieksi',name:'4. 📱 Artı / Eksi Oyunu',title:'Akıllı Telefonlar: Pro (Artı) mı, Con (Eksi) mi?',kick:'LGS\'de sık çıkan avantaj / dezavantaj ayrıştırma oyunu',
- html:()=>`<p>Ekrana gelen akıllı telefon özelliği bir <b>👍 PRO (Avantaj / Fayda)</b> mı yoksa <b>👎 CON (Dezavantaj / Zarar)</b> mı?</p><div id="proGame"></div>`,
+/* ADIM 4: ARTI / EKSİ OYUNU */
+{id:'artieksi',name:'Artı / Eksi',title:'Adım 4: Akıllı Telefonlar (Pro / Con)',kick:'Avantaj ve dezavantajları ayır',
+ html:()=>`<p>Ekrana gelen akıllı telefon özelliği bir <b>👍 PRO (Avantaj)</b> mı yoksa <b>👎 CON (Dezavantaj)</b> mı?</p><div id="proGame"></div>`,
  init(){
    let deck,idx,score,streak,locked;
    const box=document.getElementById('proGame');
@@ -394,14 +421,10 @@ const SEC=[
    start();
  }},
 
-/* 5. LGS DİYALOG TAMAMLAMA */
-{id:'lgs',name:'5. 🎯 LGS Provası',title:'LGS Tarzı Diyalog & Anlam Soruları',kick:'Gerçek sınav formatında 8 soru',
- html:()=>`<p>LGS İngilizce'de en çok çıkan diyalog tamamlama ve amaç bulma sorularını çöz, açıklamalarını gör!</p><div id="lgsQ"></div>`,
- init(){mountQuiz('lgsQ',LGS_Q,'LGS\'ye tam hazırsın! 🎯🏆')}},
-
-/* 6. TELEFON NOTU YAZ (MEMO) */
-{id:'not',name:'6. 📝 Mesaj Notu Yaz',title:'Leave a Memo! (Telefon Notu Oluştur)',kick:'Writing — İngilizce telefon mesaj notu',
- html:()=>`<p>Biri seni aradı ama ulaşamadı! Kutuları doldur, hem <b>İngilizce Telefon Notu (Memo)</b> hem de örnek konuşma cümlesi otomatik oluşsun.</p>
+/* ADIM 5: LGS PROVASI & MESAJ NOTU */
+{id:'lgs',name:'LGS & Not',title:'Adım 5: LGS Provası & Telefon Notu',kick:'Gerçek sınav soruları ve yazma pratiği',
+ html:()=>`<h3>1) LGS Diyalog &amp; Anlam Soruları</h3><div id="lgsQ"></div>
+ <h3 style="margin-top:28px">2) Yazma Pratiği: Telefon Notu Oluştur (Leave a Memo)</h3>
  <div class="form">
    <label>Arayan kişi (Caller)<input type="text" id="m_from" value="Zeynep"></label>
    <label>Kimin için? (For)<input type="text" id="m_to" value="Murat"></label>
@@ -412,13 +435,14 @@ const SEC=[
  <div class="memo-note" id="m_out"></div>
  <div class="nav"><button type="button" class="go" id="m_cp">📋 Notu kopyala</button><span class="mean" id="m_cm"></span></div>`,
  init(){
+   mountQuiz('lgsQ',LGS_Q,'LGS\'ye tam hazırsın! 🎯🏆');
    const g=id=>document.getElementById(id).value.trim();
    const build=()=>{
      const from=g('m_from')||'Zeynep', to=g('m_to')||'Murat', num=g('m_num')||'---';
      document.getElementById('m_out').innerHTML=`<h4>📌 PHONE MEMO (TELEFON NOTU)</h4>
-     <div><b>To (Kime):</b> ${esc(to)} &nbsp;·&nbsp; <b>From (Kimden):</b> ${esc(from)} &nbsp;·&nbsp; <b>Tel:</b> ${esc(num)}</div>
+     <div><b>To:</b> ${esc(to)} &nbsp;·&nbsp; <b>From:</b> ${esc(from)} &nbsp;·&nbsp; <b>Tel:</b> ${esc(num)}</div>
      <div style="margin-top:6px"><b>Message:</b> Hi ${esc(to)}! <b>${esc(from)}</b> called while you were not available. ${esc(from)} <b>${esc(g('m_msg'))}</b>. ${esc(g('m_act'))}</div>
-     <div style="margin-top:6px;font-size:15px">💬 <em>Örnek Cevap (Will): "Thanks for the memo! I <b>will call</b> ${esc(from)} back right now."</em></div>`;
+     <div style="margin-top:6px;font-size:15px"><em>Örnek Cevap (Will): "Thanks for the memo! I <b>will call</b> ${esc(from)} back right now."</em></div>`;
    };
    document.querySelector('.form').addEventListener('input',build);
    document.querySelector('.form').addEventListener('change',build);
@@ -426,21 +450,20 @@ const SEC=[
    build();
  }},
 
-/* 7. GENEL TEST */
-{id:'genel-test',name:'7. 🏆 Genel Test',title:'Genel Test: On The Phone (LGS)',kick:'Final — 20 karışık soru',
- html:()=>`<p class="kick">Kalıplardan, Will Future Tense'ten, LGS diyaloglarından ve kelimelerden karışık 20 soru!</p><div id="final"></div>`,
- init(){mountQuiz('final',()=>shuf([...KONU_Q,...LGS_Q,...vocabQ(8)]).slice(0,20),'On The Phone LGS Şampiyonusun! 📱🏆')}}
+/* ADIM 6: FİNAL TESTİ */
+{id:'genel-test',name:'Final Testi',title:'Adım 6: Genel Test (20 LGS Sorusu)',kick:'Tüm adımlardan karışık final değerlendirmesi',
+ html:()=>`<p class="kick">Kelimeler, kalıplar, Will Future Tense ve LGS diyaloglarından karışık 20 soru!</p><div id="final"></div>`,
+ init(){mountQuiz('final',()=>shuf([...KONU_Q,...LGS_Q,...vocabQ(8)]).slice(0,20),'On The Phone LGS Şampiyonusun! 🏆')}}
 ];
 
 let cur=0,keyH=null;
 const nav=document.getElementById('steps'),lvl=document.getElementById('lvl');
-nav.innerHTML=SEC.map(l=>`<a href="#${l.id}">${esc(l.name)}</a>`).join('');
+nav.innerHTML=SEC.map((l,i)=>`<a href="#${l.id}"><span class="sn">${i+1}</span><span>${esc(l.name)}</span></a>`).join('');
 function open(){
   if(keyH){removeEventListener('keydown',keyH);keyH=null}
   const h=location.hash.slice(1);const k=SEC.findIndex(l=>l.id===h);cur=k<0?0:k;const L=SEC[cur];
-  nav.querySelectorAll('a').forEach((a,i)=>a.setAttribute('aria-current',i===cur));
-  nav.querySelectorAll('a')[cur].scrollIntoView({block:'nearest',inline:'nearest'});
-  lvl.innerHTML=`<p class="kick">${esc(L.kick)}</p><h2>${esc(L.title)}</h2>${L.html()}${L.ex?`<section><h2 style="margin-top:28px">Alıştırma</h2><p class="kick">Bu bölümü anladın mı? Hadi görelim!</p><div id="qz"></div></section>`:''}<div class="nav">${cur>0?`<a class="go ghost" href="#${SEC[cur-1].id}">← Geri</a>`:'<span></span>'}${cur<SEC.length-1?`<a class="go" href="#${SEC[cur+1].id}">Sonraki bölüm →</a>`:''}</div>`;
+  nav.querySelectorAll('a').forEach((a,i)=>{a.setAttribute('aria-current',i===cur);a.classList.toggle('done',i<cur)});
+  lvl.innerHTML=`<p class="kick">Adım ${cur+1} / ${SEC.length} · ${esc(L.kick)}</p><h2>${esc(L.title)}</h2>${L.html()}${L.ex?`<section><h2 style="margin-top:28px">Mini Alıştırma</h2><p class="kick">Bu adımı anladın mı? Hemen test et!</p><div id="qz"></div></section>`:''}<div class="nav">${cur>0?`<a class="go ghost" href="#${SEC[cur-1].id}">← Önceki Adım</a>`:'<span></span>'}${cur<SEC.length-1?`<a class="go" href="#${SEC[cur+1].id}">Sonraki Adım: ${esc(SEC[cur+1].name)} →</a>`:''}</div>`;
   if(L.init)L.init();
   if(L.ex)mountQuiz('qz',L.ex);
 }
