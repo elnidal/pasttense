@@ -1,5 +1,10 @@
 {
   "name": "pasttense",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./public" }
+  "assets": { "directory": "./public" },
+  "routes": [
+    { "pattern": "dersdinliyorum.com", "custom_domain": true },
+    { "pattern": "www.dersdinliyorum.com", "custom_domain": true },
+    { "pattern": "test.dersdinliyorum.com", "custom_domain": true }
+  ]
 }
