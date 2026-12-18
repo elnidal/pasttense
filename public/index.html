@@ -3,319 +3,271 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murat Hoca | İngilizce Ders Çalışma Modülleri</title>
+<title>Murat Hoca'nın Sınıfları | DersDinliyorum</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="ders-kit.css">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f1f5f9,#0b1320);
---card:light-dark(#ffffff,#131f33);
---ink:light-dark(#0f172a,#f1f5f9);
---soft:light-dark(#475569,#94a3b8);
---line:light-dark(#e2e8f0,#24344d);
---sun:#ffd400;--sunInk:#1b1b1b;
---u3:light-dark(#0b74c8,#60a5fa);--u3Bg:light-dark(#eff6ff,#102542);--u3Border:light-dark(#93c5fd,#1e40af);
---u4:light-dark(#0e7a48,#4ade80);--u4Bg:light-dark(#ecfdf5,#0c2c1e);--u4Border:light-dark(#6ee7b7,#166534);
---u84:light-dark(#4f46e5,#a5b4fc);--u84Bg:light-dark(#eef2ff,#1e1b4b);--u84Border:light-dark(#a5b4fc,#3730a3);
---u6:light-dark(#b45309,#fbbf24);--u6Bg:light-dark(#fef3c7,#3d240b);--u6Border:light-dark(#fcd34d,#92400e);
---u5:light-dark(#dc2626,#f87171);--u5Bg:light-dark(#fef2f2,#3f1313);--u5Border:light-dark(#fca5a5,#991b1b)}
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f8f6f1,#11161d);
+  --surface:light-dark(#ffffff,#18202b);
+  --ink:light-dark(#1a202c,#f1f5f9);
+  --muted:light-dark(#5b6472,#9aa6b8);
+  --line:light-dark(#e7e2d8,#273242);
+  --hover:light-dark(#f3efe6,#202a38);
+  --c8:light-dark(#4338ca,#a5b4fc); --c8bg:light-dark(#eef2ff,#23204a);
+  --c7:light-dark(#0f766e,#5eead4); --c7bg:light-dark(#ecfdf5,#123532);
+  --c6:light-dark(#b45309,#fbbf24); --c6bg:light-dark(#fef3c7,#3b2810);
+  --c5:light-dark(#be123c,#fda4af); --c5bg:light-dark(#fff1f2,#421822);
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
-.wrap{max-width:1040px;margin:0 auto;padding:clamp(22px,4.5vw,44px) max(4vw,16px) 56px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 Nunito,system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+}
+.wrap{max-width:780px;margin:0 auto;padding:clamp(32px,7vw,64px) 20px 64px}
 
-header{text-align:center;margin-bottom:24px}
-.brand{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;background:var(--sun);color:var(--sunInk);font:800 17px/1 'Baloo 2',sans-serif;padding:8px 18px;border-radius:999px;box-shadow:0 4px 0 #00000018}
-h1{font:800 clamp(30px,5.2vw,48px)/1.08 'Baloo 2',sans-serif;margin:0;letter-spacing:-0.4px}
-.sub{margin:8px auto 0;color:var(--soft);font-weight:700;font-size:16.5px;max-width:60ch}
+/* Warm, personal header */
+header{margin-bottom:32px}
+.eyebrow{
+  display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:1.2px;
+  text-transform:uppercase;color:var(--muted);margin:0 0 8px;
+}
+h1{
+  font:800 clamp(30px,5.2vw,44px)/1.1 'Baloo 2',sans-serif;
+  margin:0 0 10px;letter-spacing:-0.4px;color:var(--ink);
+}
+.lead{margin:0;font-size:17.5px;color:var(--muted);font-weight:600;max-width:52ch}
 
-/* Grade Filter Tabs */
-.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
-.tab{font:800 16px 'Baloo 2',sans-serif;background:var(--card);color:var(--ink);border:2.5px solid var(--line);border-radius:999px;padding:8px 20px;cursor:pointer;min-height:44px;transition:transform .12s,border-color .12s}
-.tab:hover{transform:translateY(-1px)}
-.tab[aria-pressed=true]{background:var(--sun);color:var(--sunInk);border-color:var(--sunInk)}
+/* Simple Grade Picker */
+.picker{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+  margin:24px 0 32px;
+}
+@media(max-width:580px){.picker{grid-template-columns:repeat(2,1fr)}}
+.gbtn{
+  appearance:none;text-align:left;cursor:pointer;
+  background:var(--surface);color:var(--ink);
+  border:2px solid var(--line);border-radius:16px;
+  padding:13px 15px;transition:border-color .15s,transform .12s,background .15s;
+  font-family:inherit;
+}
+.gbtn:hover{border-color:var(--muted);transform:translateY(-1px)}
+.gbtn b{display:block;font:800 19px/1.15 'Baloo 2',sans-serif}
+.gbtn small{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-top:2px}
+.gbtn[aria-pressed=true]{border-color:var(--ink);background:var(--hover)}
 
-.grade-sec{margin-bottom:28px}
-.grade-sec.hidden{display:none}
-.grade-head{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding-bottom:8px;border-bottom:2.5px solid var(--line)}
-.grade-head h2{font:800 24px/1.1 'Baloo 2',sans-serif;margin:0}
-.g-pill{font:800 12.5px Nunito,sans-serif;padding:3px 11px;border-radius:999px;background:var(--line);color:var(--ink)}
+/* Clean Class Sections */
+.classes{display:grid;gap:18px}
+.cls{
+  background:var(--surface);border:1.5px solid var(--line);
+  border-radius:20px;padding:20px 22px;
+}
+.cls.hidden{display:none}
+.cls-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  margin:0 0 14px;padding-bottom:10px;border-bottom:1.5px solid var(--line);
+}
+.cls-head h2{font:800 21px/1.2 'Baloo 2',sans-serif;margin:0;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
+.d8{background:var(--c8)} .d7{background:var(--c7)} .d6{background:var(--c6)} .d5{background:var(--c5)}
+.cls-sub{font-size:13.5px;font-weight:700;color:var(--muted)}
 
-/* Unit Modules Grid */
-.units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
-@media(max-width:780px){.units{grid-template-columns:1fr}}
+/* Lesson rows */
+.lessons{display:grid;gap:10px}
+.lesson{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:13px 15px;border-radius:14px;border:1.5px solid var(--line);
+  background:var(--bg);text-decoration:none;color:var(--ink);
+  transition:border-color .15s,background .15s;
+}
+.lesson:hover{border-color:var(--muted);background:var(--hover)}
+.l-info{flex:1}
+.l-title{font:800 17.5px/1.2 'Baloo 2',sans-serif;display:block}
+.l-desc{font-size:14px;color:var(--muted);font-weight:600;display:block;margin-top:2px}
+.l-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.go-link{
+  font:800 14.5px 'Baloo 2',sans-serif;text-decoration:none;
+  padding:7px 14px;border-radius:10px;white-space:nowrap;
+}
+.g8{background:var(--c8bg);color:var(--c8)}
+.g7{background:var(--c7bg);color:var(--c7)}
+.g6{background:var(--c6bg);color:var(--c6)}
+.g5{background:var(--c5bg);color:var(--c5)}
+.pdf-btn{
+  font:700 13.5px Nunito,sans-serif;text-decoration:none;color:var(--muted);
+  border:1.5px solid var(--line);background:var(--surface);
+  padding:6px 11px;border-radius:10px;white-space:nowrap;
+}
+.pdf-btn:hover{color:var(--ink);border-color:var(--muted)}
 
-.unit{background:var(--card);border:3px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 28px -12px #0000001f}
-.unit-u3{border-color:var(--u3Border)}
-.unit-u4{border-color:var(--u4Border)}
-.unit-u84{border-color:var(--u84Border)}
-.unit-u6{border-color:var(--u6Border)}
-.unit-u5{border-color:var(--u5Border)}
-.unit-soon{border-style:dashed;background:transparent;box-shadow:none}
+/* Sub-links row (for Unit 3 tools) */
+.sub-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.sub-chip{
+  font:700 13.5px Nunito,sans-serif;text-decoration:none;color:var(--ink);
+  background:var(--surface);border:1.5px solid var(--line);
+  padding:5px 12px;border-radius:999px;
+}
+.sub-chip:hover{border-color:var(--c7);color:var(--c7)}
 
-.u-head{padding:20px 22px 16px;color:#fff;position:relative}
-.unit-u3 .u-head{background:linear-gradient(135deg,#0b74c8 0%,#2563eb 100%)}
-.unit-u4 .u-head{background:linear-gradient(135deg,#0f7a49 0%,#15803d 100%)}
-.unit-u84 .u-head{background:linear-gradient(135deg,#4338ca 0%,#6d28d9 100%)}
-.unit-u6 .u-head{background:linear-gradient(135deg,#b45309 0%,#d97706 100%)}
-.unit-u5 .u-head{background:linear-gradient(135deg,#b91c1c 0%,#dc2626 100%)}
+.show-all{
+  display:none;margin:16px auto 0;background:transparent;border:0;
+  color:var(--muted);font:700 14.5px Nunito,sans-serif;cursor:pointer;
+  text-decoration:underline;
+}
+.show-all.vis{display:block}
 
-.u-num{display:inline-block;background:#ffffff26;border:1.5px solid #ffffff44;border-radius:999px;padding:3px 11px;font:800 12.5px Nunito,sans-serif;letter-spacing:0.3px;margin-bottom:7px}
-.new-pill{position:absolute;top:16px;right:16px;background:var(--sun);color:var(--sunInk);font:800 13px 'Baloo 2',sans-serif;padding:4px 12px;border-radius:999px;box-shadow:0 3px 0 #0003}
-.u-head h3{font:800 clamp(23px,3vw,29px)/1.1 'Baloo 2',sans-serif;margin:0}
-.u-head p{margin:5px 0 0;color:#ffffffe6;font-weight:600;font-size:14.5px}
-
-.u-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
-
-/* Sub-module links inside Unit 3 */
-.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
-@media(max-width:480px){.subgrid{grid-template-columns:1fr}}
-.sublink{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);background:var(--u3Bg);border:2px solid var(--u3Border);border-radius:16px;padding:11px 13px;transition:transform .12s,box-shadow .12s}
-.sublink:hover{transform:translateY(-2px);box-shadow:0 6px 14px -6px #0b74c844}
-.sublink:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
-.sublink .si{font-size:22px;line-height:1.1}
-.sublink b{font:800 16.5px/1.15 'Baloo 2',sans-serif;color:var(--u3)}
-.sublink small{font-size:12.5px;color:var(--soft);font-weight:700;line-height:1.3}
-
-/* Highlights inside Unit 4 & 8th Grade Unit 4 */
-.features{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
-@media(max-width:480px){.features{grid-template-columns:1fr}}
-.feat{border-radius:13px;padding:8px 11px;font-size:13.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:7px}
-.feat span{font-size:18px}
-.unit-u4 .feat{background:var(--u4Bg);border:1.5px solid var(--u4Border)}
-.unit-u84 .feat{background:var(--u84Bg);border:1.5px solid var(--u84Border)}
-.unit-u6 .feat{background:var(--u6Bg);border:1.5px solid var(--u6Border)}
-.unit-u5 .feat{background:var(--u5Bg);border:1.5px solid var(--u5Border)}
-
-.u-cta{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:16px;padding:13px 18px;font:800 18.5px 'Baloo 2',sans-serif;transition:transform .12s,filter .12s}
-.u-cta:hover{transform:translateY(-2px);filter:brightness(1.06)}
-.u-cta:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
-.cta-u4{background:#12804d;color:#fff}
-.cta-u84{background:#4f46e5;color:#fff}
-.cta-u6{background:#b45309;color:#fff}
-.cta-u5{background:#dc2626;color:#fff}
-
-/* Soon card */
-.soon-box{padding:22px;display:flex;flex-direction:column;justify-content:center;gap:12px;height:100%}
-.soon-title{font:800 16px 'Baloo 2',sans-serif;color:var(--soft);margin:0}
-.soon-list{display:flex;flex-wrap:wrap;gap:8px}
-.soon-pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:700;color:var(--soft)}
+footer{
+  margin-top:40px;padding-top:18px;border-top:1.5px solid var(--line);
+  font-size:13.5px;color:var(--muted);font-weight:600;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+}
+@media(max-width:560px){
+  .lesson{flex-direction:column;align-items:flex-start}
+  .l-actions{width:100%}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <p class="brand">🎓 Murat Hoca · DersDinliyorum Platformu</p>
-  <h1>Ders Çalışma Modülleri</h1>
-  <p class="sub">Sınıfını ve dersini seç; her dersin kendi dünyası, oyunları, etkinlikleri ve testleri seni bekliyor!</p>
-  <div class="tabs" id="gradeTabs" role="group" aria-label="Sınıf filtresi">
-    <button type="button" class="tab" aria-pressed="true" data-g="all">📚 Tüm Sınıflar</button>
-    <button type="button" class="tab" aria-pressed="false" data-g="8">📗 8. Sınıf (LGS)</button>
-    <button type="button" class="tab" aria-pressed="false" data-g="7">📘 7. Sınıf</button>
-    <button type="button" class="tab" aria-pressed="false" data-g="6">📙 6. Sınıf</button>
-    <button type="button" class="tab" aria-pressed="false" data-g="5">📕 5. Sınıf</button>
-  </div>
-</header>
+  <header>
+    <p class="eyebrow">dersdinliyorum.com</p>
+    <h1>Murat Hoca'nın Sınıflarına Hoş Geldiniz</h1>
+    <p class="lead">Sınıfını seç, derse hemen başla. Konu anlatımları, etkinlikler ve yazdırılabilir çalışma kağıtları tek yerde.</p>
 
-<main>
-  <!-- 8. SINIF (LGS) -->
-  <section class="grade-sec" data-grade="8" aria-label="8. Sınıf LGS İngilizce Modülleri">
-    <div class="grade-head">
-      <h2>📗 8. Sınıf İngilizce (LGS)</h2>
-      <span class="g-pill">1 Aktif Modül</span>
+    <div class="picker" id="picker" role="group" aria-label="Sınıf seç">
+      <button type="button" class="gbtn" aria-pressed="false" data-g="5"><b>5. Sınıf</b><small>Afet Bilinci</small></button>
+      <button type="button" class="gbtn" aria-pressed="false" data-g="6"><b>6. Sınıf</b><small>Ahlak ve Vatandaşlık</small></button>
+      <button type="button" class="gbtn" aria-pressed="false" data-g="7"><b>7. Sınıf</b><small>İngilizce</small></button>
+      <button type="button" class="gbtn" aria-pressed="false" data-g="8"><b>8. Sınıf</b><small>İngilizce (LGS)</small></button>
     </div>
-    <div class="units">
-      <article class="unit unit-u84">
-        <div class="u-head">
-          <span class="new-pill">YENİ! 🌟</span>
-          <span class="u-num">8. SINIF · UNIT 4</span>
-          <h3>📱 On The Phone — Çağrı Merkezi</h3>
-          <p>Canlı telefon görüşmeleri, LGS kalıpları, Will Future Tense ve akıllı telefonlar.</p>
-        </div>
-        <div class="u-body">
-          <div class="features">
-            <div class="feat"><span>📞</span> Canlı Telefon Simülatörü</div>
-            <div class="feat"><span>📖</span> LGS Kalıpları &amp; Will</div>
-            <div class="feat"><span>🃏</span> 72 LGS Kelimesi + Slayt</div>
-            <div class="feat"><span>📱</span> Artı / Eksi (Pros &amp; Cons)</div>
-            <div class="feat"><span>🎯</span> LGS Diyalog Provası</div>
-            <div class="feat"><span>📝</span> Mesaj Notu &amp; Final Test</div>
+  </header>
+
+  <main class="classes" id="classes">
+    <!-- 8. SINIF -->
+    <section class="cls" data-grade="8">
+      <div class="cls-head">
+        <h2><span class="dot d8"></span>8. Sınıf</h2>
+        <span class="cls-sub">İngilizce · LGS</span>
+      </div>
+      <div class="lessons">
+        <div class="lesson">
+          <div class="l-info">
+            <span class="l-title">Unit 4: On The Phone — Çağrı Merkezi</span>
+            <span class="l-desc">Canlı telefon görüşmeleri, LGS kalıpları, 72 kelime, Artı/Eksi oyunu ve testler.</span>
           </div>
-          <div data-prog-keys="u8_phone"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="u-cta cta-u84" style="flex:1" href="on-the-phone.html">📞 Çağrı Merkezine Gir →</a>
-            <a class="u-cta" style="background:var(--u84Bg);color:var(--u84);border:2px solid var(--u84Border)" href="pdf/on-the-phone-calisma-kagidi.pdf" target="_blank">🖨️ PDF</a>
+          <div class="l-actions">
+            <a class="pdf-btn" href="pdf/on-the-phone-calisma-kagidi.pdf" target="_blank">PDF</a>
+            <a class="go-link g8" href="on-the-phone.html">Derse Git →</a>
           </div>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <article class="unit unit-soon">
-        <div class="soon-box">
-          <p class="soon-title">⏳ Yakında Eklenecek 8. Sınıf (LGS) Modülleri</p>
-          <div class="soon-list">
-            <span class="soon-pill">🌐 Unit 5: The Internet</span>
-            <span class="soon-pill">🏔️ Unit 6: Adventures</span>
-            <span class="soon-pill">✈️ Unit 7: Tourism</span>
-            <span class="soon-pill">🧹 Unit 8: Chores</span>
-            <span class="soon-pill">🔬 Unit 9: Science</span>
-            <span class="soon-pill">🌋 Unit 10: Natural Forces</span>
+    <!-- 7. SINIF -->
+    <section class="cls" data-grade="7">
+      <div class="cls-head">
+        <h2><span class="dot d7"></span>7. Sınıf</h2>
+        <span class="cls-sub">İngilizce</span>
+      </div>
+      <div class="lessons">
+        <div class="lesson">
+          <div class="l-info">
+            <span class="l-title">Unit 4: Wild Animals — Murat'ın Hayvanat Bahçesi</span>
+            <span class="l-desc">Yaşam alanları, hayvan kimlik kartları, 75 kelime, should/shouldn't oyunu ve kayıp türler.</span>
+          </div>
+          <div class="l-actions">
+            <a class="pdf-btn" href="pdf/wild-animals-calisma-kagidi.pdf" target="_blank">PDF</a>
+            <a class="go-link g7" href="hayvanat-bahcesi.html">Derse Git →</a>
           </div>
         </div>
-      </article>
-    </div>
-  </section>
 
-  <!-- 7. SINIF -->
-  <section class="grade-sec" data-grade="7" aria-label="7. Sınıf İngilizce Modülleri">
-    <div class="grade-head">
-      <h2>📘 7. Sınıf İngilizce</h2>
-      <span class="g-pill">2 Aktif Modül</span>
-    </div>
-    <div class="units">
-      <!-- UNIT 4 -->
-      <article class="unit unit-u4">
-        <div class="u-head">
-          <span class="u-num">7. SINIF · UNIT 4</span>
-          <h3>🦁 Murat'ın Hayvanat Bahçesi</h3>
-          <p>Wild Animals: Vahşi hayvanlar, yaşam alanları, should/shouldn't ve kayıp türler.</p>
-        </div>
-        <div class="u-body">
-          <div class="features">
-            <div class="feat"><span>🗺️</span> 5 Yaşam Alanı &amp; 16 Hayvan</div>
-            <div class="feat"><span>📖</span> Konu Anlatımı &amp; Kalıplar</div>
-            <div class="feat"><span>🃏</span> 75 Kelime + Tahta Slaytı</div>
-            <div class="feat"><span>🛡️</span> Should / Shouldn't Oyunu</div>
-            <div class="feat"><span>🏛️</span> Kayıp Türler Müzesi</div>
-            <div class="feat"><span>🔍</span> Kim Bu Hayvan? &amp; Tasarla</div>
+        <div class="lesson" style="flex-direction:column;align-items:stretch;gap:10px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div class="l-info">
+              <span class="l-title">Unit 3: Biographies &amp; Simple Past Tense</span>
+              <span class="l-desc">Geçmiş zaman konu anlatımı, fiil oyunu, ünlü hayatlar ve kelime kartları.</span>
+            </div>
+            <div class="l-actions">
+              <a class="pdf-btn" href="pdf/past-tense-calisma-kagidi.pdf" target="_blank">PDF</a>
+              <a class="go-link g7" href="zaman-makinesi.html">Zaman Makinesi →</a>
+            </div>
           </div>
-          <div data-prog-keys="u4_zoo"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="u-cta cta-u4" style="flex:1" href="hayvanat-bahcesi.html">🦁 Hayvanat Bahçesine Gir →</a>
-            <a class="u-cta" style="background:var(--u4Bg);color:var(--u4);border:2px solid var(--u4Border)" href="pdf/wild-animals-calisma-kagidi.pdf" target="_blank">🖨️ PDF</a>
+          <div class="sub-row">
+            <a class="sub-chip" href="biyografi.html">Biographies (Ünite 3)</a>
+            <a class="sub-chip" href="oyun.html">Fiil Oyunu (V1 → V2)</a>
+            <a class="sub-chip" href="kartlar.html">Yazdırılabilir Kartlar</a>
           </div>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <!-- UNIT 3 -->
-      <article class="unit unit-u3">
-        <div class="u-head">
-          <span class="u-num">7. SINIF · UNIT 3</span>
-          <h3>🏛️ Biographies &amp; Zaman Makinesi</h3>
-          <p>Simple Past Tense, düzenli/düzensiz fiiller ve ünlü insanların hayatları.</p>
-        </div>
-        <div class="u-body">
-          <div class="subgrid">
-            <a class="sublink" href="zaman-makinesi.html">
-              <span class="si">⏰</span>
-              <b>Zaman Makinesi</b>
-              <small>Past Simple konu anlatımı ve test</small>
-            </a>
-            <a class="sublink" href="oyun.html">
-              <span class="si">🎮</span>
-              <b>Fiil Oyunu</b>
-              <small>Düzenli / düzensiz V1 → V2 oyunu</small>
-            </a>
-            <a class="sublink" href="biyografi.html">
-              <span class="si">📖</span>
-              <b>Biographies</b>
-              <small>Ünlü hayatlar, kartlar ve yazma</small>
-            </a>
-            <a class="sublink" href="kartlar.html">
-              <span class="si">🖨️</span>
-              <b>Kelime Kartları</b>
-              <small>Unit 3 yazdırılabilir sınıf kartları</small>
-            </a>
+    <!-- 6. SINIF -->
+    <section class="cls" data-grade="6">
+      <div class="cls-head">
+        <h2><span class="dot d6"></span>6. Sınıf</h2>
+        <span class="cls-sub">Ahlak ve Vatandaşlık Eğitimi</span>
+      </div>
+      <div class="lessons">
+        <div class="lesson">
+          <div class="l-info">
+            <span class="l-title">Değerler Pusulası (6 Ünite)</span>
+            <span class="l-desc">Haftalık hikâyeler, ahlaki ikilemler, kısa filmler, sınıf mahkemesi ve yaratıcı drama.</span>
           </div>
-          <div data-prog-keys="u3_past,u3_bio"></div>
-          <a class="u-cta" style="background:var(--u3Bg);color:var(--u3);border:2px solid var(--u3Border);font-size:16px;padding:10px 14px" href="pdf/past-tense-calisma-kagidi.pdf" target="_blank">🖨️ Unit 3 Çalışma Kağıdı (PDF)</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- 6. SINIF: AHLAK VE VATANDAŞLIK -->
-  <section class="grade-sec" data-grade="6" aria-label="6. Sınıf Modülleri">
-    <div class="grade-head">
-      <h2>📙 6. Sınıf — Ahlak ve Vatandaşlık Eğitimi</h2>
-      <span class="g-pill">1 Aktif Modül</span>
-    </div>
-    <div class="units">
-      <article class="unit unit-u6">
-        <div class="u-head">
-          <span class="new-pill">YENİ! 🌟</span>
-          <span class="u-num">6. SINIF · SEÇMELİ DERS</span>
-          <h3>⚖️ Değerler Pusulası</h3>
-          <p>Haftalık 1 ders saatine özel MEB 6 ünite rehberi, ahlaki ikilemler ve aktif vatandaşlık.</p>
-        </div>
-        <div class="u-body">
-          <div class="features">
-            <div class="feat"><span>🧭</span> MEB 6 Ünite &amp; Hikâyeler</div>
-            <div class="feat"><span>🤔</span> Sen Olsan Ne Yapardın?</div>
-            <div class="feat"><span>🃏</span> 20 Temel Kavram Kartı</div>
-            <div class="feat"><span>✅</span> Doğru / Yanlış Oyunu</div>
-            <div class="feat"><span>🌱</span> Sosyal Sorumluluk Projesi</div>
-            <div class="feat"><span>🏆</span> Değerlendirme Testi</div>
+          <div class="l-actions">
+            <a class="go-link g6" href="ahlak-vatandaslik.html">Derse Git →</a>
           </div>
-          <div data-prog-keys="u6_ahlak"></div>
-          <a class="u-cta cta-u6" href="ahlak-vatandaslik.html">⚖️ Değerler Pusulasına Gir →</a>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <article class="unit unit-soon">
-        <div class="soon-box">
-          <p class="soon-title">💡 Haftalık 1 Ders Saati İçin Tasarlandı</p>
-          <p style="margin:0;color:var(--soft);font-size:14.5px;font-weight:700">Akıllı tahtada 1 ünite hikâyesi + 1 ahlaki ikilem tartışması + 5 dk hızlı oyun = akıcı ve keyifli 40 dakikalık ders!</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- 5. SINIF: AFET BİLİNCİ -->
-  <section class="grade-sec" data-grade="5" aria-label="5. Sınıf Modülleri">
-    <div class="grade-head">
-      <h2>📕 5. Sınıf — Afet Bilinci Eğitimi</h2>
-      <span class="g-pill">1 Aktif Modül</span>
-    </div>
-    <div class="units">
-      <article class="unit unit-u5">
-        <div class="u-head">
-          <span class="new-pill">YENİ! 🌟</span>
-          <span class="u-num">5. SINIF · AFET BİLİNCİ-I</span>
-          <h3>🚨 Afet Kahramanları Akademisi</h3>
-          <p>Doğa kaynaklı afetler, afet çantası oyunu, ÇÖK-KAPAN-TUTUN, 112 ve aile afet planı.</p>
-        </div>
-        <div class="u-body">
-          <div class="features">
-            <div class="feat"><span>🌪️</span> 6 Afet Türü &amp; Öncesi-Sonrası</div>
-            <div class="feat"><span>🎒</span> Afet Çantası Hazırlama Oyunu</div>
-            <div class="feat"><span>🛡️</span> Çök-Kapan-Tutun Senaryoları</div>
-            <div class="feat"><span>📞</span> 112 Tek Numara &amp; 4 Evre</div>
-            <div class="feat"><span>🏠</span> Aile Afet Planım Kartı</div>
-            <div class="feat"><span>🏆</span> Afet Bilinci Testi</div>
+    <!-- 5. SINIF -->
+    <section class="cls" data-grade="5">
+      <div class="cls-head">
+        <h2><span class="dot d5"></span>5. Sınıf</h2>
+        <span class="cls-sub">Afet Bilinci Eğitimi</span>
+      </div>
+      <div class="lessons">
+        <div class="lesson">
+          <div class="l-info">
+            <span class="l-title">Afet Kahramanları Akademisi</span>
+            <span class="l-desc">Afet türleri, afet çantası oyunu, Çök-Kapan-Tutun, 112, Türkiye fay hatları ve aile planı.</span>
           </div>
-          <div data-prog-keys="u5_afet"></div>
-          <a class="u-cta cta-u5" href="afet-bilinci.html">🚨 Akademiye Gir →</a>
+          <div class="l-actions">
+            <a class="go-link g5" href="afet-bilinci.html">Derse Git →</a>
+          </div>
         </div>
-      </article>
+      </div>
+    </section>
+  </main>
 
-      <article class="unit unit-soon">
-        <div class="soon-box">
-          <p class="soon-title">🛡️ Hayat Kurtaran Uygulamalı Ders</p>
-          <p style="margin:0;color:var(--soft);font-size:14.5px;font-weight:700">Öğrenciler çanta hazırlama oyununda eğlenerek öğrenir, hazırladıkları Aile Afet Planını eve götürüp aileleriyle paylaşır!</p>
-        </div>
-      </article>
-    </div>
-  </section>
-</main>
+  <button type="button" class="show-all" id="showAll">Tüm sınıfları göster</button>
+
+  <footer>
+    <span>Murat Hoca · Ders Materyalleri</span>
+    <span>Sağ alttaki araç çubuğundan Tahta Modu ve Tema seçebilirsiniz.</span>
+  </footer>
 </div>
 
 <script>
-document.getElementById('gradeTabs').addEventListener('click',e=>{
-  const b=e.target.closest('.tab');if(!b)return;
-  const g=b.dataset.g;
-  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  document.querySelectorAll('.grade-sec').forEach(s=>s.classList.toggle('hidden',g!=='all'&&s.dataset.grade!==g));
+let active = null;
+const btns = document.querySelectorAll('#picker .gbtn');
+const secs = document.querySelectorAll('#classes .cls');
+const allBtn = document.getElementById('showAll');
+
+function applyFilter(g){
+  active = active === g ? null : g;
+  btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.g === active));
+  secs.forEach(s => s.classList.toggle('hidden', active !== null && s.dataset.grade !== active));
+  allBtn.classList.toggle('vis', active !== null);
+}
+document.getElementById('picker').addEventListener('click', e => {
+  const b = e.target.closest('.gbtn');
+  if (b) applyFilter(b.dataset.g);
 });
+allBtn.addEventListener('click', () => applyFilter(active));
 </script>
 <script src="ders-kit.js"></script>
 </body>
