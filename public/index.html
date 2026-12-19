@@ -3,274 +3,599 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murat Hoca'nın Sınıfları | DersDinliyorum</title>
+<title>Murat Hoca'nın Sınıfları — dersdinliyorum.com</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="ders-kit.css">
 <style>
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#f8f6f1,#11161d);
-  --surface:light-dark(#ffffff,#18202b);
-  --ink:light-dark(#1a202c,#f1f5f9);
-  --muted:light-dark(#5b6472,#9aa6b8);
-  --line:light-dark(#e7e2d8,#273242);
-  --hover:light-dark(#f3efe6,#202a38);
-  --c8:light-dark(#4338ca,#a5b4fc); --c8bg:light-dark(#eef2ff,#23204a);
-  --c7:light-dark(#0f766e,#5eead4); --c7bg:light-dark(#ecfdf5,#123532);
-  --c6:light-dark(#b45309,#fbbf24); --c6bg:light-dark(#fef3c7,#3b2810);
-  --c5:light-dark(#be123c,#fda4af); --c5bg:light-dark(#fff1f2,#421822);
+  --paper:light-dark(#f6f2ea,#121518);
+  --surface:light-dark(#ffffff,#1a1f24);
+  --ink:light-dark(#16181a,#f2f0ec);
+  --muted:light-dark(#525960,#9ba3ab);
+  --line:light-dark(#ddd6c8,#2b323a);
+  --mark:light-dark(#1c5c45,#5ec99f);
+  --mark-ink:light-dark(#ffffff,#0e1f18);
+  --warm:light-dark(#9a4718,#f09b62);
+  --blue:light-dark(#1d4e89,#7cb5f5);
+  --red:light-dark(#9f2222,#f28b8b);
 }
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
 body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.55 Nunito,system-ui,-apple-system,sans-serif;
-  min-height:100vh;
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:400 16.5px/1.55 'Instrument Sans',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
 }
-.wrap{max-width:780px;margin:0 auto;padding:clamp(32px,7vw,64px) 20px 64px}
+a{color:inherit}
 
-/* Warm, personal header */
-header{margin-bottom:32px}
-.eyebrow{
-  display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:1.2px;
-  text-transform:uppercase;color:var(--muted);margin:0 0 8px;
+/* === TASTE SKILL LIBRARY OPENING === */
+.ts-library{
+  display:grid;
+  isolation:isolate;
+  --space:clamp(min(1.25rem,5vw),3.8vw,4.5rem);
+  min-block-size:min(92svh,760px);
+  max-inline-size:1320px;
+  margin-inline:auto;
+  padding:var(--space);
+  gap:clamp(1.25rem,2.4vw,2.75rem);
+  align-items:center;
+  grid-template-columns:5fr 7fr;
+  grid-template-rows:auto auto auto auto;
+  grid-template-areas:
+    "menu work"
+    "title work"
+    "context work"
+    "action work";
 }
-h1{
-  font:800 clamp(30px,5.2vw,44px)/1.1 'Baloo 2',sans-serif;
-  margin:0 0 10px;letter-spacing:-0.4px;color:var(--ink);
-}
-.lead{margin:0;font-size:17.5px;color:var(--muted);font-weight:600;max-width:52ch}
+.ts-library > *{margin:0;min-inline-size:0}
 
-/* Simple Grade Picker */
-.picker{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
-  margin:24px 0 32px;
+.ts-library > .menu{
+  grid-area:menu;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.5rem 1.25rem;
+  font-size:1rem;
+  line-height:1.3;
+  align-self:start;
 }
-@media(max-width:580px){.picker{grid-template-columns:repeat(2,1fr)}}
-.gbtn{
-  appearance:none;text-align:left;cursor:pointer;
-  background:var(--surface);color:var(--ink);
-  border:2px solid var(--line);border-radius:16px;
-  padding:13px 15px;transition:border-color .15s,transform .12s,background .15s;
-  font-family:inherit;
+.ts-library > .menu a{
+  text-decoration:none;
+  color:var(--muted);
+  font-weight:600;
+  padding:.25rem 0;
+  border-bottom:2px solid transparent;
 }
-.gbtn:hover{border-color:var(--muted);transform:translateY(-1px)}
-.gbtn b{display:block;font:800 19px/1.15 'Baloo 2',sans-serif}
-.gbtn small{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-top:2px}
-.gbtn[aria-pressed=true]{border-color:var(--ink);background:var(--hover)}
+.ts-library > .menu a[rel="home"]{
+  color:var(--ink);
+  font-weight:700;
+  margin-inline-end:.5rem;
+}
+.ts-library > .menu a:hover,.ts-library > .menu a:focus-visible{
+  color:var(--ink);
+  border-bottom-color:var(--mark);
+}
 
-/* Clean Class Sections */
-.classes{display:grid;gap:18px}
-.cls{
-  background:var(--surface);border:1.5px solid var(--line);
-  border-radius:20px;padding:20px 22px;
+.ts-library > .title{
+  grid-area:title;
+  text-wrap:balance;
+  font-size:clamp(2rem,4.1vw,3.65rem);
+  font-weight:700;
+  letter-spacing:-0.03em;
+  line-height:1.04;
 }
-.cls.hidden{display:none}
-.cls-head{
-  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
-  margin:0 0 14px;padding-bottom:10px;border-bottom:1.5px solid var(--line);
+.ts-library > .context{
+  grid-area:context;
+  font-size:clamp(1.05rem,1.35vw,1.25rem);
+  color:var(--muted);
+  max-inline-size:38ch;
+  line-height:1.5;
+  align-self:start;
 }
-.cls-head h2{font:800 21px/1.2 'Baloo 2',sans-serif;margin:0;display:flex;align-items:center;gap:8px}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
-.d8{background:var(--c8)} .d7{background:var(--c7)} .d6{background:var(--c6)} .d5{background:var(--c5)}
-.cls-sub{font-size:13.5px;font-weight:700;color:var(--muted)}
+.ts-library > .action{
+  grid-area:action;
+  justify-self:start;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:1rem;
+}
+.ts-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  isolation:isolate;
+  min-block-size:3rem;
+  padding:.75rem 1.5rem;
+  border:0;
+  border-radius:999px;
+  background:var(--mark);
+  color:var(--mark-ink);
+  text-decoration:none;
+  font:600 1.05rem/1.2 inherit;
+  cursor:pointer;
+  transition:transform 200ms cubic-bezier(.23,1,.32,1),opacity 180ms;
+}
+.ts-button:hover{transform:translateY(-1px)}
+.ts-button:active{transform:scale(.98)}
+.ts-button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.quiet-link{
+  font-weight:600;
+  color:var(--muted);
+  text-decoration:none;
+  border-bottom:1.5px solid var(--line);
+  padding-bottom:2px;
+}
+.quiet-link:hover{color:var(--ink);border-bottom-color:var(--ink)}
 
-/* Lesson rows */
-.lessons{display:grid;gap:10px}
-.lesson{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:13px 15px;border-radius:14px;border:1.5px solid var(--line);
-  background:var(--bg);text-decoration:none;color:var(--ink);
+/* === FEATURED WORK: LIVE CLASSROOM TASK === */
+.ts-library > .work{
+  grid-area:work;
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  border-radius:20px;
+  padding:clamp(1.25rem,2.6vw,2rem);
+}
+.work-top{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+  padding-bottom:1rem;
+  border-bottom:1px solid var(--line);
+  margin-bottom:1.15rem;
+}
+.work-label{font-weight:700;font-size:.95rem;color:var(--ink)}
+.sample-tabs{display:flex;flex-wrap:wrap;gap:.35rem}
+.stab{
+  appearance:none;
+  border:1.5px solid var(--line);
+  background:transparent;
+  color:var(--muted);
+  border-radius:999px;
+  padding:.38rem .85rem;
+  font:600 .94rem/1.2 inherit;
+  cursor:pointer;
+}
+.stab[aria-pressed="true"]{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--paper);
+}
+.sample-q{
+  font-size:clamp(1.15rem,1.65vw,1.4rem);
+  font-weight:600;
+  line-height:1.35;
+  margin:0 0 1rem;
+}
+.sample-opts{display:grid;gap:.55rem}
+.sopt{
+  appearance:none;
+  text-align:left;
+  width:100%;
+  padding:.75rem 1rem;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  background:var(--paper);
+  color:var(--ink);
+  font:500 .98rem/1.35 inherit;
+  cursor:pointer;
   transition:border-color .15s,background .15s;
 }
-.lesson:hover{border-color:var(--muted);background:var(--hover)}
-.l-info{flex:1}
-.l-title{font:800 17.5px/1.2 'Baloo 2',sans-serif;display:block}
-.l-desc{font-size:14px;color:var(--muted);font-weight:600;display:block;margin-top:2px}
-.l-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
-.go-link{
-  font:800 14.5px 'Baloo 2',sans-serif;text-decoration:none;
-  padding:7px 14px;border-radius:10px;white-space:nowrap;
+.sopt:hover:not(:disabled){border-color:var(--ink)}
+.sopt.ok{border-color:var(--mark);background:light-dark(#e5f5ee,#133328);font-weight:600}
+.sopt.no{border-color:var(--red);background:light-dark(#fdeaea,#3b1818)}
+.sample-fb{
+  min-block-size:1.6rem;
+  margin-top:.9rem;
+  font-size:.94rem;
+  color:var(--muted);
+  font-weight:500;
 }
-.g8{background:var(--c8bg);color:var(--c8)}
-.g7{background:var(--c7bg);color:var(--c7)}
-.g6{background:var(--c6bg);color:var(--c6)}
-.g5{background:var(--c5bg);color:var(--c5)}
-.pdf-btn{
-  font:700 13.5px Nunito,sans-serif;text-decoration:none;color:var(--muted);
-  border:1.5px solid var(--line);background:var(--surface);
-  padding:6px 11px;border-radius:10px;white-space:nowrap;
+.work-foot{
+  margin-top:1rem;
+  padding-top:.9rem;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.5rem;
+  font-size:.9rem;
+  color:var(--muted);
 }
-.pdf-btn:hover{color:var(--ink);border-color:var(--muted)}
+.work-foot a{font-weight:700;color:var(--mark);text-decoration:none}
+.work-foot a:hover{text-decoration:underline}
 
-/* Sub-links row (for Unit 3 tools) */
-.sub-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
-.sub-chip{
-  font:700 13.5px Nunito,sans-serif;text-decoration:none;color:var(--ink);
-  background:var(--surface);border:1.5px solid var(--line);
-  padding:5px 12px;border-radius:999px;
+@media (max-width:860px){
+  .ts-library{
+    grid-template-columns:1fr;
+    grid-template-areas:
+      "menu"
+      "title"
+      "context"
+      "action"
+      "work";
+    min-block-size:auto;
+  }
 }
-.sub-chip:hover{border-color:var(--c7);color:var(--c7)}
 
-.show-all{
-  display:none;margin:16px auto 0;background:transparent;border:0;
-  color:var(--muted);font:700 14.5px Nunito,sans-serif;cursor:pointer;
-  text-decoration:underline;
+/* === CLASSROOM CATALOGUE (INDEX) === */
+.catalog{
+  max-inline-size:1320px;
+  margin-inline:auto;
+  padding:clamp(1.5rem,3vw,3rem) clamp(min(1.25rem,5vw),3.8vw,4.5rem) 4rem;
 }
-.show-all.vis{display:block}
+.cat-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:1rem;
+  margin-bottom:1.5rem;
+}
+.cat-head h2{
+  font-size:clamp(1.6rem,2.8vw,2.35rem);
+  font-weight:700;
+  letter-spacing:-0.025em;
+  margin:0;
+}
+.filter-bar{display:flex;flex-wrap:wrap;gap:.45rem}
+.fbtn{
+  appearance:none;
+  border:1.5px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  border-radius:999px;
+  padding:.45rem 1rem;
+  font:600 .95rem/1.2 inherit;
+  cursor:pointer;
+}
+.fbtn[aria-pressed="true"]{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--paper);
+}
+
+/* Editorial grade index rows */
+.grade-group{
+  display:grid;
+  grid-template-columns:240px 1fr;
+  gap:1.5rem;
+  padding:1.75rem 0;
+  border-top:1.5px solid var(--line);
+}
+.grade-group.hidden{display:none}
+@media (max-width:760px){
+  .grade-group{grid-template-columns:1fr;gap:.85rem;padding:1.35rem 0}
+}
+.grade-meta h3{
+  font-size:clamp(1.5rem,2.3vw,2rem);
+  font-weight:700;
+  letter-spacing:-0.02em;
+  margin:0 0 .25rem;
+}
+.grade-meta p{margin:0;color:var(--muted);font-size:.95rem}
+
+.grade-items{display:grid;gap:.9rem}
+.entry{
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  padding:1.15rem 1.35rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1.25rem;
+}
+@media (max-width:640px){
+  .entry{flex-direction:column;align-items:flex-start}
+}
+.entry-main h4{
+  font-size:1.2rem;
+  font-weight:700;
+  margin:0 0 .25rem;
+  letter-spacing:-0.015em;
+}
+.entry-main p{margin:0;color:var(--muted);font-size:.95rem;max-inline-size:56ch}
+.entry-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.5rem;
+  max-inline-size:100%;
+}
+.open-btn{
+  text-decoration:none;
+  background:var(--ink);
+  color:var(--paper);
+  font-weight:600;
+  font-size:.94rem;
+  padding:.55rem 1.05rem;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.open-btn:hover{opacity:.88}
+.doc-link{
+  text-decoration:none;
+  color:var(--muted);
+  border:1.5px solid var(--line);
+  font-weight:600;
+  font-size:.88rem;
+  padding:.48rem .85rem;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.doc-link:hover{color:var(--ink);border-color:var(--ink)}
+
+.sub-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.45rem;
+  margin-top:.7rem;
+}
+
+/* Classroom tools note */
+.tools-band{
+  margin-top:2.5rem;
+  padding-top:1.75rem;
+  border-top:1.5px solid var(--line);
+  display:grid;
+  grid-template-columns:240px 1fr;
+  gap:1.5rem;
+}
+@media (max-width:760px){.tools-band{grid-template-columns:1fr;gap:.75rem}}
+.tools-band h3{margin:0;font-size:1.15rem;font-weight:700}
+.tools-list{
+  margin:0;padding:0;list-style:none;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:.85rem 1.5rem;
+  font-size:.95rem;color:var(--muted);
+}
+.tools-list strong{display:block;color:var(--ink);margin-bottom:2px}
 
 footer{
-  margin-top:40px;padding-top:18px;border-top:1.5px solid var(--line);
-  font-size:13.5px;color:var(--muted);font-weight:600;
-  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
-}
-@media(max-width:560px){
-  .lesson{flex-direction:column;align-items:flex-start}
-  .l-actions{width:100%}
+  max-inline-size:1320px;
+  margin:0 auto;
+  padding:1.25rem clamp(min(1.25rem,5vw),3.8vw,4.5rem) 4.5rem;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.75rem;
+  font-size:.9rem;
+  color:var(--muted);
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <p class="eyebrow">dersdinliyorum.com</p>
-    <h1>Murat Hoca'nın Sınıflarına Hoş Geldiniz</h1>
-    <p class="lead">Sınıfını seç, derse hemen başla. Konu anlatımları, etkinlikler ve yazdırılabilir çalışma kağıtları tek yerde.</p>
 
-    <div class="picker" id="picker" role="group" aria-label="Sınıf seç">
-      <button type="button" class="gbtn" aria-pressed="false" data-g="5"><b>5. Sınıf</b><small>Afet Bilinci</small></button>
-      <button type="button" class="gbtn" aria-pressed="false" data-g="6"><b>6. Sınıf</b><small>Ahlak ve Vatandaşlık</small></button>
-      <button type="button" class="gbtn" aria-pressed="false" data-g="7"><b>7. Sınıf</b><small>İngilizce</small></button>
-      <button type="button" class="gbtn" aria-pressed="false" data-g="8"><b>8. Sınıf</b><small>İngilizce (LGS)</small></button>
+<section class="ts-library">
+  <nav class="menu" aria-label="Sınıflar">
+    <a href="index.html" rel="home">Murat Hoca</a>
+    <a href="#sinif-5">5. Sınıf</a>
+    <a href="#sinif-6">6. Sınıf</a>
+    <a href="#sinif-7">7. Sınıf</a>
+    <a href="#sinif-8">8. Sınıf</a>
+  </nav>
+
+  <h1 class="title">Murat Hoca'nın Sınıflarına Hoş Geldiniz</h1>
+
+  <p class="context">5, 6, 7 ve 8. sınıflar için etkileşimli konu anlatımları, sınıf içi etkinlikler, sesli kelime kartları ve yazdırılabilir yazılı kağıtları.</p>
+
+  <div class="action">
+    <a class="ts-button" href="#dersler">Dersleri İncele</a>
+    <a class="quiet-link" href="#araclar">Akıllı tahta araçları</a>
+  </div>
+
+  <div class="work" aria-label="Örnek ders sorusu">
+    <div class="work-top">
+      <span class="work-label">Dersten canlı bir örnek dene</span>
+      <div class="sample-tabs" id="sTabs">
+        <button type="button" class="stab" aria-pressed="true" data-s="0">8. Sınıf</button>
+        <button type="button" class="stab" aria-pressed="false" data-s="1">7. Sınıf</button>
+        <button type="button" class="stab" aria-pressed="false" data-s="2">6. Sınıf</button>
+        <button type="button" class="stab" aria-pressed="false" data-s="3">5. Sınıf</button>
+      </div>
     </div>
-  </header>
+    <p class="sample-q" id="sQ"></p>
+    <div class="sample-opts" id="sOpts"></div>
+    <div class="sample-fb" id="sFb"></div>
+    <div class="work-foot">
+      <span id="sUnit"></span>
+      <a id="sLink" href="on-the-phone.html">Bu derse geç</a>
+    </div>
+  </div>
+</section>
 
-  <main class="classes" id="classes">
-    <!-- 8. SINIF -->
-    <section class="cls" data-grade="8">
-      <div class="cls-head">
-        <h2><span class="dot d8"></span>8. Sınıf</h2>
-        <span class="cls-sub">İngilizce · LGS</span>
-      </div>
-      <div class="lessons">
-        <div class="lesson">
-          <div class="l-info">
-            <span class="l-title">Unit 4: On The Phone — Çağrı Merkezi</span>
-            <span class="l-desc">Canlı telefon görüşmeleri, LGS kalıpları, 72 kelime, Artı/Eksi oyunu ve testler.</span>
+<main class="catalog" id="dersler">
+  <div class="cat-head">
+    <h2>Sınıfını Seç</h2>
+    <div class="filter-bar" id="fBar" role="group" aria-label="Sınıf filtresi">
+      <button type="button" class="fbtn" aria-pressed="true" data-g="all">Tümü</button>
+      <button type="button" class="fbtn" aria-pressed="false" data-g="8">8. Sınıf</button>
+      <button type="button" class="fbtn" aria-pressed="false" data-g="7">7. Sınıf</button>
+      <button type="button" class="fbtn" aria-pressed="false" data-g="6">6. Sınıf</button>
+      <button type="button" class="fbtn" aria-pressed="false" data-g="5">5. Sınıf</button>
+    </div>
+  </div>
+
+  <!-- 8. SINIF -->
+  <section class="grade-group" id="sinif-8" data-grade="8">
+    <div class="grade-meta">
+      <h3>8. Sınıf</h3>
+      <p>İngilizce · LGS Hazırlık</p>
+    </div>
+    <div class="grade-items">
+      <article class="entry">
+        <div class="entry-main">
+          <h4>Unit 4: On The Phone</h4>
+          <p>6 adımlı ders akışı: 72 sesli kelime, LGS telefon kalıpları, canlı çağrı simülatörü, Artı/Eksi oyunu ve 20 soruluk final testi.</p>
+        </div>
+        <div class="entry-links">
+          <a class="doc-link" href="pdf/on-the-phone-calisma-kagidi.pdf" target="_blank">Çalışma Kağıdı</a>
+          <a class="doc-link" href="pdf/8-sinif-ingilizce-ornek-yazili.pdf" target="_blank">Örnek Yazılı</a>
+          <a class="open-btn" href="on-the-phone.html">Dersi Aç</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 7. SINIF -->
+  <section class="grade-group" id="sinif-7" data-grade="7">
+    <div class="grade-meta">
+      <h3>7. Sınıf</h3>
+      <p>İngilizce</p>
+    </div>
+    <div class="grade-items">
+      <article class="entry">
+        <div class="entry-main">
+          <h4>Unit 4: Wild Animals — Hayvanat Bahçesi</h4>
+          <p>5 yaşam alanı, 16 hayvan kimlik kartı, 75 sesli kelime, should/shouldn't koruyucu oyunu ve kayıp türler müzesi.</p>
+        </div>
+        <div class="entry-links">
+          <a class="doc-link" href="pdf/wild-animals-calisma-kagidi.pdf" target="_blank">Çalışma Kağıdı</a>
+          <a class="doc-link" href="pdf/7-sinif-ingilizce-ornek-yazili.pdf" target="_blank">Örnek Yazılı</a>
+          <a class="open-btn" href="hayvanat-bahcesi.html">Dersi Aç</a>
+        </div>
+      </article>
+
+      <article class="entry" style="flex-direction:column;align-items:stretch">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+          <div class="entry-main">
+            <h4>Unit 3: Biographies &amp; Simple Past Tense</h4>
+            <p>Geçmiş zaman makinesi, düzenli/düzensiz fiil oyunu, ünlü hayatlar ve yazdırılabilir sınıf kartları.</p>
           </div>
-          <div class="l-actions">
-            <a class="pdf-btn" href="pdf/on-the-phone-calisma-kagidi.pdf" target="_blank">Çalışma Kağıdı</a>
-            <a class="pdf-btn" href="pdf/8-sinif-ingilizce-ornek-yazili.pdf" target="_blank">Örnek Yazılı</a>
-            <a class="go-link g8" href="on-the-phone.html">Derse Git →</a>
+          <div class="entry-links">
+            <a class="doc-link" href="pdf/past-tense-calisma-kagidi.pdf" target="_blank">Çalışma Kağıdı</a>
+            <a class="doc-link" href="pdf/7-sinif-ingilizce-ornek-yazili.pdf" target="_blank">Örnek Yazılı</a>
+            <a class="open-btn" href="zaman-makinesi.html">Zaman Makinesi</a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 7. SINIF -->
-    <section class="cls" data-grade="7">
-      <div class="cls-head">
-        <h2><span class="dot d7"></span>7. Sınıf</h2>
-        <span class="cls-sub">İngilizce</span>
-      </div>
-      <div class="lessons">
-        <div class="lesson">
-          <div class="l-info">
-            <span class="l-title">Unit 4: Wild Animals — Murat'ın Hayvanat Bahçesi</span>
-            <span class="l-desc">Yaşam alanları, hayvan kimlik kartları, 75 kelime, should/shouldn't oyunu ve kayıp türler.</span>
-          </div>
-          <div class="l-actions">
-            <a class="pdf-btn" href="pdf/wild-animals-calisma-kagidi.pdf" target="_blank">Çalışma Kağıdı</a>
-            <a class="pdf-btn" href="pdf/7-sinif-ingilizce-ornek-yazili.pdf" target="_blank">Örnek Yazılı</a>
-            <a class="go-link g7" href="hayvanat-bahcesi.html">Derse Git →</a>
-          </div>
+        <div class="sub-links">
+          <a class="doc-link" href="biyografi.html">Biographies (Ünite 3)</a>
+          <a class="doc-link" href="oyun.html">Fiil Oyunu (V1 → V2)</a>
+          <a class="doc-link" href="kartlar.html">Yazdırılabilir Kartlar</a>
         </div>
+      </article>
+    </div>
+  </section>
 
-        <div class="lesson" style="flex-direction:column;align-items:stretch;gap:10px">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-            <div class="l-info">
-              <span class="l-title">Unit 3: Biographies &amp; Simple Past Tense</span>
-              <span class="l-desc">Geçmiş zaman konu anlatımı, fiil oyunu, ünlü hayatlar ve kelime kartları.</span>
-            </div>
-            <div class="l-actions">
-              <a class="pdf-btn" href="pdf/past-tense-calisma-kagidi.pdf" target="_blank">Çalışma Kağıdı</a>
-              <a class="pdf-btn" href="pdf/7-sinif-ingilizce-ornek-yazili.pdf" target="_blank">Örnek Yazılı</a>
-              <a class="go-link g7" href="zaman-makinesi.html">Zaman Makinesi →</a>
-            </div>
-          </div>
-          <div class="sub-row">
-            <a class="sub-chip" href="biyografi.html">Biographies (Ünite 3)</a>
-            <a class="sub-chip" href="oyun.html">Fiil Oyunu (V1 → V2)</a>
-            <a class="sub-chip" href="kartlar.html">Yazdırılabilir Kartlar</a>
-          </div>
+  <!-- 6. SINIF -->
+  <section class="grade-group" id="sinif-6" data-grade="6">
+    <div class="grade-meta">
+      <h3>6. Sınıf</h3>
+      <p>Ahlak ve Vatandaşlık Eğitimi</p>
+    </div>
+    <div class="grade-items">
+      <article class="entry">
+        <div class="entry-main">
+          <h4>Değerler Pusulası (MEB 6 Ünite)</h4>
+          <p>Haftalık 1 ders saatine uygun ünite hikâyeleri, ahlaki ikilemler, kısa filmler, sınıf mahkemesi ve yaratıcı drama atölyesi.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- 6. SINIF -->
-    <section class="cls" data-grade="6">
-      <div class="cls-head">
-        <h2><span class="dot d6"></span>6. Sınıf</h2>
-        <span class="cls-sub">Ahlak ve Vatandaşlık Eğitimi</span>
-      </div>
-      <div class="lessons">
-        <div class="lesson">
-          <div class="l-info">
-            <span class="l-title">Değerler Pusulası (6 Ünite)</span>
-            <span class="l-desc">Haftalık hikâyeler, ahlaki ikilemler, kısa filmler, sınıf mahkemesi ve yaratıcı drama.</span>
-          </div>
-          <div class="l-actions">
-            <a class="go-link g6" href="ahlak-vatandaslik.html">Derse Git →</a>
-          </div>
+        <div class="entry-links">
+          <a class="open-btn" href="ahlak-vatandaslik.html">Dersi Aç</a>
         </div>
-      </div>
-    </section>
+      </article>
+    </div>
+  </section>
 
-    <!-- 5. SINIF -->
-    <section class="cls" data-grade="5">
-      <div class="cls-head">
-        <h2><span class="dot d5"></span>5. Sınıf</h2>
-        <span class="cls-sub">Afet Bilinci Eğitimi</span>
-      </div>
-      <div class="lessons">
-        <div class="lesson">
-          <div class="l-info">
-            <span class="l-title">Afet Kahramanları Akademisi</span>
-            <span class="l-desc">Afet türleri, afet çantası oyunu, Çök-Kapan-Tutun, 112, Türkiye fay hatları ve aile planı.</span>
-          </div>
-          <div class="l-actions">
-            <a class="go-link g5" href="afet-bilinci.html">Derse Git →</a>
-          </div>
+  <!-- 5. SINIF -->
+  <section class="grade-group" id="sinif-5" data-grade="5">
+    <div class="grade-meta">
+      <h3>5. Sınıf</h3>
+      <p>Afet Bilinci Eğitimi</p>
+    </div>
+    <div class="grade-items">
+      <article class="entry">
+        <div class="entry-main">
+          <h4>Afet Kahramanları Akademisi</h4>
+          <p>9 afet türü, afet çantası oyunu, Çök-Kapan-Tutun senaryoları, 112, Türkiye fay hatları, canlı AFAD kaynakları ve aile afet planı.</p>
         </div>
-      </div>
-    </section>
-  </main>
+        <div class="entry-links">
+          <a class="open-btn" href="afet-bilinci.html">Dersi Aç</a>
+        </div>
+      </article>
+    </div>
+  </section>
 
-  <button type="button" class="show-all" id="showAll">Tüm sınıfları göster</button>
+  <section class="tools-band" id="araclar">
+    <h3>Sınıf içi araçlar</h3>
+    <ul class="tools-list">
+      <li><strong>Sesli İngilizce okuma</strong>Kelime kartları, metinler ve telefon diyalogları normal ve yavaş hızda dinlenebilir.</li>
+      <li><strong>Tahta modu ve kalem</strong>Sağ alttaki araç çubuğuyla yazıları büyütebilir, ekran üzerinde fosforlu kalemle çizebilirsiniz.</li>
+      <li><strong>Sınıf sayacı ve yanlışlarım</strong>Etkinlikler için geri sayım sayacı ve öğrencinin yanlış yaptığı soruların tekrar kutusu.</li>
+    </ul>
+  </section>
+</main>
 
-  <footer>
-    <span>Murat Hoca · Ders Materyalleri</span>
-    <span>Sağ alttaki araç çubuğundan Tahta Modu ve Tema seçebilirsiniz.</span>
-  </footer>
-</div>
+<footer>
+  <span>Murat Hoca · dersdinliyorum.com</span>
+  <span>Ücretsiz, reklamsız ortaokul ders materyalleri</span>
+</footer>
 
 <script>
-let active = null;
-const btns = document.querySelectorAll('#picker .gbtn');
-const secs = document.querySelectorAll('#classes .cls');
-const allBtn = document.getElementById('showAll');
-
-function applyFilter(g){
-  active = active === g ? null : g;
-  btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.g === active));
-  secs.forEach(s => s.classList.toggle('hidden', active !== null && s.dataset.grade !== active));
-  allBtn.classList.toggle('vis', active !== null);
+const SAMPLES=[
+  {unit:'8. Sınıf · Unit 4: On The Phone',href:'on-the-phone.html',
+   q:'Telefonda kendini tanıtırken hangisi doğrudur?',
+   opts:[['Hello, this is Efe speaking.',true,'Doğru! Telefonda "I am" yerine "This is ... speaking" kullanılır.'],
+         ['Hello, I am Efe on phone.',false,'Telefonda kendini tanıtırken "I am" değil, "This is ..." kullanılır.'],
+         ['Hello, my name Efe calling.',false,'Doğrusu: "Hello, this is Efe speaking."']]},
+  {unit:'7. Sınıf · Unit 4: Wild Animals',href:'hayvanat-bahcesi.html',
+   q:'Nesli tehlikedeki hayvanları korumak için hangisi doğrudur?',
+   opts:[['We shouldn\'t hunt wild animals.',true,'Doğru! should / shouldn\'t sonrasında fiil yalın (V1) gelir.'],
+         ['We shouldn\'t to hunt wild animals.',false,'Dikkat: should / shouldn\'t sonrasında "to" gelmez.'],
+         ['We should hunting wild animals.',false,'Doğrusu: "We shouldn\'t hunt wild animals."']]},
+  {unit:'6. Sınıf · Ahlak ve Vatandaşlık',href:'ahlak-vatandaslik.html',
+   q:'Maçta top senden dışarı çıktı ama hakem görmedi. Dürüstçe söylemen hangi değerdir?',
+   opts:[['Fair Play (Adil Oyun)',true,'Doğru! Sporda haksız avantajı kabul etmemek Fair Play örneğidir.'],
+         ['İsraf',false,'İsraf kaynakların gereksiz tüketimidir. Doğrusu: Fair Play.'],
+         ['İntihal',false,'İntihal kaynak göstermeden kopyalamadır. Doğrusu: Fair Play.']]},
+  {unit:'5. Sınıf · Afet Bilinci',href:'afet-bilinci.html',
+   q:'Deprem sırasında sınıftayken ilk yapman gereken hareket hangisidir?',
+   opts:[['Sıranın yanında Çök – Kapan – Tutun',true,'Doğru! Merdiven ve pencerelerden uzak durup hedef küçültmek hayat kurtarır.'],
+         ['Hemen merdivenlere koşmak',false,'Sarsıntı sırasında merdivenler en riskli yerlerdir.'],
+         ['Pencereyi açıp dışarı bakmak',false,'Cam kırıkları tehlikelidir; sıranın yanında Çök-Kapan-Tutun yapılmalıdır.']]}
+];
+let curS=0;
+function renderSample(i){
+  curS=i;
+  const s=SAMPLES[i];
+  document.querySelectorAll('#sTabs .stab').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  document.getElementById('sQ').textContent=s.q;
+  document.getElementById('sFb').textContent='';
+  document.getElementById('sUnit').textContent=s.unit;
+  document.getElementById('sLink').href=s.href;
+  const box=document.getElementById('sOpts');
+  box.innerHTML=s.opts.map((o,k)=>`<button type="button" class="sopt" data-k="${k}">${o[0]}</button>`).join('');
 }
-document.getElementById('picker').addEventListener('click', e => {
-  const b = e.target.closest('.gbtn');
-  if (b) applyFilter(b.dataset.g);
+document.getElementById('sTabs').addEventListener('click',e=>{
+  const b=e.target.closest('.stab');if(b)renderSample(+b.dataset.s);
 });
-allBtn.addEventListener('click', () => applyFilter(active));
+document.getElementById('sOpts').addEventListener('click',e=>{
+  const b=e.target.closest('.sopt');if(!b||b.disabled)return;
+  const s=SAMPLES[curS], pick=s.opts[+b.dataset.k];
+  document.querySelectorAll('#sOpts .sopt').forEach((x,k)=>{
+    x.disabled=true;
+    if(s.opts[k][1])x.classList.add('ok');
+  });
+  if(!pick[1])b.classList.add('no');
+  document.getElementById('sFb').textContent=pick[2];
+});
+renderSample(0);
+
+document.getElementById('fBar').addEventListener('click',e=>{
+  const b=e.target.closest('.fbtn');if(!b)return;
+  const g=b.dataset.g;
+  document.querySelectorAll('#fBar .fbtn').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.grade-group').forEach(sec=>sec.classList.toggle('hidden',g!=='all'&&sec.dataset.grade!==g));
+});
 </script>
 <script src="ders-kit.js"></script>
 </body>
