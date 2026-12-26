@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="ders-kit.css">
+<link rel="stylesheet" href="ders-olay.css">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#b91c1c,#2c0a0a);--field:light-dark(#991b1b,#451111);
@@ -100,6 +101,8 @@ label{font-weight:800;font-size:15px;color:var(--soft);display:grid;gap:4px}
 <main class="lvl" id="lvl" aria-live="polite"></main>
 </div>
 
+<script src="ders-olay.js"></script>
+<script src="afet-olaylar.js"></script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -326,7 +329,27 @@ const SEC=[
    draw();
  }},
 
-{id:'112',name:'4. 📞 112 & Evreler',title:'112 Acil Çağrı & Afet Yönetimi',kick:'Tek numara hayat kurtarır!',
+{id:'olaylar',name:'4. 🔀 Yaşayan Olaylar',title:'Olayın İçindesin: Karar Ver!',kick:'6 olay · iki karar · yanlış yolda da ne öğrendiğimize bakarız',
+ html:()=>`<p class="not-ogr">👩‍🏫 Öğretmene not: Sınıfta afet yaşamış öğrenciler olabilir. Oyunlara katılmak gönüllü olsun; üzülen öğrenci izleyici ya da oy sayıcı olabilir.</p><p>Olayı okuyun, elleri sayıp <b>✋ +1</b> ile oylayın, sonra bir yol seçin. Riskli sona varırsanız geri dönüp kararı değiştirin!</p><div id="olWrap"></div>`,
+ init(){DDO.story('olWrap',AFET.stories)}},
+
+{id:'av',name:'5. 🔎 Tehlike Avı',title:'Odadaki Tehlikeleri Bul',kick:'İki oda · tahtada dokunarak oynanır',
+ html:()=>`<p>Sarsıntı olmadan önce tehlikeyi bulan kazanır! Resme dokunun. Dikkat: Bazı yerler zaten güvenli.</p><div id="huWrap"></div><p class="mean">🏠 <b>Ev görevi:</b> Bir büyüğünle kendi odanda aynı avı yap, bulduğun iki tehlikeyi yaz.</p>`,
+ init(){DDO.hunt('huWrap',AFET.rooms)}},
+
+{id:'sirala',name:'6. 🔢 Adımları Sırala',title:'Önce Hangisi?',kick:'6 durum · doğru sırayı sınıfça bulun',
+ html:()=>`<div id="orWrap"></div>`,
+ init(){DDO.order('orWrap',AFET.orders)}},
+
+{id:'haber',name:'7. 🕵️ Haber Dedektifi',title:'Bu Mesajı Paylaşır mısın?',kick:'8 kurgu mesaj · doğru bilgi de hayat kurtarır',
+ html:()=>`<p>Afet zamanı telefonlara çok mesaj gelir. Kaynağa bakın ve karar verin. <span class="mean">(Mesajların hepsi ders için uydurulmuştur.)</span></p><div id="ruWrap"></div>`,
+ init(){DDO.rumor('ruWrap',AFET.rumors)}},
+
+{id:'ayakta',name:'8. 🙋 Ayağa Kalk!',title:'Hareketli Afet Oyunları',kick:'Hazırım · donuk fotoğraf · dört köşe',
+ html:()=>`<div id="mvWrap"></div>`,
+ init(){DDO.move('mvWrap',AFET.moves)}},
+
+{id:'112',name:'9. 📞 112 & Evreler',title:'112 Acil Çağrı & Afet Yönetimi',kick:'Tek numara hayat kurtarır!',
  html:()=>`<div class="call112">
    <div><h3 style="margin:0 0 4px;color:#fff">🇹🇷 Türkiye'de Tüm Acil Durumlar Tek Numara!</h3><p style="margin:0;color:#fee2e2;font-weight:700">Ambulans · İtfaiye · Polis · Jandarma · AFAD · Orman Yangını</p></div>
    <div class="big112">📞 112</div>
@@ -346,7 +369,7 @@ const SEC=[
    <div class="rule y"><b>4. İyileştirme</b>Afet sonrası yaraların sarılması ve hayatın normale dönmesi.</div>
  </div>`},
 
-{id:'turkiye',name:'5. 🗺️ Türkiye & İlginç Bilgiler',title:'Fay Hatları, Meteoroloji Kodları & İlginç Gerçekler',kick:'MEB Afet Bilinci derinleştirme & "Biliyor muydun?"',
+{id:'turkiye',name:'10. 🗺️ Türkiye & İlginç Bilgiler',title:'Fay Hatları, Meteoroloji Kodları & İlginç Gerçekler',kick:'MEB Afet Bilinci derinleştirme & "Biliyor muydun?"',
  html:()=>`<h3>🇹🇷 Türkiye'nin 3 Büyük Fay Hattı</h3>
  <div class="rules">
    <div class="rule"><b>KAF (Kuzey Anadolu Fay Hattı)</b>Saros Körfezi'nden başlayıp Marmara ve Karadeniz güneyinden Doğu Anadolu'ya uzanır. Dünyanın en aktif fay hatlarındandır.</div>
@@ -375,7 +398,7 @@ const SEC=[
    <div class="rule g"><b>🏜️ Erozyon ≠ Heyelan!</b>Heyelan toprağın ANİDEN kaymasıdır; erozyon ise verimli toprağın yıllar içinde YAVAŞÇA aşınmasıdır.</div>
  </div>`},
 
-{id:'kaynaklar',name:'6. 🎬 Video & Canlı Araçlar',title:'Resmî Eğitim Videoları & Canlı Afet Araçları',kick:'Akıllı tahtada tek tıkla açıp izletebileceğiniz güvenli kaynaklar',
+{id:'kaynaklar',name:'11. 🎬 Video & Canlı Araçlar',title:'Resmî Eğitim Videoları & Canlı Afet Araçları',kick:'Akıllı tahtada tek tıkla açıp izletebileceğiniz güvenli kaynaklar',
  html:()=>`<p>Ders saatinde akıllı tahtada öğrencilere doğrudan izletebileceğiniz veya canlı inceleyebileceğiniz <b>resmî AFAD, MGM ve e-Devlet</b> kaynakları:</p>
  <div class="rules">
    <div class="rule"><b>🎬 AFAD Resmî YouTube Kanalı</b>"Çök-Kapan-Tutun", "Afet Farkındalık Eğitimi" ve çocuklar için animasyon kamu spotları.<br><a class="go" style="margin-top:10px;font-size:15px;min-height:40px" href="https://www.youtube.com/@AFADBaskanlk/search?query=%C3%A7%C3%B6k%20kapan%20tutun" target="_blank" rel="noopener">▶ Videoları Aç →</a></div>
@@ -384,13 +407,9 @@ const SEC=[
    <div class="rule g"><b>📍 Toplanma Alanı Sorgulama (Ödev)</b>Öğrencilere ev ödevi: Ailenle birlikte e-Devlet'ten evine en yakın toplanma alanını öğren!<br><a class="go" style="margin-top:10px;font-size:15px;min-height:40px" href="https://www.turkiye.gov.tr/afet-ve-acil-durum-yonetimi-acil-toplanma-alani-sorgulama" target="_blank" rel="noopener">📍 Sorgulama Sayfası →</a></div>
  </div>`},
 
-{id:'drama',name:'7. 🎭 Afet Draması',title:'Afet Tiyatrosu & Canlı Rol Oyunu',kick:'112 canlandırması, komik afet çantası skeci ve rastgele tatbikat çarkı!',
+{id:'drama',name:'12. 🎭 Afet Draması',title:'Afet Tiyatrosu & Canlı Rol Oyunu',kick:'112 canlandırması, komik afet çantası skeci ve rastgele tatbikat çarkı!',
  html:()=>`<p>Afet bilinci en iyi <b>canlandırarak</b> öğrenilir! Tahtaya gönüllü öğrencileri çağırın, hazır skeçleri oynayın ya da rastgele tatbikat görevi çekin!</p>
- <div class="chips" id="adTabs">
-   <button type="button" class="chip" aria-pressed="true" data-ad="0">📞 Skeç 1: Alo 112! (2 Kişi)</button>
-   <button type="button" class="chip" aria-pressed="false" data-ad="1">🎒 Skeç 2: Çanta Komedisi (3 Kişi)</button>
- </div>
- <div id="adScript" class="d-card"></div>
+ <div id="adScript"></div>
 
  <h3>🎲 Rastgele Tatbikat &amp; Drama Görevi Çek!</h3>
  <div class="dil-stage" style="text-align:center">
@@ -419,15 +438,7 @@ const SEC=[
         ['Baba','İşte şimdi tam bir Afet Kahramanları takımı olduk!']
       ]}
    ];
-   const draw=i=>{
-     const s=SCRIPTS[i];
-     document.querySelectorAll('#adTabs .chip').forEach((c,k)=>c.setAttribute('aria-pressed',k===i));
-     document.getElementById('adScript').innerHTML=`<h4 style="margin:0 0 4px;font:800 20px 'Baloo 2',sans-serif">${esc(s.t)}</h4>
-       <p class="mean" style="margin:0 0 10px"><b>🎭 Roller:</b> ${esc(s.roles)}</p>
-       <div style="display:grid;gap:7px">${s.lines.map(([w,tx])=>`<div style="background:var(--card);border-radius:12px;padding:9px 13px;border:1.5px solid var(--line)"><b style="color:var(--acc)">${esc(w)}:</b> ${esc(tx)}</div>`).join('')}</div>`;
-   };
-   document.getElementById('adTabs').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)draw(+c.dataset.ad)});
-   draw(0);
+   DDO.stage('adScript',SCRIPTS.concat(AFET.dramas),['📞 Alo 112!','🎒 Çanta Komedisi','🔔 Tatbikatın Yıldızı','📍 Eksik Var','📱 Telefon Çekmiyor','🕵️ Duydunuz mu?']);
 
    const TASKS=[
      ['🏫 Sınıfta Deprem Anı','Öğretmen "Sarsıntı başladı!" dediğinde tüm sınıf 5 saniyede sessizce ÇÖK-KAPAN-TUTUN pozisyonunda donuk imge (heykel) olsun!'],
@@ -443,7 +454,7 @@ const SEC=[
    spin();
  }},
 
-{id:'plan',name:'8. 🏠 Aile Afet Planım',title:'Aile Afet & Toplanma Planımı Oluşturuyorum',kick:'Ailenle birlikte doldur ve buzdolabına as!',
+{id:'plan',name:'13. 🏠 Aile Afet Planım',title:'Aile Afet & Toplanma Planımı Oluşturuyorum',kick:'Ailenle birlikte doldur ve buzdolabına as!',
  html:()=>`<p>Her ailenin afet öncesi bir buluşma planı olmalıdır. Kutuları doldur, plan kartını kopyala veya yazdır!</p>
  <div class="form">
    <label>Ailemizin Adı<input type="text" id="a_fam" value="Öztürk Ailesi"></label>
@@ -462,7 +473,7 @@ const SEC=[
    build();
  }},
 
-{id:'test',name:'9. 🏆 Afet Testi',title:'5. Sınıf Afet Bilinci Değerlendirme Testi',kick:'10 soruluk sınav',
+{id:'test',name:'14. 🏆 Afet Testi',title:'5. Sınıf Afet Bilinci Değerlendirme Testi',kick:'10 soruluk sınav',
  html:()=>`<div id="final"></div>`,
  init(){mountQuiz('final',TEST_Q,'Tebrikler, Sertifikalı Afet Kahramanısın! 🚨🏆')}}
 ];
@@ -471,7 +482,7 @@ let cur=0;const nav=document.getElementById('steps'),lvl=document.getElementById
 nav.innerHTML=SEC.map(l=>`<a href="#${l.id}">${esc(l.name)}</a>`).join('');
 function open(){
   const h=location.hash.slice(1);const k=SEC.findIndex(l=>l.id===h);cur=k<0?0:k;const L=SEC[cur];
-  nav.querySelectorAll('a').forEach((a,i)=>a.setAttribute('aria-current',i===cur));
+  nav.querySelectorAll('a').forEach((a,i)=>a.setAttribute('aria-current',i===cur));nav.scrollLeft=nav.children[cur].offsetLeft-nav.offsetLeft-60;
   lvl.innerHTML=`<p class="kick">${esc(L.kick)}</p><h2>${esc(L.title)}</h2>${L.html()}<div class="nav">${cur>0?`<a class="go ghost" href="#${SEC[cur-1].id}">← Geri</a>`:'<span></span>'}${cur<SEC.length-1?`<a class="go" href="#${SEC[cur+1].id}">Sonraki bölüm →</a>`:''}</div>`;
   if(L.init)L.init();
 }

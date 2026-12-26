@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="ders-kit.css">
+<link rel="stylesheet" href="ders-olay.css">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#b45309,#271507);--field:light-dark(#92400e,#3d200a);
@@ -105,6 +106,8 @@ label{font-weight:800;font-size:15px;color:var(--soft);display:grid;gap:4px}
 <main class="lvl" id="lvl" aria-live="polite"></main>
 </div>
 
+<script src="ders-olay.js"></script>
+<script src="ahlak-olaylar.js"></script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -304,7 +307,19 @@ const SEC=[
    draw();
  }},
 
-{id:'kavramlar',name:'3. 🃏 Kavram Kartları',title:'20 Temel Ahlak ve Vatandaşlık Kavramı',kick:'Slayt modu ve çevirmeli kartlar',
+{id:'olaylar',name:'3. 🔀 Yaşayan Olaylar',title:'Bizim Kararımız, Bizim Sonumuz',kick:'5 olay · her olayda 6 farklı son · el kaldırarak sınıfça oynanır',
+ html:()=>`<p>Olayı okuyun, elleri sayıp <b>✋ +1</b> ile oylayın, sonra bir yol seçin. Burada tek doğru cevap yok: Her yolun bir kazancı, bir bedeli var.</p><div id="olWrap"></div>`,
+ init(){DDO.story('olWrap',AHLAK.stories)}},
+
+{id:'bakis',name:'4. 👀 Kimin Gözünden?',title:'Aynı Olay, Üç Ayrı Göz',kick:'Empati oyunu · düşünceyi sahibiyle eşleştir',
+ html:()=>`<p>Bir olayı üç kişi yaşadı ama üçü de başka şey gördü. Hangi düşünce kimin?</p><div id="eyWrap"></div>`,
+ init(){DDO.eyes('eyWrap',AHLAK.eyes)}},
+
+{id:'ayakta',name:'5. 🙋 Ayağa Kalk!',title:'Yerinden Kalk, Fikrini Göster',kick:'Canlı terazi · dört köşe · donuk fotoğraf',
+ html:()=>`<div id="mvWrap"></div>`,
+ init(){DDO.move('mvWrap',AHLAK.moves)}},
+
+{id:'kavramlar',name:'6. 🃏 Kavram Kartları',title:'20 Temel Ahlak ve Vatandaşlık Kavramı',kick:'Slayt modu ve çevirmeli kartlar',
  html:()=>`<div class="chips" id="cm"><button type="button" class="chip" aria-pressed="true" data-m="seq">📽️ Slayt Modu</button><button type="button" class="chip" aria-pressed="false" data-m="flip">🃏 Çevirmeli Kartlar</button></div><div id="cBody"></div>`,
  init(){
    let i=0,mode='seq';const body=document.getElementById('cBody');
@@ -327,7 +342,7 @@ const SEC=[
    draw();
  }},
 
-{id:'oyun',name:'4. ✅ Doğru / Yanlış',title:'Ortak Yaşam & Vatandaşlık Oyunu',kick:'Hızlı sınıf içi değerlendirme oyunu',
+{id:'oyun',name:'7. ✅ Doğru / Yanlış',title:'Ortak Yaşam & Vatandaşlık Oyunu',kick:'Hızlı sınıf içi değerlendirme oyunu',
  html:()=>`<p>Ekrandaki cümle ahlak ve vatandaşlık kurallarına göre <b>✅ DOĞRU</b> mu, <b>❌ YANLIŞ</b> mı?</p><div id="tfBox"></div>`,
  init(){
    let deck,idx,score,locked;const box=document.getElementById('tfBox');
@@ -347,7 +362,7 @@ const SEC=[
    start();
  }},
 
-{id:'sahsiyetler',name:'5. 🌟 Örnek Şahsiyetler',title:'Örnek Şahsiyetler, Çocuk Hakları & Kültürümüz',kick:'MEB kazanımı: Güzel ahlakı temsil eden örnek kişiler ve kültürel değerlerimiz',
+{id:'sahsiyetler',name:'8. 🌟 Örnek Şahsiyetler',title:'Örnek Şahsiyetler, Çocuk Hakları & Kültürümüz',kick:'MEB kazanımı: Güzel ahlakı temsil eden örnek kişiler ve kültürel değerlerimiz',
  html:()=>`<h3>🌟 Güzel Ahlakı Temsil Eden 6 Örnek Şahsiyet</h3>
  <div class="u-grid">
    <div class="u-box"><b>🕊️ Yunus Emre</b><em>Sevgi ve Hoşgörü</em><br>"Yaratılanı hoş gör, Yaratandan ötürü." İnsanları kırmadan, sevgiyle kucaklamayı öğretti.</div>
@@ -372,7 +387,7 @@ const SEC=[
    <div class="u-box"><b>📒 Zimem Defteri</b>Durumu iyi olanlar bakkalın veresiye defterinden rastgele sayfalar seçip tanımadığı komşularının borçlarını gizlice öderdi.</div>
  </div>`},
 
-{id:'kaynaklar',name:'6. 🎬 Film & Kaynaklar',title:'Kısa Animasyon Filmler, Resmî Kaynaklar & Ders Planı',kick:'Akıllı tahtada 3–5 dakikada izletip tartıştırabileceğiniz ödüllü filmler!',
+{id:'kaynaklar',name:'9. 🎬 Film & Kaynaklar',title:'Kısa Animasyon Filmler, Resmî Kaynaklar & Ders Planı',kick:'Akıllı tahtada 3–5 dakikada izletip tartıştırabileceğiniz ödüllü filmler!',
  html:()=>`<h3>🎬 Ödüllü Kısa Animasyonlar (Sözsüz — 3–6 dk)</h3>
  <p class="mean" style="margin:0 0 10px">Tam kritik sahnede videoyu durdurup <b>"Sence şimdi ne olacak?"</b> diye sorun — tüm sınıf derse kilitlenir!</p>
  <div class="u-grid">
@@ -389,18 +404,12 @@ const SEC=[
    <div class="u-box"><b>🧒 UNICEF Çocuk Hakları</b>BM Çocuk Hakları Sözleşmesi'nin çocuk dostu özeti.<br><a class="go ghost" style="margin-top:8px;font-size:14px;min-height:38px" href="https://www.unicef.org/turkiye/%C3%A7ocuk-haklar%C4%B1na-dair-s%C3%B6zle%C5%9Fme" target="_blank" rel="noopener">📘 Çocuk Hakları →</a></div>
    <div class="u-box"><b>📚 MEB EBA Platformu</b>Resmî ders kitapları ve etkileşimli değerler içerikleri.<br><a class="go ghost" style="margin-top:8px;font-size:14px;min-height:38px" href="https://www.eba.gov.tr/" target="_blank" rel="noopener">🎓 EBA'ya Git →</a></div>
  </div>
- <div class="discuss"><b>⏱️ Haftalık 1 Ders Saati (40 dk) Örnek Akış Planı</b>1) <b>10 dk:</b> 1. Bölümden o haftanın ünitesi + örnek hikâye.<br>2) <b>15 dk:</b> 1 kısa animasyon izle ("Durdur &amp; Sor") veya "Sen Olsan?" ikilemini tartış.<br>3) <b>10 dk:</b> 7. Bölümden Mini Tiyatro / Sınıf Mahkemesi / Pandomim yap.<br>4) <b>5 dk:</b> <b>💌 Haftanın Gizli İyilik Görevini</b> çekip dersi bitir!</div>`},
+ <div class="discuss"><b>⏱️ Haftalık 1 Ders Saati (40 dk) Örnek Akış Planı</b>1) <b>10 dk:</b> 1. Bölümden o haftanın ünitesi + örnek hikâye.<br>2) <b>15 dk:</b> 1 kısa animasyon izle ("Durdur &amp; Sor") veya "Sen Olsan?" ikilemini tartış.<br>3) <b>10 dk:</b> 10. Bölümden Mini Tiyatro / Sınıf Mahkemesi / Pandomim yap.<br>4) <b>5 dk:</b> <b>💌 Haftanın Gizli İyilik Görevini</b> çekip dersi bitir!</div>`},
 
-{id:'drama',name:'7. 🎭 Yaratıcı Drama',title:'Sınıf Tiyatrosu & Yaratıcı Drama Atölyesi',kick:'Mini tiyatro senaryoları + Rastgele rol çarkı + Sessiz pandomim!',
+{id:'drama',name:'10. 🎭 Yaratıcı Drama',title:'Sınıf Tiyatrosu & Yaratıcı Drama Atölyesi',kick:'Mini tiyatro senaryoları + Rastgele rol çarkı + Sessiz pandomim!',
  html:()=>`<p>Tahtaya 2–4 gönüllü öğrenci çağır! Hazır <b>mini tiyatro senaryolarını</b> oynayın ya da <b>Rastgele Drama Çarkı</b> ile anlık canlandırma yapın!</p>
  <h3>🎬 Hazır Mini Tiyatro Senaryoları (3–4 dk)</h3>
- <div class="chips" id="drTabs">
-   <button type="button" class="chip" aria-pressed="true" data-dr="0">💵 Kayıp Cüzdan (3 Kişi)</button>
-   <button type="button" class="chip" aria-pressed="false" data-dr="1">📱 Sınıf Grubu (4 Kişi)</button>
-   <button type="button" class="chip" aria-pressed="false" data-dr="2">⚽ Görünmez Faul (3 Kişi)</button>
-   <button type="button" class="chip" aria-pressed="false" data-dr="3">📒 Zimem Defteri (3 Kişi)</button>
- </div>
- <div id="drScript" class="u-detail"></div>
+ <div id="drScript"></div>
 
  <h3>🎲 Rastgele Yaratıcı Drama Çarkı</h3>
  <p class="mean">Butona bas, ekrana gelen rol ve tekniği 2 dakikada hazırlayıp (sağ alttaki ⏱️ Sayaç'ı kullan!) sahnede canlandır!</p>
@@ -455,16 +464,7 @@ const SEC=[
       ],
       ask:'💬 Seyirciye Soru: İyiliği gizlice yapmanın güzelliği nedir?'}
    ];
-   const drawScript=i=>{
-     const s=SCRIPTS[i];
-     document.querySelectorAll('#drTabs .chip').forEach((c,k)=>c.setAttribute('aria-pressed',k===i));
-     document.getElementById('drScript').innerHTML=`<h4 style="margin:0 0 4px;font:800 20px 'Baloo 2',sans-serif">${esc(s.t)}</h4>
-       <p class="mean" style="margin:0 0 10px"><b>🎭 Roller:</b> ${esc(s.roles)}</p>
-       <div style="display:grid;gap:7px">${s.lines.map(([w,tx])=>`<div style="background:var(--card);border-radius:12px;padding:9px 13px;border:1.5px solid var(--line)"><b style="color:var(--acc)">${esc(w)}:</b> ${esc(tx)}</div>`).join('')}</div>
-       <div class="discuss" style="margin-top:10px"><b>Canlandırma Sonrası</b>${esc(s.ask)}</div>`;
-   };
-   document.getElementById('drTabs').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)drawScript(+c.dataset.dr)});
-   drawScript(0);
+   DDO.stage('drScript',SCRIPTS.concat(AHLAK.dramas),['💵 Kayıp Cüzdan','📱 Sınıf Grubu','⚽ Görünmez Faul','📒 Zimem Defteri','📚 Tek Kitap','🐈 Apartman Toplantısı','📱 İkinci El Tablet','⚽ Kırılan Cam']);
 
    const PLACES=['Okul Kantini 🥪','Belediye Otobüsü 🚌','Mahalle Parkı 🌳','Kütüphane 📚','Apartman Merdiveni 🏢','Futbol Sahası ⚽'];
    const EVENTS=['Yaşlı bir teyze ayakta kaldı ama kimse yer vermiyor.','Bir arkadaşın yere tüm defterlerini düşürdü ve herkes gülüyor.','Birisi yere çöp attı ve uyarınca "Bana ne!" dedi.','İki arkadaş aynı salıncak için tartışmaya başladı.','Bir öğrenci okul duvarına kalemle yazı yazıyor.','Bir arkadaşın oyuna yeni gelen kişiyi dışlıyor.'];
@@ -529,7 +529,7 @@ const SEC=[
    drawCourt();
  }},
 
-{id:'proje',name:'8. 🌱 Proje Tasarla',title:'Aktif Vatandaşlık Projemi Tasarlıyorum',kick:'6. Ünite — Vatandaş Olarak Ben',
+{id:'proje',name:'11. 🌱 Proje Tasarla',title:'Aktif Vatandaşlık Projemi Tasarlıyorum',kick:'6. Ünite — Vatandaş Olarak Ben',
  html:()=>`<p>Okulunda veya mahallende fark ettiğin bir ihtiyacı seç ve kendi <b>Sosyal Sorumluluk Proje Kartını</b> oluştur!</p>
  <div class="form">
    <label>Öğrenci / Grup Adı<input type="text" id="p_who" value="6-A Değerler Ekibi"></label>
@@ -548,7 +548,7 @@ const SEC=[
    build();
  }},
 
-{id:'test',name:'9. 🏆 Değerlendirme',title:'Ahlak ve Vatandaşlık Testi',kick:'10 soruluk ünite değerlendirmesi',
+{id:'test',name:'12. 🏆 Değerlendirme',title:'Ahlak ve Vatandaşlık Testi',kick:'10 soruluk ünite değerlendirmesi',
  html:()=>`<div id="final"></div>`,
  init(){mountQuiz('final',TEST_Q,'Değerler Pusulası Şampiyonu! ⚖️🏆')}}
 ];
@@ -557,7 +557,7 @@ let cur=0;const nav=document.getElementById('steps'),lvl=document.getElementById
 nav.innerHTML=SEC.map(l=>`<a href="#${l.id}">${esc(l.name)}</a>`).join('');
 function open(){
   const h=location.hash.slice(1);const k=SEC.findIndex(l=>l.id===h);cur=k<0?0:k;const L=SEC[cur];
-  nav.querySelectorAll('a').forEach((a,i)=>a.setAttribute('aria-current',i===cur));
+  nav.querySelectorAll('a').forEach((a,i)=>a.setAttribute('aria-current',i===cur));nav.scrollLeft=nav.children[cur].offsetLeft-nav.offsetLeft-60;
   lvl.innerHTML=`<p class="kick">${esc(L.kick)}</p><h2>${esc(L.title)}</h2>${L.html()}<div class="nav">${cur>0?`<a class="go ghost" href="#${SEC[cur-1].id}">← Geri</a>`:'<span></span>'}${cur<SEC.length-1?`<a class="go" href="#${SEC[cur+1].id}">Sonraki bölüm →</a>`:''}</div>`;
   if(L.init)L.init();
 }
