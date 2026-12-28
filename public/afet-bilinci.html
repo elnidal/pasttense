@@ -8,8 +8,6 @@
 <link rel="apple-touch-icon" href="/simge-180.png">
 <meta name="apple-mobile-web-app-title" content="Ders Dinliyorum">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="ders-kit.css">
 <link rel="stylesheet" href="ders-olay.css">
 <style>
@@ -92,6 +90,36 @@ label{font-weight:800;font-size:15px;color:var(--soft);display:grid;gap:4px}
 .fb{font-weight:700;color:var(--soft);margin-top:4px}
 .score{font:800 28px 'Baloo 2',sans-serif;text-align:center;margin-top:12px}
 .nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px}
+.hdr-pdfs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hdr-pdf{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;font:800 14.5px/1.1 system-ui,sans-serif;text-decoration:none}
+.hdr-pdf:hover{background:var(--sun);color:var(--sunInk);border-color:var(--sun)}
+.exam-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--accBg);border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin:12px 0 18px}
+.exam-bar-btns{display:flex;flex-wrap:wrap;gap:8px}
+.c-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px;margin:12px 0 22px}
+.c-card{text-align:left;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:13px 15px;cursor:pointer;font:inherit;transition:border-color .15s,transform .12s;display:flex;flex-direction:column;gap:5px}
+.c-card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.c-card[aria-expanded=true]{background:var(--okBg);border-color:var(--ok)}
+.c-unit{font-size:12px;font-weight:800;color:var(--acc);text-transform:uppercase;letter-spacing:.3px}
+.c-title{font:800 19px/1.2 'Arial Rounded MT Bold','Avenir Next','Segoe UI',system-ui,sans-serif}
+.c-hint{font-size:13.5px;color:var(--soft);font-weight:700}
+.c-body{display:none;font-size:15px;line-height:1.45;margin-top:4px;padding-top:6px;border-top:2px dashed var(--line)}
+.c-card[aria-expanded=true] .c-body{display:block}
+.c-card[aria-expanded=true] .c-hint{display:none}
+.bank-box{position:sticky;top:8px;z-index:10;background:var(--card);border:3px solid var(--acc);border-radius:18px;padding:12px 14px;margin:12px 0 16px;box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.bank-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-weight:800;font-size:15px}
+.bank-pills{display:flex;flex-wrap:wrap;gap:7px}
+.bpill{font:800 15px/1.1 system-ui,sans-serif;background:var(--accBg);color:var(--ink);border:2.5px solid var(--acc);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:40px}
+.bpill.sel{background:var(--sun);color:var(--sunInk);border-color:var(--sunInk);transform:scale(1.04)}
+.bpill.used{background:var(--okBg);border-color:var(--ok);color:var(--ok);text-decoration:line-through;opacity:.65;cursor:default}
+.kq{border:2.5px solid var(--line);border-radius:16px;padding:13px 15px;margin:10px 0;background:var(--card)}
+.kq.done{border-color:var(--ok);background:var(--okBg)}
+.kq.active{border-color:var(--sun);box-shadow:0 0 0 3px rgba(255,212,0,.35)}
+.kq p{margin:0 0 9px;font:700 16.5px/1.45 system-ui,sans-serif}
+.kq-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kq-slot{font:800 15.5px/1.2 system-ui,sans-serif;background:var(--accBg);color:var(--ink);border:2.5px dashed var(--acc);border-radius:12px;padding:8px 14px;cursor:pointer;min-height:42px}
+.kq.done .kq-slot{background:var(--card);border-style:solid;border-color:var(--ok);color:var(--ok);cursor:default}
+.kq-fb{font-weight:800;font-size:14.5px;color:var(--bad)}
+.kq.done .kq-fb{color:var(--ok)}
 </style>
 </head>
 <body>
@@ -100,6 +128,10 @@ label{font-weight:800;font-size:15px;color:var(--soft);display:grid;gap:4px}
   <p class="brand">Murat Hoca · 5. Sınıf 🚨</p>
   <h1>Afet Bilinci: <span>Afet Kahramanları Akademisi</span></h1>
   <p class="sub">Afetleri tanı, afet çantanı hazırla, ÇÖK-KAPAN-TUTUN kuralını öğren ve aileni koru! · <a href="index.html">← Tüm Modüller</a></p>
+  <div class="hdr-pdfs">
+    <a class="hdr-pdf" href="pdf/5-sinif-afet-calisma-notlari.pdf" target="_blank">📄 Çalışma Notları (PDF)</a>
+    <a class="hdr-pdf" href="pdf/5-sinif-afet-sinav-calisma-sorulari.pdf" target="_blank">📝 Sınav Çalışma Soruları (PDF)</a>
+  </div>
 </header>
 <nav class="steps" id="steps" aria-label="Bölümler"></nav>
 <main class="lvl" id="lvl" aria-live="polite"></main>
@@ -247,7 +279,111 @@ function mountQuiz(id,gen,msg){
   render();
 }
 
+const EXAM_CONCEPTS=[
+  {u:'1. Ünite · Afet ve Afet Bilinci',t:'Risk',d:'Bir olayın belirli koşullarda can, mal ve çevre zararına yol açma olasılığıdır.',ex:'Karlı havada kış lastiği olmadan trafiğe çıkmak, dere yatağına ev yapmak.'},
+  {u:'1. Ünite · Afet ve Afet Bilinci',t:'AFAD',d:'Deprem ve afetlerde arama kurtarma, barınma ve yardımları tek merkezden koordine eden ana yetkili kurumdur.',ex:'Açılımı: Afet ve Acil Durum Yönetimi Başkanlığı'},
+  {u:'1. Ünite · Afet ve Afet Bilinci',t:'Yeşil Vatan',d:'Ülkemizin ormanlarını ve doğal bitki örtüsünü koruma bilincini temsil eden, doğa sevgisi ile vatan sevgisini birleştiren anlayıştır.',ex:'Fidan dikmek ve ormanları yangınlara karşı korumak.'},
+  {u:'2. Ünite · İnsan Kaynaklı Afetler',t:'Teknolojik afet',d:'İnsan kaynaklı afetlerin üç grubundan (Biyolojik, Sosyal, Teknolojik) biridir.',ex:'Maden kazaları, zincirleme trafik kazaları, endüstriyel kazalar ve KBRN.'},
+  {u:'2. Ünite · İnsan Kaynaklı Afetler',t:'Endüstriyel kaza',d:'Fabrika ve üretim tesislerinde tehlikeli maddeler işlenip depolanırken yaşanan büyük patlama, yangın veya zararlı madde yayılımıdır.',ex:'Kimyasal üretim tesisinde yaşanan patlama ve sızıntı.'},
+  {u:'2. Ünite · İnsan Kaynaklı Afetler',t:'KBRN',d:'Kimyasal, Biyolojik, Radyolojik ve Nükleer tehditlerin 4 harfli kısaltmasıdır.',ex:'Zehirli gaz sızıntısı ve radyasyon gibi özel koruyucu önlem gerektiren tehditler.'},
+  {u:'2. Ünite · İnsan Kaynaklı Afetler',t:'Ormansızlaşma',d:'Ormanlık alanların kesilerek veya yakılarak tarım arazisine, yerleşim yerine ya da sanayi bölgesine dönüştürülmesidir.',ex:'Ağaçlık alanların yok edilip betonlaşması.'},
+  {u:'2. Ünite · İnsan Kaynaklı Afetler',t:'İş sağlığı ve güvenliği',d:'İş yerlerinde çalışanların yaralanmaması, hastalanmaması ve güvende olması için belirlenen kurallar bütünüdür.',ex:'Düzenli eğitim, denetim, baret ve koruyucu ekipman kullanımı.'},
+  {u:'2. Ünite · İnsan Kaynaklı Afetler',t:'Dur, Yat, Yuvarlan',d:'Yangında kıyafeti alev alan kişinin panikle koşmadan, yüzünü elleriyle kapatıp yere uzanarak alevler sönene kadar yuvarlanması tekniğidir.',ex:'Koşmak alevi büyütür; durup yere yatarak yuvarlanmak alevi söndürür.'},
+  {u:'2. Ünite · İnsan Kaynaklı Afetler',t:'Altın saatler',d:'Afet sonrasında yardım ekiplerinin herkese anında ulaşamadığı, bireylerin kendi hazırlık ve bilgileriyle hayatta kalmasının hayati önem taşıdığı ilk 72 saattir.',ex:'Afet çantası ve ilk 72 saatlik hazırlık hayat kurtarır.'}
+];
+
+const EXAM_QUESTIONS=[
+  {q:'Yoğun kar yağışında kış lastiği olmadan araçla trafiğe çıkmak ya da dere yatağına ev yapmak, bir olayın can ve mal kaybına yol açma olasılığını artırır. Belirli koşullarda can, mal ve çevre zararının gerçekleşme olasılığına ne ad verilir?',a:'Risk'},
+  {q:'Bir deprem sonrasında arama kurtarma, barınma ve yardım çalışmalarını tek merkezden koordine eden, ülkemizde afet yönetiminin ana yetkili kurumu hangisidir?',a:'AFAD'},
+  {q:'Ülkemizin ormanlarını ve doğal bitki örtüsünü koruma bilincini temsil eden, doğa sevgisi ile vatan sevgisini birleştiren anlayış hangi kavramla ifade edilir?',a:'Yeşil Vatan'},
+  {q:'Bir fabrikada tehlikeli maddeler işlenip depolanırken büyük bir patlama meydana gelmiş ve çevreye zararlı maddeler yayılmıştır. Üretim tesislerinde yaşanan bu kazanın özel adı nedir?',a:'Endüstriyel kaza'},
+  {q:'Zehirli gaz sızıntısından radyasyon yayılmasına kadar dört farklı tehdit türünü kapsayan ve özel koruyucu önlem gerektiren tehdit grubunun dört harfli kısaltması nedir?',a:'KBRN'},
+  {q:'Ormanlık alanların kesilerek veya yakılarak tarım arazisine, yerleşim yerine ya da sanayi bölgesine dönüştürülmesine ne ad verilir?',a:'Ormansızlaşma'},
+  {q:'Bir bölgede meydana gelen maden kazası ile yağışlı havada yaşanan zincirleme trafik kazası, insan kaynaklı afetlerin oluşumuna göre üç grubundan (Biyolojik, Sosyal, Teknolojik) hangisine girer?',a:'Teknolojik afet'},
+  {q:'Bir inşaat firması çalışanlarına düzenli güvenlik eğitimi vermekte, iş yerini sürekli denetlemekte ve çalışanların baret ile koruyucu ekipman kullanmasını zorunlu tutmaktadır. İş yerlerinde çalışanların yaralanmaması, hastalanmaması ve güvende olması için belirlenen bu kurallar bütününe ne ad verilir?',a:'İş sağlığı ve güvenliği'},
+  {q:'Bir yangın sırasında kıyafeti alev alan kişi panikle koşmamalı, yüzünü elleriyle kapatarak yere uzanmalı ve alevler sönene kadar hareket etmelidir. Bu acil durumda uygulanan üç aşamalı tekniğin adı nedir?',a:'Dur, Yat, Yuvarlan'},
+  {q:'Afet sonrasında yardım ekiplerinin herkese anında ulaşamadığı, bireylerin kendi hazırlık ve bilgileriyle hayatta kalmasının hayati önem taşıdığı ilk 72 saat hangi kavramla adlandırılır?',a:'Altın saatler'}
+];
+
 const SEC=[
+{id:'sinav',name:'🎯 Sınava Hazırlık',title:'5. Sınıf Afet Bilinci 1 — Sınav Çalışma Sistemi',kick:'1. ve 2. Ünite · 10 Temel Kavram & 10 Sınav Çalışma Sorusu',
+ html:()=>`<div class="exam-bar">
+   <div><b>📌 Bu hafta sınav var!</b> Önce 10 kavramı tıkla-öğren kartlarıyla tekrar et, sonra aşağıdaki Kavram Kutusu sorularını çöz.</div>
+   <div class="exam-bar-btns">
+     <a class="go" href="pdf/5-sinif-afet-calisma-notlari.pdf" target="_blank">📄 Çalışma Notları (PDF)</a>
+     <a class="go ghost" href="pdf/5-sinif-afet-sinav-calisma-sorulari.pdf" target="_blank">📝 Sınav Çalışma Soruları (PDF)</a>
+   </div>
+ </div>
+ <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+   <h3 style="margin:0">1️⃣ 10 Temel Kavram (Kartlara Tıkla)</h3>
+   <button type="button" class="go ghost" id="cToggleAll" style="min-height:40px;padding:6px 14px;font-size:15px">👁️ Tümünü Aç / Kapat</button>
+ </div>
+ <div class="c-grid" id="cGrid">${EXAM_CONCEPTS.map((c,i)=>`<button type="button" class="c-card" aria-expanded="false" data-i="${i}"><span class="c-unit">${esc(c.u)}</span><span class="c-title">${i+1}. ${esc(c.t)}</span><span class="c-hint">👆 Açıklamayı görmek için tıkla</span><div class="c-body">${esc(c.d)}<br><small style="color:var(--soft)"><b>Örnek:</b> ${esc(c.ex)}</small></div></button>`).join('')}</div>
+ <h3>2️⃣ İnteraktif Kavram Kutusu Çalışması (10 Soru)</h3>
+ <p class="mean" style="margin:0 0 8px"><b>Nasıl oynanır?</b> Yukarıdaki Kavram Kutusundan bir kavram seç, sonra doğru sorunun <b>"Cevap yerleştir"</b> butonuna tıkla! (Her kavram bir kez kullanılır.)</p>
+ <div id="kqApp"></div>`,
+ init(){
+   let allOpen=false;
+   document.getElementById('cGrid').addEventListener('click',e=>{
+     const c=e.target.closest('.c-card');if(!c)return;
+     c.setAttribute('aria-expanded',c.getAttribute('aria-expanded')!=='true');
+   });
+   document.getElementById('cToggleAll').addEventListener('click',()=>{
+     allOpen=!allOpen;
+     document.querySelectorAll('#cGrid .c-card').forEach(c=>c.setAttribute('aria-expanded',allOpen));
+   });
+   const app=document.getElementById('kqApp');
+   let bank,selWord,selQ,solved,wrongs;
+   const reset=()=>{bank=shuf(EXAM_CONCEPTS.map(c=>c.t));selWord=null;selQ=null;solved={};wrongs={};render()};
+   const tryMatch=(qi,word)=>{
+     if(solved[qi])return;
+     if(EXAM_QUESTIONS[qi].a===word){
+       solved[qi]=word;delete wrongs[qi];selWord=null;selQ=null;
+     }else{
+       wrongs[qi]='❌ "'+word+'" bu soru için değil, tekrar dene!';
+       selWord=null;selQ=qi;
+     }
+     render();
+   };
+   const render=()=>{
+     const used=new Set(Object.values(solved));
+     const count=used.size;
+     app.innerHTML=`<div class="bank-box">
+       <div class="bank-top">
+         <span>📦 Kavram Kutusu ${selWord?'· Seçili: <b style="color:var(--acc)">'+esc(selWord)+'</b> (şimdi soruya tıkla!)':selQ!==null?'· <b>'+(selQ+1)+'. soru</b> için kavram seç!':'· Bir kavram seç veya soruya tıkla'}</span>
+         <span>✅ <b>${count} / ${EXAM_QUESTIONS.length}</b></span>
+       </div>
+       <div class="bank-pills">${bank.map(w=>`<button type="button" class="bpill${used.has(w)?' used':''}${selWord===w?' sel':''}" data-w="${esc(w)}"${used.has(w)?' disabled':''}>${esc(w)}</button>`).join('')}</div>
+     </div>
+     <div>${EXAM_QUESTIONS.map((q,i)=>`<div class="kq${solved[i]?' done':''}${selQ===i?' active':''}" data-qi="${i}">
+       <p><b>${i+1}.</b> ${esc(q.q)}</p>
+       <div class="kq-row">
+         <button type="button" class="kq-slot" data-slot="${i}"${solved[i]?' disabled':''}>${solved[i]?'✅ '+esc(solved[i]):selWord?'📥 Buraya yerleştir: '+esc(selWord):'👇 Cevap yerleştir'}</button>
+         <span class="kq-fb">${solved[i]?'Harika, doğru kavram!':esc(wrongs[i]||'')}</span>
+       </div>
+     </div>`).join('')}</div>
+     ${count===EXAM_QUESTIONS.length?'<div class="score">🏆 10 / 10! Tüm sınav çalışma sorularını eksiksiz tamamladın!</div>':''}
+     <div class="nav" style="justify-content:center"><button type="button" class="go ghost" id="kqReset">↻ Baştan Çöz</button></div>`;
+   };
+   app.addEventListener('click',e=>{
+     if(e.target.id==='kqReset'){reset();return}
+     const bp=e.target.closest('.bpill');
+     if(bp&&!bp.disabled){
+       const w=bp.dataset.w;
+       if(selQ!==null){tryMatch(selQ,w)}
+       else{selWord=(selWord===w?null:w);render()}
+       return;
+     }
+     const sl=e.target.closest('.kq-slot');
+     if(sl&&!sl.disabled){
+       const qi=+sl.dataset.slot;
+       if(selWord){tryMatch(qi,selWord)}
+       else{selQ=(selQ===qi?null:qi);render()}
+     }
+   });
+   reset();
+ }},
+
 {id:'afetler',name:'1. 🌪️ Afetleri Tanı',title:'Doğa Kaynaklı Afetler ve Temel Kavramlar',kick:'MEB 5. Sınıf Afet Bilinci-I',
  html:()=>`<div class="rules">
    <div class="rule"><b>⚠️ Tehlike</b>Zarar verme potansiyeli olan doğa veya insan olayı (örn. fay hattı, aşırı yağış).</div>
