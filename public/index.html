@@ -23,12 +23,12 @@
   --sunInk:#1a1a1a;
   --c8:#5b46e8; --c8bg:#eef0ff;
   --c7g:#0f9d58; --c7gbg:#e6f8ef;
-  --c7b:#0284c7; --c7bbg:#e6f4fe;
+  --c7b:#0284c7; --c7bbg:#e6f4fe; --c7t:#a21caf; --c7tbg:#fbeafd;
   --c6:#ea580c; --c6bg:#fff1e6;
   --c5:#e11d48; --c5bg:#ffe8ee;
 }
-:root[data-theme=dark]{--bg:#082032;--bg2:#0b2b44;--board:#11263b;--softbg:#17324d;--ink:#f4f8fc;--muted:#a8c0d9;--line:#274869;--c8bg:#221f4d;--c7gbg:#123829;--c7bbg:#12314a;--c6bg:#422110;--c5bg:#451422}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#082032;--bg2:#0b2b44;--board:#11263b;--softbg:#17324d;--ink:#f4f8fc;--muted:#a8c0d9;--line:#274869;--c8bg:#221f4d;--c7gbg:#123829;--c7bbg:#12314a;--c6bg:#422110;--c5bg:#451422}}
+:root[data-theme=dark]{--bg:#082032;--bg2:#0b2b44;--board:#11263b;--softbg:#17324d;--ink:#f4f8fc;--muted:#a8c0d9;--line:#274869;--c8bg:#221f4d;--c7gbg:#123829;--c7bbg:#12314a;--c7tbg:#3a1542;--c6bg:#422110;--c5bg:#451422}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#082032;--bg2:#0b2b44;--board:#11263b;--softbg:#17324d;--ink:#f4f8fc;--muted:#a8c0d9;--line:#274869;--c8bg:#221f4d;--c7gbg:#123829;--c7bbg:#12314a;--c7tbg:#3a1542;--c6bg:#422110;--c5bg:#451422}}
 *{box-sizing:border-box;min-width:0}
 body{
   margin:0;
@@ -123,6 +123,7 @@ h1 span{color:var(--sun)}
 .lc-8{background:var(--c8bg);border-color:var(--c8)}
 .lc-7g{background:var(--c7gbg);border-color:var(--c7g)}
 .lc-7b{background:var(--c7bbg);border-color:var(--c7b)}
+.lc-7t{background:var(--c7tbg);border-color:var(--c7t)}
 .lc-6{background:var(--c6bg);border-color:var(--c6)}
 .lc-5{background:var(--c5bg);border-color:var(--c5)}
 
@@ -139,6 +140,7 @@ h1 span{color:var(--sun)}
 .lc-8 .l-tag{background:var(--c8)}
 .lc-7g .l-tag{background:var(--c7g)}
 .lc-7b .l-tag{background:var(--c7b)}
+.lc-7t .l-tag{background:var(--c7t)}
 .lc-6 .l-tag{background:var(--c6)}
 .lc-5 .l-tag{background:var(--c5)}
 
@@ -163,6 +165,7 @@ h1 span{color:var(--sun)}
 .lc-8 .big-go{background:var(--c8)}
 .lc-7g .big-go{background:var(--c7g)}
 .lc-7b .big-go{background:var(--c7b)}
+.lc-7t .big-go{background:var(--c7t)}
 .lc-6 .big-go{background:var(--c6)}
 .lc-5 .big-go{background:var(--c5)}
 
@@ -273,6 +276,22 @@ footer{
           <a class="sec-btn" href="pdf/on-the-phone-calisma-kagidi.pdf" target="_blank">🖨️ Çalışma Kağıdı</a>
           <a class="sec-btn" href="pdf/8-sinif-ingilizce-ornek-yazili.pdf" target="_blank">📝 Örnek Yazılı</a>
           <a class="big-go" href="on-the-phone.html">Derse Başla →</a>
+        </div>
+      </article>
+
+      <!-- 7. SINIF UNIT 5 -->
+      <article class="lcard lc-7t" data-grade="7">
+        <div class="l-left">
+          <div class="l-ico">📺</div>
+          <div>
+            <span class="l-tag">7. SINIF · İNGİLİZCE</span>
+            <h3>Unit 5: Television</h3>
+            <p>58 kelime ve kalıp, takım yarışması, sınıf oylaması ve yazdırılabilir çalışma kâğıdı!</p>
+          </div>
+        </div>
+        <div class="l-right">
+          <a class="sec-btn" href="television.html#kagit">🖨️ Çalışma Kâğıdı</a>
+          <a class="big-go" href="television.html">Televizyonu Aç →</a>
         </div>
       </article>
 

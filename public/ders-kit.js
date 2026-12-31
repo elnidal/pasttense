@@ -57,6 +57,9 @@ const UNIT_META = {
   'afet-bilinci':     { key:'u5_afet',  label:'5. Sınıf · Afet Bilinci', total:15 }
 };
 
+/* Yeni İngilizce üniteleri adını ders-ing.js üzerinden verir */
+if (window.DD_UNIT) UNIT_META[page] = window.DD_UNIT;
+
 function getProg(){ try { return JSON.parse(localStorage.getItem('dd_progress') || '{}'); } catch(e){ return {}; } }
 function saveProg(p){ try { localStorage.setItem('dd_progress', JSON.stringify(p)); } catch(e){} }
 
