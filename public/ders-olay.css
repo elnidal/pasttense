@@ -53,5 +53,5 @@
 .mv-card{background:var(--card);border:3px solid var(--acc);border-radius:22px;padding:clamp(20px,4vw,40px);font:800 clamp(24px,4vw,42px)/1.25 'Baloo 2',sans-serif;margin:12px 0}
 .mv-four{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;font-size:.7em}
 .mv-four span{background:var(--accBg);border-radius:14px;padding:14px}
-.chips .chip[aria-pressed=true]{color:light-dark(#fff,#1b1b1b)}
+.chips .chip[aria-pressed=true]{color:var(--k15)}
 .ol-step{scroll-margin-top:16px}

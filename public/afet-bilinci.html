@@ -12,13 +12,15 @@
 <link rel="stylesheet" href="ders-olay.css">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#b91c1c,#2c0a0a);--field:light-dark(#991b1b,#451111);
---card:light-dark(#ffffff,#241010);--ink:light-dark(#1f1212,#fdf2f2);--soft:light-dark(#644747,#d4a9a9);
---line:light-dark(#f0d4d4,#522424);--sun:#ffd400;--sunInk:#1b1b1b;
---acc:light-dark(#dc2626,#f87171);--accBg:light-dark(#fef2f2,#3f1313);
---ok:light-dark(#0f766e,#5eead4);--okBg:light-dark(#ccfbf1,#113838);
---bad:light-dark(#b91c1c,#fca5a5);--badBg:light-dark(#fee2e2,#4a1515);
---blue:light-dark(#1d4ed8,#93c5fd);--blueBg:light-dark(#eff6ff,#16294a)}
+--bg:#b91c1c;--field:#991b1b;
+--card:#ffffff;--ink:#1f1212;--soft:#644747;
+--line:#f0d4d4;--sun:#ffd400;--sunInk:#1b1b1b;
+--acc:#dc2626;--accBg:#fef2f2;
+--ok:#0f766e;--okBg:#ccfbf1;
+--bad:#b91c1c;--badBg:#fee2e2;
+--blue:#1d4ed8;--blueBg:#eff6ff}
+:root[data-theme=dark]{--bg:#2c0a0a;--field:#451111;--card:#241010;--ink:#fdf2f2;--soft:#d4a9a9;--line:#522424;--acc:#f87171;--accBg:#3f1313;--ok:#5eead4;--okBg:#113838;--bad:#fca5a5;--badBg:#4a1515;--blue:#93c5fd;--blueBg:#16294a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2c0a0a;--field:#451111;--card:#241010;--ink:#fdf2f2;--soft:#d4a9a9;--line:#522424;--acc:#f87171;--accBg:#3f1313;--ok:#5eead4;--okBg:#113838;--bad:#fca5a5;--badBg:#4a1515;--blue:#93c5fd;--blueBg:#16294a}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 .wrap{max-width:1000px;margin:0 auto;padding:clamp(18px,4vw,38px) max(4vw,14px) 52px}

@@ -6,11 +6,16 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const page = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/,'');
 
 /* ---------- 1. THEME & TAHTA MODU ---------- */
-const savedTheme = localStorage.getItem('dd_theme');
+/* Tarayıcı belleği kapalıysa (ör. kilitli tahta) sayfa yine çalışsın */
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+};
+const savedTheme = store.get('dd_theme');
 if (savedTheme === 'light' || savedTheme === 'dark') {
   document.documentElement.dataset.theme = savedTheme;
 }
-const savedBoard = localStorage.getItem('dd_board') === '1';
+const savedBoard = store.get('dd_board') === '1';
 if (savedBoard) document.body.classList.add('board-mode');
 
 /* ---------- 2. SPEECH SYNTHESIS (TTS) ---------- */
@@ -265,7 +270,7 @@ function mountToolbar(){
     const isDark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme:dark)').matches);
     const next = isDark ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
-    localStorage.setItem('dd_theme', next);
+    store.set('dd_theme', next);
     syncThemeIcon();
   });
 
@@ -274,7 +279,7 @@ function mountToolbar(){
   boardBtn.addEventListener('click', () => {
     const on = document.body.classList.toggle('board-mode');
     boardBtn.setAttribute('aria-pressed', on);
-    localStorage.setItem('dd_board', on ? '1' : '0');
+    store.set('dd_board', on ? '1' : '0');
   });
 
   // Popover toggles

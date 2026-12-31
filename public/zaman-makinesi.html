@@ -16,14 +16,16 @@
    COLOUR and TYPE: poster blue field, sunny yellow, navy machine with orange lights; Baloo 2 + Nunito
    LAYOUT: title, level stepper, rule card, machine, steps; stacks on phones */
 :root{color-scheme:light dark;
---bg:light-dark(#0b8fd8,#06243d);--field:light-dark(#0a7fc2,#0a2f50);
---card:light-dark(#ffffff,#10314f);--ink:light-dark(#16203a,#eef4fb);--soft:light-dark(#4b5876,#a9bed4);
---line:light-dark(#d7e3ef,#24507a);--sun:#ffd400;--sunInk:#1b1b1b;
---mac:light-dark(#1d2a6e,#0b1240);--mac2:light-dark(#2d3d94,#1a2670);
---reg:light-dark(#1557c0,#7fb2ff);--regBg:light-dark(#e3eeff,#163a66);
---irr:light-dark(#c2410c,#ffa16b);--irrBg:light-dark(#ffeadd,#4a2615);
---ok:light-dark(#127a3a,#6fe39a);--okBg:light-dark(#e2f7e9,#13422a);
---bad:light-dark(#b4232f,#ff8a94);--badBg:light-dark(#fde4e6,#4a1a20)}
+--bg:#0b8fd8;--field:#0a7fc2;
+--card:#ffffff;--ink:#16203a;--soft:#4b5876;
+--line:#d7e3ef;--sun:#ffd400;--sunInk:#1b1b1b;
+--mac:#1d2a6e;--mac2:#2d3d94;
+--reg:#1557c0;--regBg:#e3eeff;
+--irr:#c2410c;--irrBg:#ffeadd;
+--ok:#127a3a;--okBg:#e2f7e9;
+--bad:#b4232f;--badBg:#fde4e6}
+:root[data-theme=dark]{--bg:#06243d;--field:#0a2f50;--card:#10314f;--ink:#eef4fb;--soft:#a9bed4;--line:#24507a;--mac:#0b1240;--mac2:#1a2670;--reg:#7fb2ff;--regBg:#163a66;--irr:#ffa16b;--irrBg:#4a2615;--ok:#6fe39a;--okBg:#13422a;--bad:#ff8a94;--badBg:#4a1a20}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#06243d;--field:#0a2f50;--card:#10314f;--ink:#eef4fb;--soft:#a9bed4;--line:#24507a;--mac:#0b1240;--mac2:#1a2670;--reg:#7fb2ff;--regBg:#163a66;--irr:#ffa16b;--irrBg:#4a2615;--ok:#6fe39a;--okBg:#13422a;--bad:#ff8a94;--badBg:#4a1a20}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}

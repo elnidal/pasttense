@@ -12,13 +12,15 @@
 <link rel="stylesheet" href="ders-olay.css">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#b45309,#271507);--field:light-dark(#92400e,#3d200a);
---card:light-dark(#ffffff,#23160d);--ink:light-dark(#24170c,#fdf4eb);--soft:light-dark(#6b5344,#d6b9a3);
---line:light-dark(#eedbc9,#4f3320);--sun:#ffd400;--sunInk:#1b1b1b;
---acc:light-dark(#b45309,#fbbf24);--accBg:light-dark(#fef3c7,#3d240b);
---ok:light-dark(#0f766e,#5eead4);--okBg:light-dark(#ccfbf1,#113838);
---bad:light-dark(#be123c,#fda4af);--badBg:light-dark(#ffe4e6,#4a1525);
---blue:light-dark(#1d4ed8,#93c5fd);--blueBg:light-dark(#eff6ff,#16294a)}
+--bg:#b45309;--field:#92400e;
+--card:#ffffff;--ink:#24170c;--soft:#6b5344;
+--line:#eedbc9;--sun:#ffd400;--sunInk:#1b1b1b;
+--acc:#b45309;--accBg:#fef3c7;
+--ok:#0f766e;--okBg:#ccfbf1;
+--bad:#be123c;--badBg:#ffe4e6;
+--blue:#1d4ed8;--blueBg:#eff6ff}
+:root[data-theme=dark]{--bg:#271507;--field:#3d200a;--card:#23160d;--ink:#fdf4eb;--soft:#d6b9a3;--line:#4f3320;--acc:#fbbf24;--accBg:#3d240b;--ok:#5eead4;--okBg:#113838;--bad:#fda4af;--badBg:#4a1525;--blue:#93c5fd;--blueBg:#16294a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#271507;--field:#3d200a;--card:#23160d;--ink:#fdf4eb;--soft:#d6b9a3;--line:#4f3320;--acc:#fbbf24;--accBg:#3d240b;--ok:#5eead4;--okBg:#113838;--bad:#fda4af;--badBg:#4a1525;--blue:#93c5fd;--blueBg:#16294a}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 .wrap{max-width:1000px;margin:0 auto;padding:clamp(18px,4vw,38px) max(4vw,14px) 52px}
