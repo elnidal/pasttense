@@ -125,3 +125,10 @@ body.board-mode .text,body.board-mode .pass-bio{font-size:22px!important;line-he
   margin-left:4px;
 }
 .dd-pdf-link:hover{background:#ffd400;color:#1b1b1b!important;border-color:#ffd400}
+
+/* Oyunlarda öğretmenin bastığı geçiş düğmesi */
+.dd-next{margin-top:12px}
+
+/* Dış bağlantılar USB'de ve kapalı ağda açılmaz */
+a.go[href^="http"]{display:inline-block;max-width:100%;text-align:center}
+a[href^="http"]::after{content:"🌐 internet gerekir";display:block;margin-top:2px;font-size:.78em;font-weight:700;opacity:.85}

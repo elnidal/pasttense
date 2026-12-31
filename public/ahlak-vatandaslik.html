@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Değerler Pusulası | 6. Sınıf Ahlak ve Vatandaşlık Eğitimi</title>
-<link rel="icon" href="/simge.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/simge-180.png">
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="simge-180.png">
 <meta name="apple-mobile-web-app-title" content="Ders Dinliyorum">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="ders-kit.css">
 <link rel="stylesheet" href="ders-olay.css">
 <style>
@@ -325,7 +325,7 @@ const EXAM_QUESTIONS=[
 const SEC=[
 {id:'sinav',name:'🎯 Sınava Hazırlık',title:'6. Sınıf Ahlak ve Vatandaşlık 1 — Sınav Çalışma Sistemi',kick:'1., 2. ve 3. Tema · 10 Temel Kavram & 10 Sınav Çalışma Sorusu',
  html:()=>`<div class="exam-bar">
-   <div><b>📌 Bu hafta sınav var!</b> Önce 10 kavramı tıkla-öğren kartlarıyla tekrar et, sonra aşağıdaki Kavram Kutusu sorularını çöz.</div>
+   <div><b>📌 Sınava böyle çalış:</b> Önce 10 kavramı tıkla-öğren kartlarıyla tekrar et, sonra aşağıdaki Kavram Kutusu sorularını çöz.</div>
    <div class="exam-bar-btns">
      <a class="go" href="pdf/6-sinif-ahlak-calisma-notlari.pdf" target="_blank">📄 Çalışma Notları (PDF)</a>
      <a class="go ghost" href="pdf/6-sinif-ahlak-sinav-calisma-sorulari.pdf" target="_blank">📝 Sınav Çalışma Soruları (PDF)</a>
@@ -499,7 +499,7 @@ const SEC=[
      const b=e.target.closest('[data-a]');if(!b||locked)return;
      locked=true;const [,ans,tip]=deck[idx],ok=(b.dataset.a==='1')===ans;if(ok)score++;
      document.getElementById('tfFb').textContent=(ok?'🎉 ':'❌ ')+tip;
-     setTimeout(()=>{idx++;locked=false;render()},1300);
+     DD.next(document.getElementById('tfFb'),()=>{idx++;locked=false;render()},idx===deck.length-1);
    });
    start();
  }},

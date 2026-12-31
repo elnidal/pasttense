@@ -425,5 +425,16 @@ renderHomeProgress();
 const obs = new MutationObserver(() => enhanceAudio());
 obs.observe(document.body, { childList: true, subtree: true });
 
-window.DD = { speak };
+/* Oyunlarda soru kendiliğinden geçmez; öğretmen açıklamasını bitirince basar */
+function next(fbEl, go, last){
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'go dd-next';
+  b.textContent = last ? 'Sonucu gör →' : 'Sonraki →';
+  b.addEventListener('click', go, { once: true });
+  fbEl.insertAdjacentElement('afterend', b);
+  b.focus({ preventScroll: true });
+}
+
+window.DD = { speak, next };
 })();

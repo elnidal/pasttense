@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Murat Hoca'nın Çağrı Merkezi | 8. Sınıf Unit 4: On The Phone</title>
-<link rel="icon" href="/simge.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/simge-180.png">
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="simge-180.png">
 <meta name="apple-mobile-web-app-title" content="Ders Dinliyorum">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="ders-kit.css">
 <style>
 :root{color-scheme:light dark;
@@ -383,7 +383,7 @@ const SEC=[
        locked=true;b.classList.add('right');
        document.getElementById('cFb').textContent='✅ Süper! '+s.tip;
        log.push({who:'out',name:'Sen',txt:b.dataset.o});
-       setTimeout(()=>{step++;if(step<c.steps.length)log.push({who:'in',name:c.caller,txt:c.steps[step].in});locked=false;draw()},1050);
+       DD.next(document.getElementById('cFb'),()=>{step++;if(step<c.steps.length)log.push({who:'in',name:c.caller,txt:c.steps[step].in});locked=false;draw()},step===c.steps.length-1);
      }else{
        b.classList.add('wrong');b.disabled=true;
        document.getElementById('cFb').textContent='❌ Bu seçenek bu duruma uymuyor, tekrar dene!';
@@ -421,7 +421,7 @@ const SEC=[
      locked=true;const pick=b.dataset.ans==='1',[,,good]=deck[idx],ok=pick===good;
      if(ok){score++;streak++}else{streak=0}
      document.getElementById('proFb').textContent=ok?(good?'✅ Doğru! Bu bir avantaj (PRO).':'✅ Doğru! Bu bir dezavantaj (CON).'):(good?'❌ Dikkat! Bu aslında bir avantaj (PRO).':'❌ Dikkat! Bu aslında bir dezavantaj (CON).');
-     setTimeout(()=>{idx++;locked=false;render()},1100);
+     DD.next(document.getElementById('proFb'),()=>{idx++;locked=false;render()},idx===deck.length-1);
    });
    start();
  }},

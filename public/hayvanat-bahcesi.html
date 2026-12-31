@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Murat Hoca'nın Hayvanat Bahçesi | Unit 4: Wild Animals</title>
-<link rel="icon" href="/simge.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/simge-180.png">
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="simge-180.png">
 <meta name="apple-mobile-web-app-title" content="Ders Dinliyorum">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="ders-kit.css">
 <style>
 /* VOICE: cheerful classroom safari lesson, short Turkish rules, same family as Murat Hoca's site
@@ -482,7 +482,7 @@ const SEC=[
      const pick=b.dataset.ans==='1', [en,,good]=deck[idx], ok=pick===good;
      if(ok){score++;streak++}else{streak=0}
      document.getElementById('ecoFb').textContent=ok?`🎉 Süper! We ${good?'should':'shouldn\'t'} ${en}.`:`❌ Dikkat! Doğrusu: We ${good?'should':'shouldn\'t'} ${en}.`;
-     setTimeout(()=>{idx++;locked=false;render()},1150);
+     DD.next(document.getElementById('ecoFb'),()=>{idx++;locked=false;render()},idx===deck.length-1);
    });
    start();
  }},
@@ -513,7 +513,7 @@ const SEC=[
      locked=true;const r=deck[idx],ok=b.dataset.pick===r.ans;
      if(ok){score++;b.classList.add('right')}else{b.classList.add('wrong');box.querySelectorAll('[data-pick]').forEach(x=>{if(x.dataset.pick===r.ans)x.classList.add('right')})}
      document.getElementById('ridFb').textContent=ok?'🎉 Tam isabet! '+r.ans:'Doğrusu: '+r.ans;
-     setTimeout(()=>{idx++;locked=false;render()},1200);
+     DD.next(document.getElementById('ridFb'),()=>{idx++;locked=false;render()},idx===deck.length-1);
    });
    start();
  }},
