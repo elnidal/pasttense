@@ -31,11 +31,11 @@ topics:[
  {t:'qa',tab:'Lentil soup',mock:'Read the recipe and answer the questions.',text:['LENTIL SOUP','First, wash one cup of red lentils.','Second, peel and chop an onion and a carrot.','After that, heat some oil in a pot and fry the onion for 3 minutes.','Then, add the lentils, the carrot and five cups of water. Cook them for 25 minutes.','Finally, add some salt and serve the soup hot.'],
   qs:[['Write five ingredients.','Lentils, onion, carrot, oil, salt (and water).',['lentil','onion','carrot','oil','salt|water'],'Tarifte yenen, içilen her şey malzemedir. lentils, onion …'],['How long do you cook it after you add the water?','You cook it for 25 minutes.',['25|twenty five'],'3 dakika soğan için. Suyu ekledikten sonrasına bak.'],['Do we use eggs in this soup?','No, we don\'t.',['(^| )no( |$)|don\'t'],'Malzemelerde egg var mı?'],['What do you do first?','First, you wash the lentils.',['wash'],'"First, …"']]}]},
 
-{id:'sirala',name:'🔢 Tarifi Sırala',title:'Karışık tarifi sıraya koy',can:'First, Second, Next, Then, Finally ile adımları sıralamak',
- note:`<div class="formula">First → Second → Next → Then → Finally</div><div class="rules"><div class="rule y"><b>💡 İpucu</b>Hazırlık (wash, put in a bowl) başta, pişirme (cook, fry) ortada, <strong>serve</strong> en sondadır.</div></div>`,
+{id:'sirala',name:'🔢 Tarifi Sırala',title:'Karışık tarifi sıraya koy',can:'First, Next, Then, After that, Finally ile adımları sıralamak',
+ note:`<div class="formula">First → Next → Then → After that → Finally</div><div class="rules"><div class="rule y"><b>💡 İpucu</b>Hazırlık (wash, put in a bowl) başta, pişirme (cook, fry) ortada, <strong>serve</strong> en sondadır.</div></div>`,
  tasks:[
  {t:'order',tab:'Omelette',title:'Cheese Omelette',steps:['Crack three eggs into a bowl.','Add some salt to the eggs and mix them.','Pour the egg mixture into a hot pan.','Put some cheese on the eggs and cook for 2 minutes.','Serve your omelette with bread.']},
- {t:'order',tab:'Popcorn',mock:'Put the steps in order. Use First, Second, Next, Then, Finally.',title:'Popcorn',steps:['Put some oil in a pot and heat it.','Add the corn to the hot oil.','Close the pot and wait for the "pop" sounds.','Pour the popcorn from the pot into a big bowl.','Serve the bowl of popcorn to your friends.']}]},
+ {t:'order',tab:'Popcorn',mock:'Put the steps in order. Use First, Next, Then, After that, Finally.',title:'Popcorn',steps:['Put some oil in a pot and heat it.','Add the corn to the hot oil.','Close the pot and wait for the "pop" sounds.','Pour the popcorn from the pot into a big bowl.','Serve the bowl of popcorn to your friends.']}]},
 
 {id:'telefon',name:'📞 Telefonda Ne Denir?',title:'Duruma uygun ifadeyi yaz',can:'Telefonda hangi durumda ne söyleneceğini yazmak',
  note:`<table><thead><tr><th>Durum</th><th>İfade</th></tr></thead><tbody>
@@ -63,7 +63,7 @@ topics:[
  <p><b>Sınavdan önce:</b> evde yapılan üç basit yemek seç (çorba, makarna, salata, tost gibi) ve her biri için 5 cümle yaz.</p>`,
  words:[['put … into a pot','tencereye koymak'],['boil some water','su kaynatmak'],['heat some oil','yağ ısıtmak'],['add some salt','tuz eklemek'],['cook for … minutes','… dakika pişirmek'],['drain the water','suyunu süzmek'],['put on a plate','tabağa koymak'],['serve hot / cold','sıcak / soğuk servis etmek']],
  tasks:[{t:'write',tab:'Tarif',mock:'Write a simple recipe with five sentences.',min:5,lines:8,prompt:'Seçtiğin yemeğin tarifini en az 5 cümleyle yaz.',
-  frame:['First, … .','Second, … .','Next, … .','Then, … for … minutes.','Finally, … and serve it … .'],
-  checks:[['First ile başladın','(^| )first( |$)'],['Second, Next ya da Then kullandın','(^| )(second|next|then|after that)( |$)'],['Finally ile bitirdin','(^| )finally( |$)'],['Mutfak fiili kullandın','(^| )(wash|peel|chop|cut|boil|fry|cook|bake|add|pour|mix|stir|drain|heat|put)( |$)'],['Süre yazdın: for … minutes','for .*minutes?']],
-  model:'First, wash two cups of rice. Second, heat some butter in a pot. Next, add the rice and stir it for 2 minutes. Then, add three cups of hot water and some salt, and cook it for 15 minutes. Finally, put the rice on a plate and serve it hot.'}]}
+  frame:['First, … .','Next, … .','Then, … .','After that, … for … minutes.','Finally, … and serve it … .'],
+  checks:[['First ile başladın','(^| )first( |$)'],['Next, Then ya da After that kullandın','(^| )(second|next|then|after that)( |$)'],['Finally ile bitirdin','(^| )finally( |$)'],['Mutfak fiili kullandın','(^| )(wash|peel|chop|cut|boil|fry|cook|bake|add|pour|mix|stir|drain|heat|put)( |$)'],['Süre yazdın: for … minutes','for .*minutes?']],
+  model:'First, wash two cups of rice. Next, heat some butter in a pot. Then, add the rice and stir it for 2 minutes. After that, add three cups of hot water and some salt, and cook it for 15 minutes. Finally, put the rice on a plate and serve it hot.'}]}
 ]};

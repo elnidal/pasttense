@@ -9,7 +9,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 /* Büyük harf, Türkçe İ, kesme işareti ve noktalama fark etmesin */
 const norm=s=>String(s).replace(/[İI]/g,'i').toLowerCase().replace(/ı/g,'i').replace(/[’‘`´]/g,"'").replace(/[^a-z0-9çğöşü' ]+/g,' ').replace(/\s+/g,' ').trim();
 const hit=(txt,keys)=>keys.every(k=>new RegExp(k).test(norm(txt)));
-const ORD=['First','Second','Next','Then','Finally'];
+const ORD=['First','Next','Then','After that','Finally'];
 
 const src=(t,sheet)=>(t.text?`<div class="text"${sheet?' data-dd-audio="1"':''}>${t.text.map(esc).join('<br>')}</div>`:'')+(t.card?`<div class="guide"><div class="guide-h">${esc(t.cardTitle)}</div><table><tbody>${t.card.map(r=>`<tr><td style="width:40%">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>`:'');
 

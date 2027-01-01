@@ -10,7 +10,7 @@ const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/
 const SEQ=['First','Next','Then','After that','Finally'];
 
 /* ---------- Kayıt ---------- */
-const KEY='dd_yazili_'+Y.key;
+const KEY='dd_yazili2_'+Y.key;
 let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
 const st=(x,s)=>{const k=x+s;if(!store[k])store[k]={v:{},done:false,own:{}};return store[k]};
